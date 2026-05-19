@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduCast Studio - Export</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+        
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom scrollbar for terminal */
+        .terminal-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2);
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: #464554;
+            border-radius: 4px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ffb4ab",
+                        "on-primary": "#1000a9",
+                        "on-surface-variant": "#c7c4d7",
+                        "inverse-on-surface": "#283044",
+                        "tertiary-fixed": "#ffdadb",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "surface-container-lowest": "#060e20",
+                        "secondary": "#b9c8de",
+                        "primary": "#c0c1ff",
+                        "primary-fixed": "#e1e0ff",
+                        "surface-container-highest": "#2d3449",
+                        "on-tertiary": "#67001b",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "secondary-fixed": "#d4e4fa",
+                        "surface": "#0b1326",
+                        "surface-container": "#171f33",
+                        "on-tertiary-container": "#5b0017",
+                        "surface-dim": "#0b1326",
+                        "on-secondary": "#233143",
+                        "on-background": "#dae2fd",
+                        "on-error": "#690005",
+                        "surface-variant": "#2d3449",
+                        "inverse-surface": "#dae2fd",
+                        "on-primary-container": "#0d0096",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "background": "#0b1326",
+                        "inverse-primary": "#494bd6",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "surface-container-high": "#222a3d",
+                        "surface-bright": "#31394d",
+                        "secondary-container": "#39485a",
+                        "surface-container-low": "#131b2e",
+                        "tertiary-container": "#ff516a",
+                        "on-secondary-container": "#a7b6cc",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#07006c",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#40000d",
+                        "surface-tint": "#c0c1ff",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "outline-variant": "#464554",
+                        "tertiary": "#ffb2b7",
+                        "outline": "#908fa0",
+                        "on-surface": "#dae2fd",
+                        "primary-container": "#8083ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "base": "4px",
+                        "margin": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-sm": ["Geist"],
+                        "body-md": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "label-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["10px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md h-screen w-screen overflow-hidden relative flex">
+<!-- Blurred Background Context (Simulated Workspace) -->
+<div class="absolute inset-0 z-0 flex blur-[4px] opacity-40 pointer-events-none">
+<div class="w-[280px] h-full bg-surface-container border-r border-outline-variant/30 flex flex-col p-lg gap-md">
+<div class="h-8 bg-surface-variant/50 rounded w-3/4 mb-xl"></div>
+<div class="h-12 bg-surface-variant/30 rounded w-full"></div>
+<div class="h-12 bg-surface-variant/30 rounded w-full"></div>
+<div class="h-12 bg-surface-variant/30 rounded w-full"></div>
+</div>
+<div class="flex-1 flex flex-col">
+<div class="h-16 border-b border-outline-variant/30 bg-surface-container flex items-center px-margin justify-between">
+<div class="h-6 bg-surface-variant/50 rounded w-48"></div>
+<div class="h-8 bg-primary/20 rounded w-24"></div>
+</div>
+<div class="flex-1 bg-background p-xl flex gap-lg">
+<div class="flex-1 bg-surface-container-low rounded-xl border border-outline-variant/20"></div>
+</div>
+</div>
+</div>
+<!-- Modal Overlay -->
+<div class="absolute inset-0 z-50 bg-background/60 backdrop-blur-md flex items-center justify-center p-margin">
+<!-- Modal Container -->
+<div class="bg-surface-container border border-outline-variant rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.5)] w-full max-w-[960px] flex flex-col overflow-hidden transform scale-100 transition-transform">
+<!-- Header -->
+<div class="px-lg py-md border-b border-outline-variant/50 flex justify-between items-center bg-surface-container-low/50">
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-wide uppercase">EXPORT LECTURE</h2>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+</div>
+<!-- Body Grid -->
+<div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Left Column: Branding -->
+<div class="flex flex-col gap-lg">
+<div class="flex flex-col gap-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase">Brand Assets</h3>
+<!-- Watermark Dropzone -->
+<div class="border-2 border-dashed border-outline-variant hover:border-primary/50 bg-surface-container-lowest rounded-lg p-lg flex flex-col items-center justify-center gap-sm cursor-pointer transition-colors group h-32">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-3xl" style="font-variation-settings: 'FILL' 0;">upload_file</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface">Drag &amp; drop watermark (PNG)</span>
+</div>
+</div>
+<!-- Anchor Position -->
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface">Watermark Position</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-sm w-fit">
+<div class="grid grid-cols-3 gap-2 w-[120px] h-[80px]">
+<button class="border border-outline-variant rounded-sm hover:bg-surface-variant transition-colors"></button>
+<button class="border border-outline-variant rounded-sm hover:bg-surface-variant transition-colors"></button>
+<button class="bg-primary/20 border border-primary rounded-sm transition-colors relative flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</button>
+<div></div>
+<div></div>
+<div></div>
+<button class="border border-outline-variant rounded-sm hover:bg-surface-variant transition-colors"></button>
+<div></div>
+<button class="border border-outline-variant rounded-sm hover:bg-surface-variant transition-colors"></button>
+</div>
+</div>
+</div>
+<!-- Lower Thirds -->
+<div class="flex flex-col gap-md pt-sm border-t border-outline-variant/30">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase">Lower-Thirds</h3>
+<div class="flex flex-col gap-sm">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-md py-sm font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Presenter Name" type="text" value="Dr. Aris Thorne"/>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-md py-sm font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Affiliation / Title" type="text" value="Dept. of Advanced Computing"/>
+</div>
+</div>
+</div>
+<!-- Right Column: Encoding -->
+<div class="flex flex-col gap-lg pl-lg border-l border-outline-variant/30">
+<!-- Video Profile -->
+<div class="flex flex-col gap-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase">Encoding Profile</h3>
+<div class="flex flex-col gap-xs">
+<label class="flex items-center gap-md p-sm rounded-md hover:bg-surface-variant/50 cursor-pointer border border-primary bg-primary/5 transition-all">
+<input checked="" class="text-primary bg-surface-container-lowest border-outline-variant focus:ring-primary focus:ring-offset-surface-container" name="profile" type="radio"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">LMS Optimized (1080p)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">H.264 • VBR • Small File Size</span>
+</div>
+</label>
+<label class="flex items-center gap-md p-sm rounded-md hover:bg-surface-variant/50 cursor-pointer border border-transparent transition-all">
+<input class="text-primary bg-surface-container-lowest border-outline-variant focus:ring-primary focus:ring-offset-surface-container" name="profile" type="radio"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">YouTube High-Res (4K)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">HEVC • CBR • Maximum Quality</span>
+</div>
+</label>
+<label class="flex items-center gap-md p-sm rounded-md hover:bg-surface-variant/50 cursor-pointer border border-transparent transition-all">
+<input class="text-primary bg-surface-container-lowest border-outline-variant focus:ring-primary focus:ring-offset-surface-container" name="profile" type="radio"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Web Compressed (720p)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">H.264 • Fast Start • Audio Focus</span>
+</div>
+</label>
+</div>
+</div>
+<!-- SCORM Package -->
+<div class="flex flex-col gap-sm pt-sm border-t border-outline-variant/30">
+<div class="flex items-center justify-between">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase">SCORM Package</h3>
+<!-- Toggle -->
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-primary translate-x-5 transition-transform duration-200" id="toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary cursor-pointer" for="toggle"></label>
+</div>
+</div>
+<div class="flex gap-md mt-xs">
+<button class="flex-1 bg-surface-variant text-on-surface font-label-md text-label-md py-xs rounded border border-outline-variant">SCORM 1.2</button>
+<button class="flex-1 bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md py-xs rounded border border-outline-variant/50 hover:bg-surface-variant/50">SCORM 2004</button>
+</div>
+</div>
+<!-- Metadata -->
+<div class="flex flex-col gap-sm pt-sm border-t border-outline-variant/30">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase">Metadata Inclusion</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-sm cursor-pointer">
+<input checked="" class="rounded bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Generate .vtt Captions</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input checked="" class="rounded bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Embed Chapter Markers</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Export Session JSON</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Section (Progress & Actions) -->
+<div class="bg-surface-container-high border-t border-outline-variant/50 p-lg flex flex-col gap-md">
+<!-- Progress & Stats -->
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-end">
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">Processing Video Stream...</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ETA: 02:45 • 64%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full relative" style="width: 64%;">
+<!-- Pulse effect on bar end -->
+<div class="absolute right-0 top-0 bottom-0 w-4 bg-white/30 rounded-full animate-pulse blur-[2px]"></div>
+</div>
+</div>
+</div>
+<!-- Terminal Log -->
+<div class="bg-[#050914] border border-outline-variant/40 rounded-md p-sm h-[80px] overflow-y-auto terminal-scroll font-label-sm text-label-sm text-secondary-fixed/80 flex flex-col gap-1">
+<div>&gt; Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'session_tmp.mp4':</div>
+<div>&gt; Stream #0:0(und): Video: h264 (High), yuv420p(tv, bt709), 1920x1080 [SAR 1:1 DAR 16:9], 30 fps</div>
+<div>&gt; Stream #0:1(und): Audio: aac (LC), 48000 Hz, stereo, fltp, 317 kb/s</div>
+<div class="text-primary">&gt; frame= 4512 fps= 82 q=28.0 size=   12800kB time=00:02:30.40 bitrate= 697.1kbits/s speed=2.73x</div>
+<div class="text-primary animate-pulse">&gt; muxing overhead: 0.12%...</div>
+</div>
+<!-- Actions -->
+<div class="flex justify-end gap-md pt-sm">
+<button class="px-lg py-sm rounded-md border border-outline text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors uppercase tracking-wider">
+                        Cancel Export
+                    </button>
+<button class="px-lg py-sm rounded-md bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 active:scale-[0.98] transition-all uppercase tracking-wider flex items-center gap-xs shadow-[0_0_15px_rgba(192,193,255,0.2)]">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">save</span>
+                        Save Lecture
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

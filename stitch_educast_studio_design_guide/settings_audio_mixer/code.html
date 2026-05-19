@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduCast Studio - Audio Mixer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffdadb",
+                        "surface-variant": "#2d3449",
+                        "surface-container-low": "#131b2e",
+                        "secondary-container": "#39485a",
+                        "on-surface": "#dae2fd",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "secondary": "#b9c8de",
+                        "surface-dim": "#0b1326",
+                        "secondary-fixed": "#d4e4fa",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "surface-container-high": "#222a3d",
+                        "tertiary-container": "#ff516a",
+                        "surface-container-highest": "#2d3449",
+                        "primary-container": "#8083ff",
+                        "on-primary-fixed": "#07006c",
+                        "on-primary-container": "#0d0096",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-tertiary-container": "#5b0017",
+                        "surface-container-lowest": "#060e20",
+                        "outline": "#908fa0",
+                        "inverse-primary": "#494bd6",
+                        "tertiary": "#ffb2b7",
+                        "surface-tint": "#c0c1ff",
+                        "on-primary": "#1000a9",
+                        "inverse-on-surface": "#283044",
+                        "outline-variant": "#464554",
+                        "inverse-surface": "#dae2fd",
+                        "surface-bright": "#31394d",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "primary": "#c0c1ff",
+                        "surface-container": "#171f33",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#e1e0ff",
+                        "on-secondary-container": "#a7b6cc",
+                        "background": "#0b1326",
+                        "on-tertiary": "#67001b",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface": "#0b1326",
+                        "on-secondary": "#233143",
+                        "on-background": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "on-surface-variant": "#c7c4d7",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#40000d"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "xl": "32px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "margin": "24px",
+                        "gutter": "16px"
+                    },
+                    fontFamily: {
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "headline-sm": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-sm": ["Geist"]
+                    },
+                    fontSize: {
+                        "label-sm": ["10px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .audio-meter-gradient {
+            background: linear-gradient(to top, #22c55e 0%, #22c55e 60%, #eab308 75%, #ef4444 95%);
+        }
+        .fader-track {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background h-screen w-screen overflow-hidden flex font-body-md text-body-md antialiased selection:bg-primary/30">
+<!-- JSON Component: SideNavBar -->
+<aside class="bg-surface-container-low/90 backdrop-blur-xl dark:bg-surface-container-low/90 docked h-full left-0 w-[280px] border-r border-outline-variant/20 flat no shadows flex flex-col py-lg gap-sm hidden md:flex z-50">
+<!-- Header -->
+<div class="px-margin mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant/30 flex items-center justify-center overflow-hidden">
+<img alt="Abstract colorful 3d shapes on dark background representing studio workspace" class="w-full h-full object-cover" data-alt="A macro shot of sleek, modern 3D geometric shapes in metallic dark tones with subtle neon purple and blue edge lighting. The composition is highly polished, reflecting a premium digital studio aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjQZz5J8KwX-wnggxH28TU8C9ZT3S_M1JgmToYLey0nEPoLsvGLdJM6_BN8xD6UX85We2iip050CDYEYxpCw07knM-1h9DIKE09R9jJPC_sCslEgaxzBtQwRjCESgHUqWnSMWY8KO2mKylUZYg-KfWjPH3ThzqwrYcaHbqu_1PtyVZLzxQc00ph-1J2b_BAB93TLLZ_fd4py5xdmLyIv2LS-gOVYeCuOK80UAuXdj5xfQPKQ7s_4hveLsZt4tqyzD3WnahdrKcIBg"/>
+</div>
+<div>
+<h2 class="text-primary font-bold font-headline-sm text-headline-sm">Studio Alpha</h2>
+<p class="text-on-surface-variant font-label-sm text-label-sm mt-1">Standard Session</p>
+</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 flex flex-col px-sm gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/40 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">video_library</span>
+<span class="font-label-md text-label-md">Sources</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/40 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">speed</span>
+<span class="font-label-md text-label-md">Performance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/40 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="font-label-md text-label-md">Teleprompter</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary border-r-2 border-primary bg-primary/10 scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- JSON Component: TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md dark:bg-surface/80 docked full-width top-0 border-b border-outline-variant/30 flat no shadows flex justify-between items-center w-full px-margin h-16 z-40 shrink-0">
+<div class="flex items-center gap-4">
+<h1 class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary">EduCast Studio</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-highest/50 transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">monitor_heart</span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-highest/50 transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+</button>
+<div class="w-px h-6 bg-outline-variant/30 mx-2"></div>
+<button class="bg-error hover:bg-error/90 text-on-error font-label-md text-label-md px-6 py-2 rounded flex items-center gap-2 active:scale-95 transition-transform duration-150 shadow-[0_0_15px_rgba(255,180,171,0.2)]">
+<span class="w-2.5 h-2.5 rounded-full bg-on-error animate-pulse"></span>
+                    Record
+                </button>
+</div>
+</header>
+<!-- Settings Content Area -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Settings Sub-Navigation -->
+<div class="w-[240px] border-r border-outline-variant/20 bg-surface-container-lowest/50 p-6 flex flex-col gap-2 shrink-0 overflow-y-auto">
+<h3 class="font-label-sm text-label-sm text-outline mb-4 uppercase tracking-wider">Preferences</h3>
+<a class="px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors font-body-sm text-body-sm flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]">tune</span> General
+                </a>
+<a class="px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors font-body-sm text-body-sm flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]">keyboard</span> Hotkeys
+                </a>
+<a class="px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors font-body-sm text-body-sm flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]">psychology</span> AI Models
+                </a>
+<!-- Active Sub-Tab -->
+<a class="px-4 py-2.5 rounded bg-surface-container-high text-primary font-body-sm text-body-sm font-semibold flex items-center gap-3 border border-outline-variant/20 shadow-sm relative overflow-hidden" href="#">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<span class="material-symbols-outlined text-[18px]">graphic_eq</span> Audio Mixer
+                </a>
+<a class="px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors font-body-sm text-body-sm flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]">troubleshoot</span> Diagnostics
+                </a>
+</div>
+<!-- Audio Mixer Canvas -->
+<div class="flex-1 bg-surface-dim p-8 overflow-y-auto relative">
+<div class="max-w-[1200px] mx-auto space-y-8">
+<!-- Header -->
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Audio Mixer</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Configure multi-channel routing, levels, and monitoring.</p>
+</div>
+<!-- Mixer Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+<!-- INPUT CHANNELS -->
+<div class="xl:col-span-7 bg-surface-container rounded-xl border border-outline-variant/20 p-6 shadow-sm">
+<h3 class="font-label-sm text-label-sm text-outline mb-6 uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">input</span> Input Channels
+                            </h3>
+<div class="flex gap-6 overflow-x-auto pb-4">
+<!-- Channel Strip 1: Mic -->
+<div class="flex flex-col items-center w-[110px] bg-surface-container-high rounded-lg p-3 border border-outline-variant/30 shadow-inner group">
+<div class="w-full text-center mb-4">
+<span class="font-label-sm text-label-sm text-on-surface truncate block w-full px-1" title="Microphone (Rode NT-USB)">Mic (Rode)</span>
+</div>
+<!-- Gain Input -->
+<div class="mb-6 flex items-center justify-center bg-surface-container-lowest border border-outline-variant/50 rounded px-2 py-1 w-16">
+<input class="bg-transparent border-none text-center font-label-md text-label-md text-primary w-full p-0 focus:ring-0" type="text" value="+2.5"/>
+</div>
+<!-- Fader Area -->
+<div class="relative h-[240px] flex gap-4">
+<!-- Fader Track -->
+<div class="relative w-8 h-full bg-surface-container-lowest rounded-full border border-outline-variant/40 fader-track">
+<!-- Fader Handle -->
+<div class="absolute w-[44px] h-[28px] bg-surface-variant border-2 border-outline-variant rounded shadow-[0_4px_6px_rgba(0,0,0,0.5)] cursor-ns-resize -left-[7px] top-[20%] flex items-center justify-center z-10 group-hover:border-primary/50 transition-colors">
+<div class="w-6 h-1 bg-primary/80 rounded-full"></div>
+</div>
+<!-- Reference Lines -->
+<div class="absolute top-[10%] -right-4 text-[9px] font-label-sm text-outline-variant">0</div>
+<div class="absolute top-[50%] -right-4 text-[9px] font-label-sm text-outline-variant">-12</div>
+<div class="absolute bottom-[10%] -right-4 text-[9px] font-label-sm text-outline-variant">-48</div>
+</div>
+<!-- Meter -->
+<div class="w-3 h-full bg-surface-container-lowest rounded-full overflow-hidden border border-outline-variant/20 relative flex gap-[2px] p-[1px]">
+<div class="w-1/2 h-full bg-surface-container relative">
+<div class="absolute bottom-0 w-full h-[75%] audio-meter-gradient opacity-90"></div>
+</div>
+<div class="w-1/2 h-full bg-surface-container relative">
+<div class="absolute bottom-0 w-full h-[72%] audio-meter-gradient opacity-90"></div>
+</div>
+<!-- Peak Hold Indicator -->
+<div class="absolute top-[23%] left-0 w-full h-[2px] bg-yellow-400 z-10"></div>
+</div>
+</div>
+<!-- Controls -->
+<div class="mt-6 flex flex-col gap-2 w-full">
+<button class="w-full py-1.5 rounded font-label-sm text-label-sm bg-surface-variant text-on-surface border border-outline-variant/30 hover:bg-error/20 hover:text-error hover:border-error/50 transition-colors">MUTE</button>
+<button class="w-full py-1.5 rounded font-label-sm text-label-sm bg-surface-variant text-on-surface border border-outline-variant/30 hover:bg-yellow-500/20 hover:text-yellow-500 hover:border-yellow-500/50 transition-colors">SOLO</button>
+</div>
+</div>
+<!-- Channel Strip 2: System Audio -->
+<div class="flex flex-col items-center w-[110px] bg-surface-container-high rounded-lg p-3 border border-outline-variant/30 shadow-inner group">
+<div class="w-full text-center mb-4">
+<span class="font-label-sm text-label-sm text-on-surface truncate block w-full px-1">System Audio</span>
+</div>
+<div class="mb-6 flex items-center justify-center bg-surface-container-lowest border border-outline-variant/50 rounded px-2 py-1 w-16">
+<input class="bg-transparent border-none text-center font-label-md text-label-md text-on-surface w-full p-0 focus:ring-0" type="text" value="-6.0"/>
+</div>
+<div class="relative h-[240px] flex gap-4">
+<div class="relative w-8 h-full bg-surface-container-lowest rounded-full border border-outline-variant/40 fader-track">
+<div class="absolute w-[44px] h-[28px] bg-surface-variant border-2 border-outline-variant rounded shadow-[0_4px_6px_rgba(0,0,0,0.5)] cursor-ns-resize -left-[7px] top-[40%] flex items-center justify-center z-10">
+<div class="w-6 h-1 bg-on-surface-variant/50 rounded-full"></div>
+</div>
+</div>
+<div class="w-3 h-full bg-surface-container-lowest rounded-full overflow-hidden border border-outline-variant/20 relative flex gap-[2px] p-[1px]">
+<div class="w-1/2 h-full bg-surface-container relative">
+<div class="absolute bottom-0 w-full h-[45%] audio-meter-gradient opacity-90"></div>
+</div>
+<div class="w-1/2 h-full bg-surface-container relative">
+<div class="absolute bottom-0 w-full h-[45%] audio-meter-gradient opacity-90"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 flex flex-col gap-2 w-full">
+<button class="w-full py-1.5 rounded font-label-sm text-label-sm bg-surface-variant text-on-surface border border-outline-variant/30 hover:bg-error/20 transition-colors">MUTE</button>
+<button class="w-full py-1.5 rounded font-label-sm text-label-sm bg-surface-variant text-on-surface border border-outline-variant/30 hover:bg-yellow-500/20 transition-colors">SOLO</button>
+</div>
+</div>
+<!-- Add Channel Button -->
+<button class="w-[40px] h-[360px] border-2 border-dashed border-outline-variant/30 rounded-lg flex items-center justify-center text-outline hover:text-primary hover:border-primary/50 hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- RIGHT COLUMN: MASTER & MONITORING -->
+<div class="xl:col-span-5 flex flex-col gap-6">
+<!-- MASTER OUTPUT -->
+<div class="bg-surface-container rounded-xl border border-outline-variant/20 p-6 flex-1 shadow-sm flex flex-col">
+<h3 class="font-label-sm text-label-sm text-outline mb-6 uppercase tracking-wider flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">output</span> Master Bus</span>
+<span class="text-error bg-error/10 px-2 py-0.5 rounded border border-error/20">-0.5 dBFS PEAK</span>
+</h3>
+<div class="flex-1 flex items-center justify-center gap-10">
+<!-- Master Meters (Larger) -->
+<div class="h-[260px] flex gap-2">
+<!-- Scale -->
+<div class="flex flex-col justify-between h-full py-1 text-right pr-2 border-r border-outline-variant/20 font-label-sm text-[10px] text-outline-variant">
+<span>+6</span>
+<span class="text-on-surface">0</span>
+<span>-12</span>
+<span>-24</span>
+<span>-48</span>
+<span>-60</span>
+</div>
+<!-- Stereo Meter -->
+<div class="w-6 h-full bg-surface-container-lowest rounded-md overflow-hidden border border-outline-variant/30 relative flex gap-[2px] p-[2px]">
+<div class="w-1/2 h-full bg-surface-container relative">
+<div class="absolute bottom-0 w-full h-[85%] audio-meter-gradient opacity-100"></div>
+<div class="absolute top-[12%] w-full h-[2px] bg-error"></div> <!-- Clip Line -->
+</div>
+<div class="w-1/2 h-full bg-surface-container relative">
+<div class="absolute bottom-0 w-full h-[82%] audio-meter-gradient opacity-100"></div>
+<div class="absolute top-[12%] w-full h-[2px] bg-error"></div>
+</div>
+<!-- Clipping Indicator LED -->
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-4 h-1.5 rounded-sm bg-error shadow-[0_0_8px_rgba(255,180,171,0.8)]"></div>
+</div>
+</div>
+<!-- Master Fader -->
+<div class="relative h-[260px] w-10 bg-surface-container-lowest rounded-full border border-outline-variant/40 fader-track">
+<div class="absolute w-[56px] h-[32px] bg-surface-bright border-2 border-primary rounded shadow-[0_4px_8px_rgba(0,0,0,0.6)] cursor-ns-resize -left-[8px] top-[15%] flex flex-col items-center justify-center z-10">
+<div class="w-8 h-[2px] bg-primary"></div>
+<div class="w-8 h-[2px] bg-primary mt-1"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- MONITORING -->
+<div class="bg-surface-container rounded-xl border border-outline-variant/20 p-5 shadow-sm">
+<h3 class="font-label-sm text-label-sm text-outline mb-4 uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">headphones</span> Monitoring
+                                </h3>
+<div class="flex items-center gap-6">
+<!-- Headphone Volume -->
+<div class="flex-1 flex flex-col gap-2">
+<div class="flex justify-between font-label-md text-label-md text-on-surface-variant">
+<span>Level</span>
+<span>75%</span>
+</div>
+<div class="h-2 bg-surface-container-lowest rounded-full overflow-hidden border border-outline-variant/30">
+<div class="h-full bg-secondary w-[75%] rounded-full"></div>
+</div>
+</div>
+<!-- Monitor Mix Dial Placeholder -->
+<div class="w-16 h-16 rounded-full border-4 border-surface-container-lowest bg-surface-container-high shadow-inner relative flex items-center justify-center">
+<div class="absolute top-1 w-1 h-3 bg-primary rounded-full origin-bottom rotate-[45deg]"></div>
+<span class="font-label-sm text-[9px] text-outline-variant absolute -bottom-4 w-full text-center">MIX</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AUDIO SETTINGS BAR -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/20 p-4 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-6">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Sample Rate</label>
+<select class="bg-surface-container border border-outline-variant/30 text-on-surface font-label-md text-label-md rounded px-3 py-1.5 focus:ring-1 focus:ring-primary focus:border-primary outline-none">
+<option>44.1 kHz</option>
+<option selected="">48.0 kHz</option>
+<option>96.0 kHz</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Buffer Size</label>
+<select class="bg-surface-container border border-outline-variant/30 text-on-surface font-label-md text-label-md rounded px-3 py-1.5 focus:ring-1 focus:ring-primary focus:border-primary outline-none">
+<option>128 Samples</option>
+<option selected="">256 Samples</option>
+<option>512 Samples</option>
+</select>
+</div>
+</div>
+<div class="font-label-sm text-label-sm text-outline-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> Engine Active (Lat: 5.3ms)
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

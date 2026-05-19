@@ -1,0 +1,76 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e7]
+      - generic [ref=e9]: EduCast Studio
+    - generic [ref=e12]:
+      - button "Share Screen" [ref=e13] [cursor=pointer]:
+        - img [ref=e14]
+        - text: Share Screen
+      - button "More share options" [ref=e17] [cursor=pointer]:
+        - img [ref=e18]
+    - generic [ref=e20]:
+      - img [ref=e21]
+      - combobox "Select camera":
+        - option "No Camera" [selected]
+    - generic [ref=e24]:
+      - img [ref=e25]
+      - combobox "Select microphone":
+        - option "No Mic" [selected]
+    - radiogroup "Compositing layout" [ref=e28]:
+      - 'radio "Layout 1: Picture-in-Picture" [checked] [ref=e29] [cursor=pointer]':
+        - img [ref=e32]
+      - 'radio "Layout 2: Side-by-Side" [ref=e35] [cursor=pointer]':
+        - img [ref=e37]
+      - 'radio "Layout 3: Spotlight" [ref=e40] [cursor=pointer]':
+        - img [ref=e42]
+      - 'radio "Layout 4: Slides Focus" [ref=e45] [cursor=pointer]':
+        - img [ref=e47]
+      - 'radio "Layout 5: Webcam Only" [ref=e50] [cursor=pointer]':
+        - img [ref=e52]
+    - button "Start recording" [ref=e55] [cursor=pointer]: Record
+    - button "Export recording" [ref=e58] [cursor=pointer]:
+      - img [ref=e59]
+      - text: Export
+    - button "About EduCast Studio" [ref=e61] [cursor=pointer]:
+      - img [ref=e62]
+  - generic [ref=e66]:
+    - complementary [ref=e67]:
+      - paragraph [ref=e69]: Studio Tools
+      - navigation "Panels" [ref=e70]:
+        - button "Teleprompter" [ref=e71] [cursor=pointer]:
+          - img [ref=e73]
+          - text: Teleprompter
+        - button "Branding" [ref=e76] [cursor=pointer]:
+          - img [ref=e78]
+          - text: Branding
+        - button "AI Models" [ref=e80] [cursor=pointer]:
+          - img [ref=e82]
+          - text: AI Models
+      - button "Captions Off" [ref=e88] [cursor=pointer]:
+        - generic [ref=e89]:
+          - img [ref=e90]
+          - text: Captions
+        - generic [ref=e93]: "Off"
+    - main [ref=e94]:
+      - generic [ref=e96]:
+        - generic [ref=e99]: 0 FPS
+        - generic:
+          - generic: 🎬
+          - paragraph: Select a screen or camera source to begin
+    - complementary [ref=e117]:
+      - generic [ref=e118]:
+        - generic [ref=e119]:
+          - generic [ref=e121]: Timeline
+          - generic [ref=e122]: 00:00:00
+        - generic [ref=e125]:
+          - img [ref=e126]
+          - paragraph [ref=e129]: Press M while recording to add a chapter marker
+  - dialog "Telemetry consent" [ref=e130]:
+    - generic [ref=e131]: 📊
+    - generic [ref=e132]:
+      - paragraph [ref=e133]: Help improve EduCast Studio
+      - paragraph [ref=e134]: We'd like to collect anonymous crash reports and usage data to fix bugs and improve the app. No personally identifiable information is ever collected. You can change this in Settings at any time.
+      - generic [ref=e135]:
+        - button "Allow" [ref=e136] [cursor=pointer]
+        - button "No thanks" [ref=e137] [cursor=pointer]
