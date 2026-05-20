@@ -43,16 +43,16 @@ function SlideDetection() {
   return (
     <div className="mt-8">
       <h3 className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#06b6d4] mb-4">Slide Change Sensitivity</h3>
-      <div className="border border-[#2d3449] rounded-xl px-5 py-5">
+      <div className="border border-[#2e2e2e] rounded-xl px-5 py-5">
         <div className="flex items-start justify-between mb-4">
           <div>
             <h4 className="text-[13px] font-semibold text-[#dae2fd]">OpenCV Pixel Diff SSIM Threshold</h4>
-            <p className="text-[11px] font-mono text-[#464554] mt-1.5 leading-relaxed">
+            <p className="text-[11px] font-mono text-[#444444] mt-1.5 leading-relaxed">
               Adjust the structural similarity index to detect slide transitions.<br />
               Lower values trigger changes more easily.
             </p>
           </div>
-          <span className="text-[10px] font-mono font-bold text-[#908fa0] bg-[#131b2e] border border-[#2d3449] px-2.5 py-1 rounded-lg ml-4 shrink-0">
+          <span className="text-[10px] font-mono font-bold text-[#908fa0] bg-[#121212] border border-[#2e2e2e] px-2.5 py-1 rounded-lg ml-4 shrink-0">
             {ssim}%
           </span>
         </div>
@@ -63,8 +63,8 @@ function SlideDetection() {
           style={{ accentColor: "#c0c1ff" }}
         />
         <div className="flex justify-between mt-2">
-          <span className="text-[9px] font-mono text-[#464554]">High Sensitivity (0%)</span>
-          <span className="text-[9px] font-mono text-[#464554]">Low Sensitivity (100%)</span>
+          <span className="text-[9px] font-mono text-[#444444]">High Sensitivity (0%)</span>
+          <span className="text-[9px] font-mono text-[#444444]">Low Sensitivity (100%)</span>
         </div>
       </div>
     </div>
@@ -80,7 +80,7 @@ function AboutPanel() {
   ];
   return (
     <div className="flex flex-col gap-6 max-w-[540px]">
-      <div className="bg-[#131b2e] border border-[#2d3449] rounded-xl p-6 flex flex-col gap-5 shadow-[0_8px_24px_rgba(0,0,0,0.2)]">
+      <div className="bg-[#121212] border border-[#2e2e2e] rounded-xl p-6 flex flex-col gap-5 shadow-[0_8px_24px_rgba(0,0,0,0.2)]">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#6366f1] to-[#a855f7] flex items-center justify-center shadow-lg shrink-0">
             <span className="material-symbols-outlined text-white" style={{ fontSize: 26 }}>school</span>
@@ -111,16 +111,16 @@ function AboutPanel() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <h5 className="text-[10px] font-bold font-mono text-[#464554] uppercase tracking-[0.2em]">System Specifications</h5>
-        <div className="border border-[#1a2235] rounded-xl overflow-hidden bg-[#0d1529]/40">
+        <h5 className="text-[10px] font-bold font-mono text-[#444444] uppercase tracking-[0.2em]">System Specifications</h5>
+        <div className="border border-[#2a2a2a] rounded-xl overflow-hidden bg-[#161616]/40">
           {rows.map(({ label, value }, i) => (
             <div
               key={label}
               className={`flex justify-between items-center px-4 py-3 text-[11px] font-mono ${
-                i !== rows.length - 1 ? "border-b border-[#1a2235]" : ""
+                i !== rows.length - 1 ? "border-b border-[#2a2a2a]" : ""
               }`}
             >
-              <span className="text-[#464554]">{label}</span>
+              <span className="text-[#444444]">{label}</span>
               <span className={value === "Up to Date" ? "text-[#22c55e]" : "text-[#dae2fd]"}>{value}</span>
             </div>
           ))}
@@ -136,11 +136,11 @@ export default function SettingsPanel({ branding, onChangeBranding }: Props) {
   const isMixer = tab === "mixer";
 
   return (
-    <div className="flex h-full bg-[#070e20]">
+    <div className="flex h-full bg-[#0d0d0d]">
 
       {/* ── Inner left nav (PREFERENCES) ── */}
-      <div className="w-[220px] shrink-0 bg-[#0d1529] border-r border-[#2d3449] flex flex-col py-5 px-3">
-        <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#2d3449] px-3 mb-3">
+      <div className="w-[220px] shrink-0 bg-[#161616] border-r border-[#2e2e2e] flex flex-col py-5 px-3">
+        <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#2e2e2e] px-3 mb-3">
           Preferences
         </p>
 
@@ -152,7 +152,7 @@ export default function SettingsPanel({ branding, onChangeBranding }: Props) {
               className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all ${
                 tab === t.id
                   ? "bg-[#c0c1ff]/10 text-[#c0c1ff] border-l-2 border-[#c0c1ff] pl-[10px]"
-                  : "text-[#464554] hover:bg-[#131b2e] hover:text-[#908fa0]"
+                  : "text-[#444444] hover:bg-[#121212] hover:text-[#908fa0]"
               }`}
             >
               <span className="material-symbols-outlined shrink-0" style={{ fontSize: 18 }}>{t.icon}</span>
@@ -168,7 +168,7 @@ export default function SettingsPanel({ branding, onChangeBranding }: Props) {
         {/* Title + subtitle — always visible */}
         <div className="px-8 pt-7 pb-5 shrink-0">
           <h2 className="text-[22px] font-bold text-[#dae2fd] leading-tight">{title}</h2>
-          {sub && <p className="text-[12px] font-mono text-[#464554] mt-1.5">{sub}</p>}
+          {sub && <p className="text-[12px] font-mono text-[#444444] mt-1.5">{sub}</p>}
         </div>
 
         {/* Scrollable content — except mixer which manages its own height */}

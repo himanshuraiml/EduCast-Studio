@@ -7,6 +7,7 @@ interface DevicesStore {
   selectedCameraId: string | null;
   selectedMicId: string | null;
   cameraSources: CameraSource[];
+  activeCameraSourceId: string | null;
   screenStream: MediaStream | null;
   cameraStream: MediaStream | null;
   micStream: MediaStream | null;
@@ -19,6 +20,7 @@ interface DevicesStore {
   setMicStream: (stream: MediaStream | null) => void;
   addCameraSource: (source: CameraSource) => void;
   removeCameraSource: (deviceId: string) => void;
+  setActiveCameraSourceId: (id: string | null) => void;
 }
 
 export const useDevices = create<DevicesStore>((set) => ({
@@ -27,6 +29,7 @@ export const useDevices = create<DevicesStore>((set) => ({
   selectedCameraId: null,
   selectedMicId: null,
   cameraSources: [],
+  activeCameraSourceId: null,
   screenStream: null,
   cameraStream: null,
   micStream: null,
@@ -38,7 +41,19 @@ export const useDevices = create<DevicesStore>((set) => ({
   setCameraStream: (cameraStream) => set({ cameraStream }),
   setMicStream: (micStream) => set({ micStream }),
   addCameraSource: (source) =>
-    set((s) => ({ cameraSources: [...s.cameraSources, source] })),
+    set((s) => ({
+      cameraSources: [...s.cameraSources, source],
+      // Auto-select first camera added as the active one
+      activeCameraSourceId: s.activeCameraSourceId ?? source.deviceId,
+    })),
   removeCameraSource: (deviceId) =>
-    set((s) => ({ cameraSources: s.cameraSources.filter((c) => c.deviceId !== deviceId) })),
+    set((s) => {
+      const next = s.cameraSources.filter((c) => c.deviceId !== deviceId);
+      const nextActiveId =
+        s.activeCameraSourceId === deviceId
+          ? (next[0]?.deviceId ?? null)
+          : s.activeCameraSourceId;
+      return { cameraSources: next, activeCameraSourceId: nextActiveId };
+    }),
+  setActiveCameraSourceId: (activeCameraSourceId) => set({ activeCameraSourceId }),
 }));

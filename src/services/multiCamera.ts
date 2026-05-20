@@ -10,6 +10,11 @@ export async function addCameraSource(deviceId: string, label: string): Promise<
   return source;
 }
 
+/** Cut the live preview to a specific camera angle */
+export function switchCamera(deviceId: string): void {
+  useDevices.getState().setActiveCameraSourceId(deviceId);
+}
+
 /** Remove a camera feed and stop its stream */
 export function removeCameraSource(deviceId: string): void {
   const { cameraSources, removeCameraSource: removeFromStore } = useDevices.getState();
@@ -42,7 +47,7 @@ export function buildMultiCamStream(
   let animHandle = 0;
 
   function draw() {
-    ctx.fillStyle = "#0f0f11";
+    ctx.fillStyle = "#0f0f0f";
     ctx.fillRect(0, 0, width, height);
 
     const count = videos.length;

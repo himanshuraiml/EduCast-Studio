@@ -90,10 +90,10 @@ function buildPlayerHTML(opts: SCORMOptions): string {
 <script src="scorm-api.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #0f0f11; display: flex; flex-direction: column; height: 100vh; font-family: system-ui, sans-serif; }
+  body { background: #0f0f0f; display: flex; flex-direction: column; height: 100vh; font-family: system-ui, sans-serif; }
   video { width: 100%; flex: 1; background: #000; }
   track { kind: subtitles; }
-  .controls { padding: 12px 16px; background: #1a1a1f; color: #e8e8f0; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  .controls { padding: 12px 16px; background: #1e1e1e; color: #e8e8f0; display: flex; align-items: center; gap: 12px; font-size: 13px; }
 </style>
 </head>
 <body>

@@ -68,7 +68,7 @@ function render(now: number) {
   lastFrameTime = now;
 
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = "#0f0f11";
+  ctx.fillStyle = "#0f0f0f";
   ctx.fillRect(0, 0, W, H);
 
   const layout = getLayoutConfig(layoutId);

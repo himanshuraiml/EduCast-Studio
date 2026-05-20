@@ -55,7 +55,7 @@ export default function TeleprompterPage() {
   ];
 
   return (
-    <div className="flex-1 flex flex-col bg-[#070e20] text-[#dae2fd] overflow-y-auto p-8 animate-fadeIn">
+    <div className="flex-1 flex flex-col bg-[#0d0d0d] text-[#dae2fd] overflow-y-auto p-8 animate-fadeIn">
       
       {/* ── MAIN CONFIG GRID ── */}
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 min-h-0">
@@ -64,7 +64,7 @@ export default function TeleprompterPage() {
         <div className="flex flex-col gap-6">
           
           {/* Script Display Card */}
-          <div className="bg-[#0b1326] rounded-2xl border border-[#c0c1ff]/10 p-6 shadow-xl flex flex-col gap-5">
+          <div className="bg-[#1c1c1c] rounded-2xl border border-[#c0c1ff]/10 p-6 shadow-xl flex flex-col gap-5">
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-[#6366f1]" style={{ fontSize: 22 }}>format_size</span>
               <h3 className="text-[15px] font-bold tracking-wide">Script Display</h3>
@@ -72,8 +72,8 @@ export default function TeleprompterPage() {
 
             {/* Font Family Selection */}
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono font-bold text-[#464554] uppercase tracking-wider">FONT FAMILY</span>
-              <div className="flex bg-[#070e20] p-1 rounded-xl border border-[#464554]/25">
+              <span className="text-[10px] font-mono font-bold text-[#444444] uppercase tracking-wider">FONT FAMILY</span>
+              <div className="flex bg-[#0d0d0d] p-1 rounded-xl border border-[#444444]/25">
                 {(["sans", "serif", "mono"] as const).map((font) => (
                   <button
                     key={font}
@@ -93,7 +93,7 @@ export default function TeleprompterPage() {
             {/* Font Size Slider */}
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between text-[10px] font-mono font-bold">
-                <span className="text-[#464554] uppercase tracking-wider">FONT SIZE</span>
+                <span className="text-[#444444] uppercase tracking-wider">FONT SIZE</span>
                 <span className="text-[#6366f1] text-[12px]">{localConfig.fontSize}pt</span>
               </div>
               <input
@@ -111,12 +111,12 @@ export default function TeleprompterPage() {
               
               {/* Line Spacing */}
               <div className="flex flex-col gap-2">
-                <span className="text-[10px] font-mono font-bold text-[#464554] uppercase tracking-wider">LINE SPACING</span>
+                <span className="text-[10px] font-mono font-bold text-[#444444] uppercase tracking-wider">LINE SPACING</span>
                 <div className="relative">
                   <select
                     value={localConfig.lineSpacing ?? "normal"}
                     onChange={(e) => updateField("lineSpacing", e.target.value as any)}
-                    className="w-full bg-[#070e20] border border-[#464554]/25 hover:border-[#6366f1]/35 rounded-xl px-3 py-2 text-xs text-[#c7c4d7] focus:outline-none focus:border-[#6366f1]/50 cursor-pointer transition-colors appearance-none"
+                    className="w-full bg-[#0d0d0d] border border-[#444444]/25 hover:border-[#6366f1]/35 rounded-xl px-3 py-2 text-xs text-[#c7c4d7] focus:outline-none focus:border-[#6366f1]/50 cursor-pointer transition-colors appearance-none"
                     aria-label="Select line spacing"
                   >
                     <option value="normal">Normal</option>
@@ -129,8 +129,8 @@ export default function TeleprompterPage() {
 
               {/* Text Alignment */}
               <div className="flex flex-col gap-2">
-                <span className="text-[10px] font-mono font-bold text-[#464554] uppercase tracking-wider">TEXT ALIGNMENT</span>
-                <div className="flex bg-[#070e20] p-1 rounded-xl border border-[#464554]/25">
+                <span className="text-[10px] font-mono font-bold text-[#444444] uppercase tracking-wider">TEXT ALIGNMENT</span>
+                <div className="flex bg-[#0d0d0d] p-1 rounded-xl border border-[#444444]/25">
                   {(["left", "center"] as const).map((align) => (
                     <button
                       key={align}
@@ -155,7 +155,7 @@ export default function TeleprompterPage() {
           </div>
 
           {/* Output Mirroring Card */}
-          <div className="bg-[#0b1326] rounded-2xl border border-[#c0c1ff]/10 p-6 shadow-xl flex flex-col gap-5">
+          <div className="bg-[#1c1c1c] rounded-2xl border border-[#c0c1ff]/10 p-6 shadow-xl flex flex-col gap-5">
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-[#6366f1]" style={{ fontSize: 22 }}>flip</span>
               <h3 className="text-[15px] font-bold tracking-wide">Output Mirroring</h3>
@@ -173,7 +173,7 @@ export default function TeleprompterPage() {
                   <button
                     onClick={() => updateField("mirrored", !localConfig.mirrored)}
                     className={`w-10 h-6 rounded-full p-1 transition-colors duration-300 focus:outline-none shrink-0 flex items-center ${
-                      localConfig.mirrored ? "bg-[#6366f1]" : "bg-[#2d3449]"
+                      localConfig.mirrored ? "bg-[#6366f1]" : "bg-[#2e2e2e]"
                     }`}
                   >
                     <div
@@ -186,7 +186,7 @@ export default function TeleprompterPage() {
               </div>
 
               {/* Preview Image Block */}
-              <div className="w-[140px] h-[85px] bg-[#070e20] rounded-xl border border-[#464554]/25 flex items-center justify-center relative overflow-hidden shadow-inner shrink-0 group">
+              <div className="w-[140px] h-[85px] bg-[#0d0d0d] rounded-xl border border-[#444444]/25 flex items-center justify-center relative overflow-hidden shadow-inner shrink-0 group">
                 <div className={`absolute inset-0 flex flex-col items-center justify-center p-2 transition-all ${
                   localConfig.mirrored ? "scale-x-[-1]" : ""
                 }`}>
@@ -205,7 +205,7 @@ export default function TeleprompterPage() {
         <div className="flex flex-col gap-6">
 
           {/* Reading Aids Card */}
-          <div className="bg-[#0b1326] rounded-2xl border border-[#c0c1ff]/10 p-6 shadow-xl flex flex-col gap-5">
+          <div className="bg-[#1c1c1c] rounded-2xl border border-[#c0c1ff]/10 p-6 shadow-xl flex flex-col gap-5">
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-[#6366f1]" style={{ fontSize: 22 }}>visibility</span>
               <h3 className="text-[15px] font-bold tracking-wide">Reading Aids</h3>
@@ -223,7 +223,7 @@ export default function TeleprompterPage() {
                 <button
                   onClick={() => updateField("centerFocusHighlight", !localConfig.centerFocusHighlight)}
                   className={`w-10 h-6 rounded-full p-1 transition-colors duration-300 focus:outline-none shrink-0 flex items-center ${
-                    localConfig.centerFocusHighlight ? "bg-[#6366f1]" : "bg-[#2d3449]"
+                    localConfig.centerFocusHighlight ? "bg-[#6366f1]" : "bg-[#2e2e2e]"
                   }`}
                 >
                   <div
@@ -235,7 +235,7 @@ export default function TeleprompterPage() {
               </div>
 
               {/* Margin Guide */}
-              <div className="flex items-center justify-between border-t border-[#464554]/15 pt-3.5">
+              <div className="flex items-center justify-between border-t border-[#444444]/15 pt-3.5">
                 <div className="flex flex-col">
                   <span className="text-xs font-semibold text-[#dae2fd]">Reading Margin Guide</span>
                   <span className="text-[10px] text-[#908fa0] mt-0.5">Lateral eye-line indicators</span>
@@ -243,7 +243,7 @@ export default function TeleprompterPage() {
                 <button
                   onClick={() => updateField("readingMarginGuide", !localConfig.readingMarginGuide)}
                   className={`w-10 h-6 rounded-full p-1 transition-colors duration-300 focus:outline-none shrink-0 flex items-center ${
-                    localConfig.readingMarginGuide ? "bg-[#6366f1]" : "bg-[#2d3449]"
+                    localConfig.readingMarginGuide ? "bg-[#6366f1]" : "bg-[#2e2e2e]"
                   }`}
                 >
                   <div
@@ -257,8 +257,8 @@ export default function TeleprompterPage() {
             </div>
 
             {/* Reading Cue Color selection */}
-            <div className="flex flex-col gap-2 pt-2 border-t border-[#464554]/15">
-              <span className="text-[10px] font-mono font-bold text-[#464554] uppercase tracking-wider">READING CUE COLOR</span>
+            <div className="flex flex-col gap-2 pt-2 border-t border-[#444444]/15">
+              <span className="text-[10px] font-mono font-bold text-[#444444] uppercase tracking-wider">READING CUE COLOR</span>
               <div className="flex items-center gap-3">
                 {cueColors.map((color) => (
                   <button
@@ -279,7 +279,7 @@ export default function TeleprompterPage() {
                 ))}
                 
                 {/* Plus pill */}
-                <button className="w-8 h-8 rounded-full border border-dashed border-[#464554] hover:border-[#dae2fd]/50 flex items-center justify-center text-[#908fa0] hover:text-[#dae2fd] transition-colors shrink-0">
+                <button className="w-8 h-8 rounded-full border border-dashed border-[#444444] hover:border-[#dae2fd]/50 flex items-center justify-center text-[#908fa0] hover:text-[#dae2fd] transition-colors shrink-0">
                   <span className="material-symbols-outlined text-[16px]">add</span>
                 </button>
               </div>
@@ -288,7 +288,7 @@ export default function TeleprompterPage() {
           </div>
 
           {/* Voice-Follow Card */}
-          <div className="bg-[#0b1326] rounded-2xl border border-[#c0c1ff]/10 p-6 shadow-xl flex flex-col gap-5 relative overflow-hidden group">
+          <div className="bg-[#1c1c1c] rounded-2xl border border-[#c0c1ff]/10 p-6 shadow-xl flex flex-col gap-5 relative overflow-hidden group">
             
             {/* Background spotlight overlay */}
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#6366f1]/10 to-transparent blur-xl pointer-events-none" />
@@ -304,7 +304,7 @@ export default function TeleprompterPage() {
             </div>
 
             {/* Auto pause */}
-            <div className="flex items-center justify-between bg-[#070e20]/40 p-3 rounded-xl border border-[#464554]/15">
+            <div className="flex items-center justify-between bg-[#0d0d0d]/40 p-3 rounded-xl border border-[#444444]/15">
               <div className="flex flex-col max-w-[70%]">
                 <span className="text-xs font-semibold text-[#dae2fd]">Auto-Pause Protocol</span>
                 <span className="text-[10px] text-[#908fa0] mt-1 leading-normal">
@@ -315,7 +315,7 @@ export default function TeleprompterPage() {
               <button
                 onClick={() => updateField("autoPause", !localConfig.autoPause)}
                 className={`w-10 h-6 rounded-full p-1 transition-colors duration-300 focus:outline-none shrink-0 flex items-center ${
-                  localConfig.autoPause ? "bg-[#6366f1]" : "bg-[#2d3449]"
+                  localConfig.autoPause ? "bg-[#6366f1]" : "bg-[#2e2e2e]"
                 }`}
               >
                 <div
@@ -329,7 +329,7 @@ export default function TeleprompterPage() {
             {/* Sensitivity */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between text-[10px] font-mono">
-                <span className="text-[#464554] uppercase tracking-wider font-bold">SENSITIVITY</span>
+                <span className="text-[#444444] uppercase tracking-wider font-bold">SENSITIVITY</span>
                 <span className="text-[#dae2fd] font-semibold">
                   {(() => {
                     const s = localConfig.sensitivity ?? 7;
@@ -348,16 +348,16 @@ export default function TeleprompterPage() {
                 className="w-full accent-[#6366f1] cursor-pointer"
                 style={{ opacity: 1.0 }}
               />
-              <div className="flex justify-between text-[8px] font-mono text-[#464554] tracking-wider uppercase mt-0.5">
+              <div className="flex justify-between text-[8px] font-mono text-[#444444] tracking-wider uppercase mt-0.5">
                 <span>RELAXED</span>
                 <span>AGGRESSIVE</span>
               </div>
             </div>
 
             {/* Pause threshold */}
-            <div className="flex flex-col gap-1.5 pt-2 border-t border-[#464554]/10">
+            <div className="flex flex-col gap-1.5 pt-2 border-t border-[#444444]/10">
               <div className="flex items-center justify-between text-[10px] font-mono">
-                <span className="text-[#464554] uppercase tracking-wider font-bold">PAUSE THRESHOLD</span>
+                <span className="text-[#444444] uppercase tracking-wider font-bold">PAUSE THRESHOLD</span>
                 <span className="text-[#dae2fd] font-semibold">{(localConfig.pauseThreshold ?? 1.2).toFixed(1)}s</span>
               </div>
               <input
@@ -370,7 +370,7 @@ export default function TeleprompterPage() {
                 className="w-full accent-[#6366f1] cursor-pointer"
                 style={{ opacity: 1.0 }}
               />
-              <div className="flex justify-between text-[8px] font-mono text-[#464554] tracking-wider uppercase mt-0.5">
+              <div className="flex justify-between text-[8px] font-mono text-[#444444] tracking-wider uppercase mt-0.5">
                 <span>INSTANT</span>
                 <span>EXTENDED</span>
               </div>
@@ -387,11 +387,11 @@ export default function TeleprompterPage() {
         
         {/* Storage Bar Indicator */}
         <div className="flex flex-col gap-1.5 w-60">
-          <div className="flex justify-between text-[9px] font-mono text-[#464554] uppercase font-bold tracking-wider">
+          <div className="flex justify-between text-[9px] font-mono text-[#444444] uppercase font-bold tracking-wider">
             <span>DISK STORAGE RESERVES</span>
             <span>82%</span>
           </div>
-          <div className="h-1 bg-[#171f33] rounded-full overflow-hidden p-[0.5px] border border-[#464554]/15">
+          <div className="h-1 bg-[#252525] rounded-full overflow-hidden p-[0.5px] border border-[#444444]/15">
             <div className="h-full bg-gradient-to-r from-[#6366f1] to-[#06b6d4] rounded-full" style={{ width: "82%" }} />
           </div>
         </div>

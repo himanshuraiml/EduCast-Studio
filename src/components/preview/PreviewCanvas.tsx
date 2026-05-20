@@ -67,8 +67,14 @@ export default function PreviewCanvas({
   const streamEmitted  = useRef(false);
 
   const { activeLayout } = useLayout();
-  const { screenStream, cameraStream } = useDevices();
+  const { screenStream, cameraStream, cameraSources, activeCameraSourceId } = useDevices();
   const { state } = useRecording();
+
+  // When a multi-cam source is active, use its stream instead of the single cameraStream
+  const activeCamStream =
+    activeCameraSourceId
+      ? (cameraSources.find((s) => s.deviceId === activeCameraSourceId)?.stream ?? cameraStream)
+      : cameraStream;
 
   const [fps, setFps]             = useState(0);
   const [audioLevel, setAudioLevel] = useState(0);
@@ -114,13 +120,13 @@ export default function PreviewCanvas({
   }, [screenStream]);
 
   useEffect(() => {
-    if (cameraStream && cameraVideoRef.current) {
-      cameraVideoRef.current.srcObject = cameraStream;
+    if (activeCamStream && cameraVideoRef.current) {
+      cameraVideoRef.current.srcObject = activeCamStream;
       cameraVideoRef.current.play().catch(() => null);
       if (screenStream) initAudioAnalyser(screenStream);
-      else initAudioAnalyser(cameraStream);
+      else initAudioAnalyser(activeCamStream);
     }
-  }, [cameraStream, screenStream, initAudioAnalyser]);
+  }, [activeCamStream, screenStream, initAudioAnalyser]);
 
   const draw = useCallback((now: number) => {
     const canvas = canvasRef.current;
@@ -146,7 +152,7 @@ export default function PreviewCanvas({
     const H = canvas.height;
     const { screen, camera } = getRegions(activeLayout);
 
-    ctx.fillStyle = "#0f0f11";
+    ctx.fillStyle = "#0f0f0f";
     ctx.fillRect(0, 0, W, H);
 
     // ── Screen / slides (contain — show entire content) ──
@@ -455,7 +461,7 @@ export default function PreviewCanvas({
   const fpsColor = fps < 15 ? "text-red-500" : fps < 30 ? "text-amber-400" : "text-green-400";
 
   return (
-    <div className="relative w-full h-full bg-[#0f0f11]">
+    <div className="relative w-full h-full bg-[#0f0f0f]">
       <video ref={screenVideoRef} className="hidden" muted playsInline />
       <video ref={cameraVideoRef} className="hidden" muted playsInline />
 
@@ -510,7 +516,7 @@ export default function PreviewCanvas({
       </div>
 
       {/* No source placeholder */}
-      {!screenStream && !cameraStream && (
+      {!screenStream && !activeCamStream && (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-[#908fa0] select-none pointer-events-none gap-2">
           <span className="material-symbols-outlined text-[48px] opacity-30">videocam_off</span>
           <p className="text-sm font-mono opacity-50">Select a screen or camera source to begin</p>

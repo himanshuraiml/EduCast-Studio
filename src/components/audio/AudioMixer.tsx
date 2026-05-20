@@ -83,11 +83,11 @@ function VerticalFader({ value, onChange }: { value: number; onChange: (v: numbe
     <div
       ref={trackRef}
       onMouseDown={onMouseDown}
-      className="relative rounded cursor-pointer select-none bg-[#0a1020]"
+      className="relative rounded cursor-pointer select-none bg-[#161616]"
       style={{ width: 22, height: "100%" }}
     >
       {/* Unity line */}
-      <div className="absolute left-0 right-0 border-t border-[#464554]/40" style={{ top: "22%" }} />
+      <div className="absolute left-0 right-0 border-t border-[#444444]/40" style={{ top: "22%" }} />
       {/* Handle */}
       <div
         className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-[3px] cursor-grab select-none"
@@ -95,8 +95,8 @@ function VerticalFader({ value, onChange }: { value: number; onChange: (v: numbe
           top: `${handlePct}%`,
           width: 22,
           height: 26,
-          background: "#2d3449",
-          border: "1px solid #464554",
+          background: "#2e2e2e",
+          border: "1px solid #444444",
           borderRadius: 3,
         }}
       >
@@ -136,7 +136,7 @@ function HorizFader({ value, onChange }: { value: number; onChange: (v: number) 
     <div
       ref={trackRef}
       onMouseDown={onMouseDown}
-      className="relative h-5 rounded cursor-pointer select-none bg-[#0a1020] w-full"
+      className="relative h-5 rounded cursor-pointer select-none bg-[#161616] w-full"
     >
       <div
         className="absolute top-1/2 -translate-y-1/2 flex flex-row items-center justify-center gap-[3px] cursor-grab"
@@ -144,8 +144,8 @@ function HorizFader({ value, onChange }: { value: number; onChange: (v: number) 
           left: `${value * 76}%`,
           width: 34,
           height: 18,
-          background: "#2d3449",
-          border: "1px solid #464554",
+          background: "#2e2e2e",
+          border: "1px solid #444444",
           borderRadius: 3,
         }}
       >
@@ -161,13 +161,13 @@ function ChannelStrip({ ch, onUpdate }: { ch: Channel; onUpdate: (id: string, p:
   return (
     <div className="flex flex-col gap-2 min-w-[120px] max-w-[160px] flex-1">
       {/* Name */}
-      <div className="bg-[#131b2e] border border-[#2d3449] rounded-lg px-3 py-2">
+      <div className="bg-[#121212] border border-[#2e2e2e] rounded-lg px-3 py-2">
         <span className="text-[11px] font-mono text-[#dae2fd] truncate block">{ch.name}</span>
       </div>
 
       {/* Gain pill */}
       <div className="flex justify-center">
-        <span className="text-[11px] font-mono text-[#dae2fd] bg-[#131b2e] border border-[#2d3449] rounded px-3 py-0.5">
+        <span className="text-[11px] font-mono text-[#dae2fd] bg-[#121212] border border-[#2e2e2e] rounded px-3 py-0.5">
           {ch.gain}
         </span>
       </div>
@@ -186,7 +186,7 @@ function ChannelStrip({ ch, onUpdate }: { ch: Channel; onUpdate: (id: string, p:
         className={`py-1.5 rounded border text-[10px] font-bold font-mono uppercase tracking-widest transition-all ${
           ch.muted
             ? "bg-[#ff516a]/20 border-[#ff516a]/50 text-[#ff516a]"
-            : "border-[#2d3449] text-[#464554] hover:text-[#908fa0]"
+            : "border-[#2e2e2e] text-[#444444] hover:text-[#908fa0]"
         }`}
       >
         MUTE
@@ -198,7 +198,7 @@ function ChannelStrip({ ch, onUpdate }: { ch: Channel; onUpdate: (id: string, p:
         className={`py-1.5 rounded border text-[10px] font-bold font-mono uppercase tracking-widest transition-all ${
           ch.soloed
             ? "bg-[#c0c1ff]/20 border-[#c0c1ff]/50 text-[#c0c1ff]"
-            : "border-[#2d3449] text-[#464554] hover:text-[#908fa0]"
+            : "border-[#2e2e2e] text-[#444444] hover:text-[#908fa0]"
         }`}
       >
         SOLO
@@ -237,18 +237,18 @@ export default function AudioMixer() {
   const masterPeak = -0.5;
 
   return (
-    <div className="flex flex-col h-full bg-[#070e20]">
+    <div className="flex flex-col h-full bg-[#0d0d0d]">
 
       {/* ── Main area ── */}
       <div className="flex-1 flex gap-4 p-5 min-h-0 overflow-hidden">
 
         {/* INPUT CHANNELS */}
-        <div className="flex-1 bg-[#0d1529] border border-[#2d3449] rounded-xl overflow-hidden flex flex-col min-h-0">
-          <div className="flex items-center gap-2 px-4 py-3 border-b border-[#2d3449] shrink-0">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="w-3.5 h-3.5 text-[#464554]">
+        <div className="flex-1 bg-[#161616] border border-[#2e2e2e] rounded-xl overflow-hidden flex flex-col min-h-0">
+          <div className="flex items-center gap-2 px-4 py-3 border-b border-[#2e2e2e] shrink-0">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="w-3.5 h-3.5 text-[#444444]">
               <rect x="1" y="4" width="3" height="9" rx="1"/><rect x="6" y="6" width="3" height="7" rx="1"/><rect x="11" y="2" width="3" height="11" rx="1"/>
             </svg>
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#464554]">Input Channels</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#444444]">Input Channels</span>
           </div>
 
           <div className="flex-1 flex gap-5 px-5 py-4 overflow-x-auto min-h-0">
@@ -258,7 +258,7 @@ export default function AudioMixer() {
 
             {/* Add channel */}
             <div className="flex items-center justify-center px-3">
-              <button className="w-10 h-10 rounded-full border border-[#2d3449] text-[#2d3449] hover:text-[#908fa0] hover:border-[#464554] transition-all text-xl font-light flex items-center justify-center">
+              <button className="w-10 h-10 rounded-full border border-[#2e2e2e] text-[#2e2e2e] hover:text-[#908fa0] hover:border-[#444444] transition-all text-xl font-light flex items-center justify-center">
                 +
               </button>
             </div>
@@ -269,15 +269,15 @@ export default function AudioMixer() {
         <div className="flex flex-col gap-4 w-[210px] shrink-0 min-h-0">
 
           {/* MASTER BUS */}
-          <div className="flex-1 bg-[#0d1529] border border-[#2d3449] rounded-xl overflow-hidden flex flex-col min-h-0">
-            <div className="flex items-center justify-between px-3 py-2.5 border-b border-[#2d3449] shrink-0">
+          <div className="flex-1 bg-[#161616] border border-[#2e2e2e] rounded-xl overflow-hidden flex flex-col min-h-0">
+            <div className="flex items-center justify-between px-3 py-2.5 border-b border-[#2e2e2e] shrink-0">
               <div className="flex items-center gap-2">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="w-3.5 h-3.5 text-[#464554]">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="w-3.5 h-3.5 text-[#444444]">
                   <path d="M8 1v14M5 4v8M2 7v2M11 3v10M14 6v4"/>
                 </svg>
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#464554]">Master Bus</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#444444]">Master Bus</span>
               </div>
-              <span className="text-[9px] font-mono font-bold text-[#908fa0] bg-[#131b2e] border border-[#2d3449] px-1.5 py-0.5 rounded">
+              <span className="text-[9px] font-mono font-bold text-[#908fa0] bg-[#121212] border border-[#2e2e2e] px-1.5 py-0.5 rounded">
                 {masterPeak.toFixed(1)} DBFS PEAK
               </span>
             </div>
@@ -286,7 +286,7 @@ export default function AudioMixer() {
               {/* dB Scale */}
               <div className="flex flex-col justify-between text-right shrink-0 py-0.5">
                 {MASTER_SCALE.map((s) => (
-                  <span key={s} className="text-[9px] font-mono text-[#464554] leading-none">{s}</span>
+                  <span key={s} className="text-[9px] font-mono text-[#444444] leading-none">{s}</span>
                 ))}
               </div>
 
@@ -303,12 +303,12 @@ export default function AudioMixer() {
           </div>
 
           {/* MONITORING */}
-          <div className="bg-[#0d1529] border border-[#2d3449] rounded-xl overflow-hidden shrink-0">
-            <div className="flex items-center gap-2 px-3 py-2.5 border-b border-[#2d3449]">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="w-3.5 h-3.5 text-[#464554]">
+          <div className="bg-[#161616] border border-[#2e2e2e] rounded-xl overflow-hidden shrink-0">
+            <div className="flex items-center gap-2 px-3 py-2.5 border-b border-[#2e2e2e]">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="w-3.5 h-3.5 text-[#444444]">
                 <circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/>
               </svg>
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#464554]">Monitoring</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#444444]">Monitoring</span>
             </div>
 
             <div className="px-3 py-3 flex flex-col gap-3">
@@ -316,7 +316,7 @@ export default function AudioMixer() {
                 <span className="text-[11px] text-[#908fa0] font-mono">Level</span>
                 <span className="text-[11px] font-mono text-[#dae2fd]">{Math.round(monitorLevel * 100)}%</span>
               </div>
-              <div className="h-1.5 bg-[#131b2e] rounded-full overflow-hidden">
+              <div className="h-1.5 bg-[#121212] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-[#22c55e] rounded-full transition-none cursor-pointer"
                   style={{ width: `${monitorLevel * 100}%` }}
@@ -329,12 +329,12 @@ export default function AudioMixer() {
               />
               <div className="flex justify-end">
                 <div className="flex flex-col items-center gap-1">
-                  <button className="w-9 h-9 bg-[#131b2e] border border-[#2d3449] rounded-lg flex items-center justify-center text-[#464554] hover:text-[#908fa0] hover:border-[#464554] transition-colors">
+                  <button className="w-9 h-9 bg-[#121212] border border-[#2e2e2e] rounded-lg flex items-center justify-center text-[#444444] hover:text-[#908fa0] hover:border-[#444444] transition-colors">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
                       <path d="M11.5 2.5l2 2-6.5 6.5L4.5 11.5 5 9z"/>
                     </svg>
                   </button>
-                  <span className="text-[9px] font-mono text-[#464554] uppercase tracking-widest">MIX</span>
+                  <span className="text-[9px] font-mono text-[#444444] uppercase tracking-widest">MIX</span>
                 </div>
               </div>
             </div>
@@ -343,20 +343,20 @@ export default function AudioMixer() {
       </div>
 
       {/* ── Status footer ── */}
-      <div className="h-10 bg-[#0d1529] border-t border-[#2d3449] flex items-center px-5 gap-5 shrink-0">
+      <div className="h-10 bg-[#161616] border-t border-[#2e2e2e] flex items-center px-5 gap-5 shrink-0">
         <div className="flex items-center gap-2">
-          <span className="text-[9px] font-mono text-[#464554] uppercase tracking-wider">Sample Rate</span>
+          <span className="text-[9px] font-mono text-[#444444] uppercase tracking-wider">Sample Rate</span>
           <span className="text-[10px] font-mono text-[#908fa0]">48.0 kHz</span>
         </div>
-        <div className="w-px h-3 bg-[#2d3449]" />
+        <div className="w-px h-3 bg-[#2e2e2e]" />
         <div className="flex items-center gap-2">
-          <span className="text-[9px] font-mono text-[#464554] uppercase tracking-wider">Buffer Size</span>
+          <span className="text-[9px] font-mono text-[#444444] uppercase tracking-wider">Buffer Size</span>
           <span className="text-[10px] font-mono text-[#908fa0]">256 Samples</span>
         </div>
         <div className="flex-1" />
         <div className="flex items-center gap-1.5">
           <div className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
-          <span className="text-[10px] font-mono text-[#464554]">Engine Active (Lat: 5.3ms)</span>
+          <span className="text-[10px] font-mono text-[#444444]">Engine Active (Lat: 5.3ms)</span>
         </div>
       </div>
     </div>

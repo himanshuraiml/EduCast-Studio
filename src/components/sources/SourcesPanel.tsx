@@ -28,7 +28,7 @@ function PageHeader({ title, sub }: { title: string; sub: string }) {
     <div className="flex items-start justify-between mb-7 shrink-0">
       <div>
         <h1 className="text-[28px] font-bold text-[#dae2fd] leading-tight">{title}</h1>
-        <p className="text-[12px] font-mono text-[#464554] mt-1">{sub}</p>
+        <p className="text-[12px] font-mono text-[#444444] mt-1">{sub}</p>
       </div>
     </div>
   );
@@ -36,7 +36,7 @@ function PageHeader({ title, sub }: { title: string; sub: string }) {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#464554] mb-3">{children}</p>
+    <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#444444] mb-3">{children}</p>
   );
 }
 
@@ -56,7 +56,7 @@ function SegButton<T extends string | number>({
           className={`px-4 py-2 rounded-lg border text-[11px] font-mono font-bold transition-all ${
             value === o.id
               ? "border-[#c0c1ff]/50 bg-[#c0c1ff]/10 text-[#dae2fd]"
-              : "border-[#2d3449] text-[#464554] hover:text-[#908fa0] hover:border-[#464554]"
+              : "border-[#2e2e2e] text-[#444444] hover:text-[#908fa0] hover:border-[#444444]"
           }`}
         >
           {o.label}
@@ -70,7 +70,7 @@ function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) =>
   return (
     <button
       onClick={() => onChange(!value)}
-      className={`w-10 h-5 rounded-full relative transition-colors shrink-0 ${value ? "bg-[#c0c1ff]" : "bg-[#2d3449]"}`}
+      className={`w-10 h-5 rounded-full relative transition-colors shrink-0 ${value ? "bg-[#c0c1ff]" : "bg-[#2e2e2e]"}`}
     >
       <div
         className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-all ${value ? "left-[22px]" : "left-0.5"}`}
@@ -81,10 +81,10 @@ function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) =>
 
 function ConfigFooter({ onReset, onCancel, onSave }: { onReset: () => void; onCancel: () => void; onSave: () => void }) {
   return (
-    <div className="flex items-center gap-3 pt-5 border-t border-[#2d3449] mt-5">
+    <div className="flex items-center gap-3 pt-5 border-t border-[#2e2e2e] mt-5">
       <button
         onClick={onReset}
-        className="flex items-center gap-1.5 text-[10px] font-mono text-[#464554] hover:text-[#908fa0] transition-colors"
+        className="flex items-center gap-1.5 text-[10px] font-mono text-[#444444] hover:text-[#908fa0] transition-colors"
       >
         <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="w-3 h-3">
           <path d="M2 7a5 5 0 105-5H4M4 2v3H1"/>
@@ -94,7 +94,7 @@ function ConfigFooter({ onReset, onCancel, onSave }: { onReset: () => void; onCa
       <div className="flex-1" />
       <button
         onClick={onCancel}
-        className="px-4 py-2 rounded-lg text-[11px] font-mono text-[#464554] hover:text-[#908fa0] transition-colors"
+        className="px-4 py-2 rounded-lg text-[11px] font-mono text-[#444444] hover:text-[#908fa0] transition-colors"
       >
         Cancel
       </button>
@@ -152,12 +152,12 @@ function MultiCamCell({ source, index }: { source: CameraSource; index: number }
     ref.current.play().catch(() => null);
   }, [source.stream]);
   return (
-    <div className="relative bg-[#070e20] overflow-hidden">
+    <div className="relative bg-[#0d0d0d] overflow-hidden">
       {source.stream ? (
         <video ref={ref} autoPlay muted playsInline className="w-full h-full object-cover" />
       ) : (
         <div className="w-full h-full flex items-center justify-center">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="w-8 h-8 text-[#2d3449]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="w-8 h-8 text-[#2e2e2e]">
             <path d="M15 10l4.553-2.069A1 1 0 0121 8.882v6.236a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
           </svg>
         </div>
@@ -213,7 +213,7 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
     <div className="mt-5 flex flex-col gap-5">
       <div className="grid grid-cols-2 gap-5">
         <div>
-          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#464554] mb-2.5">Output Resolution</p>
+          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#444444] mb-2.5">Output Resolution</p>
           <SegButton
             value={resolution}
             options={[
@@ -225,11 +225,11 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
           />
         </div>
         <div>
-          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#464554] mb-2.5">Color Profile</p>
+          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#444444] mb-2.5">Color Profile</p>
           <select
             value={colorProfile}
             onChange={(e) => setColorProfile(e.target.value)}
-            className="w-full bg-[#131b2e] border border-[#2d3449] rounded-lg px-3 py-2 text-[12px] font-mono text-[#dae2fd] focus:outline-none focus:border-[#c0c1ff]/40 cursor-pointer"
+            className="w-full bg-[#121212] border border-[#2e2e2e] rounded-lg px-3 py-2 text-[12px] font-mono text-[#dae2fd] focus:outline-none focus:border-[#c0c1ff]/40 cursor-pointer"
           >
             {["S-Log3 (Native)", "Rec.709", "HDR (HLG)", "Custom"].map((p) => (
               <option key={p}>{p}</option>
@@ -239,7 +239,7 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
       </div>
       <div className="grid grid-cols-2 gap-5">
         <div>
-          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#464554] mb-2.5">Frame Rate</p>
+          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#444444] mb-2.5">Frame Rate</p>
           <SegButton
             value={fps}
             options={[
@@ -253,7 +253,7 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[11px] font-mono font-bold text-[#908fa0]">Hardware Encoding</p>
-            <p className="text-[10px] font-mono text-[#464554]">Use GPU (NVENC) for processing</p>
+            <p className="text-[10px] font-mono text-[#444444]">Use GPU (NVENC) for processing</p>
           </div>
           <Toggle value={hwEncoding} onChange={setHwEncoding} />
         </div>
@@ -271,13 +271,13 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
 
       {/* ── Mode switcher ── */}
       <div className="flex items-center gap-3 mb-5 shrink-0">
-        <div className="flex gap-1 p-1 rounded-xl bg-[#0d1525] border border-[#1a2235]">
+        <div className="flex gap-1 p-1 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a]">
           <button
             onClick={() => setCamMode("single")}
             className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all ${
               camMode === "single"
                 ? "bg-[#c0c1ff]/15 border border-[#c0c1ff]/30 text-[#c0c1ff]"
-                : "text-[#464554] hover:text-[#908fa0]"
+                : "text-[#444444] hover:text-[#908fa0]"
             }`}
           >
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="w-3.5 h-3.5">
@@ -291,7 +291,7 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
             className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all ${
               camMode === "multi"
                 ? "bg-[#c0c1ff]/15 border border-[#c0c1ff]/30 text-[#c0c1ff]"
-                : "text-[#464554] hover:text-[#908fa0]"
+                : "text-[#444444] hover:text-[#908fa0]"
             }`}
           >
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="w-3.5 h-3.5">
@@ -310,7 +310,7 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
           </span>
         )}
         {camMode === "multi" && activeSources.length === 0 && (
-          <span className="text-[10px] font-mono text-[#464554]">Enable cameras from the list below</span>
+          <span className="text-[10px] font-mono text-[#444444]">Enable cameras from the list below</span>
         )}
       </div>
 
@@ -331,14 +331,14 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
                     key={cam.deviceId}
                     onClick={() => setSelectedCamera(cam.deviceId)}
                     className={`flex gap-3 p-3 rounded-xl border text-left transition-all ${
-                      isActive ? "bg-[#131b2e] border-[#c0c1ff]/25" : "border-[#1a2235] hover:border-[#2d3449]"
+                      isActive ? "bg-[#121212] border-[#c0c1ff]/25" : "border-[#2a2a2a] hover:border-[#2e2e2e]"
                     }`}
                   >
-                    <div className="w-[110px] h-[66px] rounded-lg bg-[#0a1020] border border-[#2d3449] overflow-hidden shrink-0 flex items-center justify-center relative">
+                    <div className="w-[110px] h-[66px] rounded-lg bg-[#161616] border border-[#2e2e2e] overflow-hidden shrink-0 flex items-center justify-center relative">
                       {isActive && cameraStream ? (
                         <video autoPlay muted playsInline ref={isActive ? previewRef : undefined} className="w-full h-full object-cover" />
                       ) : (
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="w-7 h-7 text-[#2d3449]">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="w-7 h-7 text-[#2e2e2e]">
                           <path d="M15 10l4.553-2.069A1 1 0 0121 8.882v6.236a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
                         </svg>
                       )}
@@ -350,20 +350,20 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
                       <div>
                         <div className="flex items-center justify-between mb-0.5">
                           <span className="text-[13px] font-bold text-[#dae2fd] truncate">{label.split("(")[0].trim()}</span>
-                          <span className={`text-[9px] font-mono font-bold shrink-0 ml-2 ${isActive ? "text-[#22c55e]" : "text-[#464554]"}`}>
+                          <span className={`text-[9px] font-mono font-bold shrink-0 ml-2 ${isActive ? "text-[#22c55e]" : "text-[#444444]"}`}>
                             {isActive ? <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] inline-block" />ACTIVE</span> : "STANDBY"}
                           </span>
                         </div>
-                        <p className="text-[10px] font-mono text-[#464554] truncate">{label}</p>
+                        <p className="text-[10px] font-mono text-[#444444] truncate">{label}</p>
                       </div>
                       <div className="flex items-center justify-between mt-1">
-                        <span className={`flex items-center gap-1 text-[10px] font-mono ${isActive ? "text-[#22c55e]" : "text-[#464554]"}`}>
+                        <span className={`flex items-center gap-1 text-[10px] font-mono ${isActive ? "text-[#22c55e]" : "text-[#444444]"}`}>
                           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="w-3 h-3">
                             {isActive ? <><circle cx="6" cy="6" r="4"/><path d="M4 6l1.5 1.5L8 4"/></> : <circle cx="6" cy="6" r="4"/>}
                           </svg>
                           {isActive ? "Enabled" : "Disabled"}
                         </span>
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="w-3.5 h-3.5 text-[#2d3449]">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="w-3.5 h-3.5 text-[#2e2e2e]">
                           <path d="M3 4h10M3 8h10M3 12h10"/>
                         </svg>
                       </div>
@@ -383,16 +383,16 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
                   key={cam.deviceId}
                   onClick={() => !isLoading && toggleMultiCam(cam.deviceId, label)}
                   className={`flex gap-3 p-3 rounded-xl border text-left transition-all ${
-                    isEnabled ? "bg-[#131b2e] border-[#c0c1ff]/25" : "border-[#1a2235] hover:border-[#2d3449]"
+                    isEnabled ? "bg-[#121212] border-[#c0c1ff]/25" : "border-[#2a2a2a] hover:border-[#2e2e2e]"
                   }`}
                 >
-                  <div className="w-[110px] h-[66px] rounded-lg bg-[#0a1020] border border-[#2d3449] overflow-hidden shrink-0 flex items-center justify-center relative">
+                  <div className="w-[110px] h-[66px] rounded-lg bg-[#161616] border border-[#2e2e2e] overflow-hidden shrink-0 flex items-center justify-center relative">
                     {isLoading ? (
                       <div className="w-5 h-5 border-2 border-[#c0c1ff]/30 border-t-[#c0c1ff] rounded-full animate-spin" />
                     ) : isEnabled && srcStream ? (
                       <CamStreamThumb stream={srcStream} />
                     ) : (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="w-7 h-7 text-[#2d3449]">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="w-7 h-7 text-[#2e2e2e]">
                         <path d="M15 10l4.553-2.069A1 1 0 0121 8.882v6.236a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
                       </svg>
                     )}
@@ -409,14 +409,14 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
                     <div>
                       <div className="flex items-center justify-between mb-0.5">
                         <span className="text-[13px] font-bold text-[#dae2fd] truncate">{label.split("(")[0].trim()}</span>
-                        <span className={`text-[9px] font-mono font-bold shrink-0 ml-2 ${isEnabled ? "text-[#c0c1ff]" : "text-[#464554]"}`}>
+                        <span className={`text-[9px] font-mono font-bold shrink-0 ml-2 ${isEnabled ? "text-[#c0c1ff]" : "text-[#444444]"}`}>
                           {isLoading ? "LOADING…" : isEnabled ? "ENABLED" : "OFF"}
                         </span>
                       </div>
-                      <p className="text-[10px] font-mono text-[#464554] truncate">{label}</p>
+                      <p className="text-[10px] font-mono text-[#444444] truncate">{label}</p>
                     </div>
                     <div className="flex items-center justify-between mt-1">
-                      <span className={`text-[10px] font-mono ${isEnabled ? "text-[#c0c1ff]/60" : "text-[#464554]"}`}>
+                      <span className={`text-[10px] font-mono ${isEnabled ? "text-[#c0c1ff]/60" : "text-[#444444]"}`}>
                         {isLoading ? "Starting stream…" : isEnabled ? `Slot ${camIndex + 1} of composite` : "Click to add to composite"}
                       </span>
                       <Toggle value={isEnabled} onChange={() => !isLoading && toggleMultiCam(cam.deviceId, label)} />
@@ -425,19 +425,19 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
                 </button>
               );
             }) : (
-              <div className="flex flex-col items-center gap-3 py-8 text-center border border-[#1a2235] rounded-xl">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="w-8 h-8 text-[#2d3449]">
+              <div className="flex flex-col items-center gap-3 py-8 text-center border border-[#2a2a2a] rounded-xl">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="w-8 h-8 text-[#2e2e2e]">
                   <path d="M15 10l4.553-2.069A1 1 0 0121 8.882v6.236a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
                 </svg>
-                <p className="text-[11px] font-mono text-[#464554]">No cameras detected</p>
+                <p className="text-[11px] font-mono text-[#444444]">No cameras detected</p>
               </div>
             )}
 
             {/* Disconnected placeholder — single mode only */}
             {camMode === "single" && (
-              <div className="flex gap-3 p-3 rounded-xl border border-[#1a2235]">
-                <div className="w-[110px] h-[66px] rounded-lg bg-[#0a1020] border border-[#1a2235] shrink-0 flex items-center justify-center">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="w-6 h-6 text-[#2d3449]">
+              <div className="flex gap-3 p-3 rounded-xl border border-[#2a2a2a]">
+                <div className="w-[110px] h-[66px] rounded-lg bg-[#161616] border border-[#2a2a2a] shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="w-6 h-6 text-[#2e2e2e]">
                     <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
                   </svg>
                 </div>
@@ -450,10 +450,10 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
                         DISCONNECTED
                       </span>
                     </div>
-                    <p className="text-[10px] font-mono text-[#464554]">Cam Link 4K • No Signal</p>
+                    <p className="text-[10px] font-mono text-[#444444]">Cam Link 4K • No Signal</p>
                   </div>
                   <button className="text-left mt-1">
-                    <span className="text-[10px] font-mono text-[#908fa0] bg-[#131b2e] border border-[#2d3449] rounded px-2.5 py-1 hover:border-[#464554] transition-colors">
+                    <span className="text-[10px] font-mono text-[#908fa0] bg-[#121212] border border-[#2e2e2e] rounded px-2.5 py-1 hover:border-[#444444] transition-colors">
                       Re-scan Port
                     </span>
                   </button>
@@ -469,12 +469,12 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
           {camMode === "single" ? (
             <>
               {/* Single-cam preview */}
-              <div className="relative bg-[#0a1020] rounded-2xl overflow-hidden border border-[#2d3449] aspect-video w-full shrink-0">
+              <div className="relative bg-[#161616] rounded-2xl overflow-hidden border border-[#2e2e2e] aspect-video w-full shrink-0">
                 {cameraStream ? (
                   <video autoPlay muted playsInline className="w-full h-full object-cover" ref={previewRef} />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" className="w-20 h-20 text-[#1a2235]">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" className="w-20 h-20 text-[#2a2a2a]">
                       <path d="M15 10l4.553-2.069A1 1 0 0121 8.882v6.236a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
                     </svg>
                   </div>
@@ -490,7 +490,7 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
                     </span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <span className="text-[9px] font-mono text-[#464554] uppercase tracking-widest">Bitrate</span>
+                    <span className="text-[9px] font-mono text-[#444444] uppercase tracking-widest">Bitrate</span>
                     <span className="text-[10px] font-mono font-bold text-[#dae2fd]">24.5 Mbps</span>
                   </div>
                 </div>
@@ -500,7 +500,7 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
           ) : (
             <>
               {/* Multi-cam composite preview */}
-              <div className="relative bg-[#0a1020] rounded-2xl overflow-hidden border border-[#2d3449] aspect-video w-full shrink-0">
+              <div className="relative bg-[#161616] rounded-2xl overflow-hidden border border-[#2e2e2e] aspect-video w-full shrink-0">
                 {activeSources.length > 0 ? (
                   <div
                     className="w-full h-full grid"
@@ -512,14 +512,14 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
                   </div>
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center gap-3">
-                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" className="w-16 h-16 text-[#1a2235]">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" className="w-16 h-16 text-[#2a2a2a]">
                       <rect x="2"  y="2"  width="20" height="20" rx="3"/>
                       <rect x="26" y="2"  width="20" height="20" rx="3"/>
                       <rect x="2"  y="26" width="20" height="20" rx="3"/>
                       <rect x="26" y="26" width="20" height="20" rx="3"/>
                     </svg>
-                    <p className="text-[11px] font-mono text-[#2d3449]">No cameras in composite</p>
-                    <p className="text-[10px] font-mono text-[#1a2235]">Toggle cameras from the list to build your grid</p>
+                    <p className="text-[11px] font-mono text-[#2e2e2e]">No cameras in composite</p>
+                    <p className="text-[10px] font-mono text-[#2a2a2a]">Toggle cameras from the list to build your grid</p>
                   </div>
                 )}
                 <div className="absolute bottom-0 left-0 right-0 bg-black/60 backdrop-blur-sm flex items-center justify-between px-4 py-2.5">
@@ -532,7 +532,7 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
                       Multi-Camera Composite — {activeSources.length} source{activeSources.length !== 1 ? "s" : ""}
                     </span>
                   </div>
-                  <span className="text-[9px] font-mono text-[#464554] uppercase tracking-widest">
+                  <span className="text-[9px] font-mono text-[#444444] uppercase tracking-widest">
                     {activeSources.length > 0
                       ? `${gridCols}×${Math.ceil(activeSources.length / gridCols)} GRID`
                       : "IDLE"}
@@ -544,12 +544,12 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
               {activeSources.length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-2 shrink-0">
                   {activeSources.map((src, i) => (
-                    <div key={src.deviceId} className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0d1525] border border-[#1a2235]">
+                    <div key={src.deviceId} className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1a1a1a] border border-[#2a2a2a]">
                       <span className="w-4 h-4 rounded bg-[#c0c1ff]/20 border border-[#c0c1ff]/30 flex items-center justify-center text-[8px] font-mono font-bold text-[#c0c1ff]">{i + 1}</span>
                       <span className="text-[10px] font-mono text-[#908fa0] max-w-[120px] truncate">{src.label || `Camera ${i + 1}`}</span>
                       <button
                         onClick={() => removeCamSvc(src.deviceId)}
-                        className="text-[#464554] hover:text-[#ff516a] transition-colors ml-0.5"
+                        className="text-[#444444] hover:text-[#ff516a] transition-colors ml-0.5"
                         title="Remove from composite"
                       >
                         <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="w-2.5 h-2.5">
@@ -616,14 +616,14 @@ function DisplaySourcePanel() {
             <div
               key={d.id}
               className={`flex gap-3 p-3 rounded-xl border transition-all ${
-                d.active ? "bg-[#131b2e] border-[#c0c1ff]/25" : "border-[#1a2235]"
+                d.active ? "bg-[#121212] border-[#c0c1ff]/25" : "border-[#2a2a2a]"
               }`}
             >
-              <div className="w-[110px] h-[66px] rounded-lg bg-[#0a1020] border border-[#2d3449] shrink-0 flex items-center justify-center overflow-hidden">
+              <div className="w-[110px] h-[66px] rounded-lg bg-[#161616] border border-[#2e2e2e] shrink-0 flex items-center justify-center overflow-hidden">
                 {d.active && screenStream ? (
                   <video ref={previewRef} autoPlay muted playsInline className="w-full h-full object-cover" />
                 ) : (
-                  <span className="material-symbols-outlined text-[#2d3449]" style={{ fontSize: 28 }}>
+                  <span className="material-symbols-outlined text-[#2e2e2e]" style={{ fontSize: 28 }}>
                     {d.id === "primary" ? "monitor" : "window"}
                   </span>
                 )}
@@ -632,13 +632,13 @@ function DisplaySourcePanel() {
                 <div>
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[13px] font-bold text-[#dae2fd]">{d.label}</span>
-                    <span className={`text-[9px] font-mono font-bold ${d.active ? "text-[#22c55e]" : "text-[#464554]"}`}>
+                    <span className={`text-[9px] font-mono font-bold ${d.active ? "text-[#22c55e]" : "text-[#444444]"}`}>
                       {d.active ? (
                         <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] inline-block" />ACTIVE</span>
                       ) : "STANDBY"}
                     </span>
                   </div>
-                  <p className="text-[10px] font-mono text-[#464554]">{d.sub}</p>
+                  <p className="text-[10px] font-mono text-[#444444]">{d.sub}</p>
                 </div>
                 {d.id === "primary" && (
                   <button
@@ -646,7 +646,7 @@ function DisplaySourcePanel() {
                     className={`mt-1 text-left text-[10px] font-mono font-bold px-2.5 py-1 rounded border transition-all ${
                       screenStream
                         ? "border-[#ff516a]/40 text-[#ff516a] bg-[#ff516a]/10 hover:bg-[#ff516a]/20"
-                        : "border-[#2d3449] text-[#908fa0] bg-[#131b2e] hover:border-[#464554]"
+                        : "border-[#2e2e2e] text-[#908fa0] bg-[#121212] hover:border-[#444444]"
                     }`}
                   >
                     {screenStream ? "Stop Capture" : "Start Capture"}
@@ -660,13 +660,13 @@ function DisplaySourcePanel() {
 
       {/* Right */}
       <div className="flex-1 flex flex-col min-h-0 min-w-0 overflow-y-auto">
-        <div className="relative bg-[#0a1020] rounded-2xl overflow-hidden border border-[#2d3449] aspect-video w-full shrink-0">
+        <div className="relative bg-[#161616] rounded-2xl overflow-hidden border border-[#2e2e2e] aspect-video w-full shrink-0">
           {screenStream ? (
             <video ref={previewRef} autoPlay muted playsInline className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center gap-3">
-              <span className="material-symbols-outlined text-[#1a2235]" style={{ fontSize: 64 }}>monitor</span>
-              <p className="text-[11px] font-mono text-[#2d3449]">No capture source active</p>
+              <span className="material-symbols-outlined text-[#2a2a2a]" style={{ fontSize: 64 }}>monitor</span>
+              <p className="text-[11px] font-mono text-[#2e2e2e]">No capture source active</p>
             </div>
           )}
           <CropOverlay label="Capture Region" />
@@ -675,30 +675,30 @@ function DisplaySourcePanel() {
               <span className="material-symbols-outlined text-[#dae2fd]" style={{ fontSize: 14 }}>monitor</span>
               <span className="text-[11px] font-mono text-[#dae2fd]">Primary Display — 2560×1440</span>
             </div>
-            <span className="text-[9px] font-mono text-[#464554] uppercase">{screenStream ? "LIVE" : "IDLE"}</span>
+            <span className="text-[9px] font-mono text-[#444444] uppercase">{screenStream ? "LIVE" : "IDLE"}</span>
           </div>
         </div>
 
         <div className="mt-5 flex flex-col gap-5">
           <div className="grid grid-cols-2 gap-5">
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#464554] mb-2.5">Capture Resolution</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#444444] mb-2.5">Capture Resolution</p>
               <SegButton value={resolution} options={[{id:"4k" as Resolution,label:"4K"},{id:"1080p" as Resolution,label:"1080p"},{id:"720p" as Resolution,label:"720p"}]} onChange={setResolution} />
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#464554] mb-2.5">Frame Rate</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#444444] mb-2.5">Frame Rate</p>
               <SegButton value={fps} options={[{id:60 as FPS,label:"60 FPS"},{id:30 as FPS,label:"30 FPS"},{id:24 as FPS,label:"24 FPS"}]} onChange={setFps} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-5">
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#464554] mb-2.5">Color Mode</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#444444] mb-2.5">Color Mode</p>
               <SegButton value={colorMode} options={[{id:"full" as "full",label:"Full Color"},{id:"grayscale" as "grayscale",label:"Grayscale"}]} onChange={setColorMode} />
             </div>
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[11px] font-mono font-bold text-[#908fa0]">Show Cursor</p>
-                <p className="text-[10px] font-mono text-[#464554]">Include mouse pointer in capture</p>
+                <p className="text-[10px] font-mono text-[#444444]">Include mouse pointer in capture</p>
               </div>
               <Toggle value={showCursor} onChange={setShowCursor} />
             </div>
@@ -769,29 +769,29 @@ function AudioSourcePanel() {
                 key={mic.deviceId}
                 onClick={() => setSelectedMic(mic.deviceId)}
                 className={`flex gap-3 p-3 rounded-xl border text-left transition-all ${
-                  isActive ? "bg-[#131b2e] border-[#c0c1ff]/25" : "border-[#1a2235] hover:border-[#2d3449]"
+                  isActive ? "bg-[#121212] border-[#c0c1ff]/25" : "border-[#2a2a2a] hover:border-[#2e2e2e]"
                 }`}
               >
-                <div className="w-[110px] h-[66px] rounded-lg bg-[#0a1020] border border-[#2d3449] shrink-0 flex items-center justify-center overflow-hidden px-2">
+                <div className="w-[110px] h-[66px] rounded-lg bg-[#161616] border border-[#2e2e2e] shrink-0 flex items-center justify-center overflow-hidden px-2">
                   {isActive ? (
                     <div className="w-full h-full py-2">
                       <AudioMeter level={level} />
                     </div>
                   ) : (
-                    <span className="material-symbols-outlined text-[#2d3449]" style={{ fontSize: 28 }}>mic</span>
+                    <span className="material-symbols-outlined text-[#2e2e2e]" style={{ fontSize: 28 }}>mic</span>
                   )}
                 </div>
                 <div className="flex-1 flex flex-col justify-between py-0.5">
                   <div>
                     <div className="flex items-center justify-between mb-0.5">
                       <span className="text-[13px] font-bold text-[#dae2fd] truncate">{label.split("(")[0].trim()}</span>
-                      <span className={`text-[9px] font-mono font-bold shrink-0 ml-2 ${isActive ? "text-[#22c55e]" : "text-[#464554]"}`}>
+                      <span className={`text-[9px] font-mono font-bold shrink-0 ml-2 ${isActive ? "text-[#22c55e]" : "text-[#444444]"}`}>
                         {isActive ? <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] inline-block" />ACTIVE</span> : "STANDBY"}
                       </span>
                     </div>
-                    <p className="text-[10px] font-mono text-[#464554] truncate">{label}</p>
+                    <p className="text-[10px] font-mono text-[#444444] truncate">{label}</p>
                   </div>
-                  <span className="flex items-center gap-1 text-[10px] font-mono text-[#464554] mt-1">
+                  <span className="flex items-center gap-1 text-[10px] font-mono text-[#444444] mt-1">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="w-3 h-3"><circle cx="6" cy="6" r="4"/>{isActive && <path d="M4 6l1.5 1.5L8 4"/>}</svg>
                     {isActive ? "Enabled" : "Disabled"}
                   </span>
@@ -799,9 +799,9 @@ function AudioSourcePanel() {
               </button>
             );
           }) : (
-            <div className="flex flex-col items-center gap-3 py-8 border border-[#1a2235] rounded-xl">
-              <span className="material-symbols-outlined text-[#2d3449]" style={{ fontSize: 36 }}>mic_off</span>
-              <p className="text-[11px] font-mono text-[#464554]">No audio devices detected</p>
+            <div className="flex flex-col items-center gap-3 py-8 border border-[#2a2a2a] rounded-xl">
+              <span className="material-symbols-outlined text-[#2e2e2e]" style={{ fontSize: 36 }}>mic_off</span>
+              <p className="text-[11px] font-mono text-[#444444]">No audio devices detected</p>
             </div>
           )}
         </div>
@@ -810,7 +810,7 @@ function AudioSourcePanel() {
       {/* Right */}
       <div className="flex-1 flex flex-col min-h-0 min-w-0 overflow-y-auto">
         {/* Level visualizer */}
-        <div className="relative bg-[#0a1020] rounded-2xl overflow-hidden border border-[#2d3449] w-full shrink-0" style={{ height: 280 }}>
+        <div className="relative bg-[#161616] rounded-2xl overflow-hidden border border-[#2e2e2e] w-full shrink-0" style={{ height: 280 }}>
           <div className="absolute inset-0 px-8 py-6">
             <AudioMeter level={level} />
           </div>
@@ -821,7 +821,7 @@ function AudioSourcePanel() {
                 {activeMic ? (activeMic.label?.split("(")[0].trim() || "Microphone") : "No Device"} — 48kHz
               </span>
             </div>
-            <span className="text-[9px] font-mono text-[#464554] uppercase">
+            <span className="text-[9px] font-mono text-[#444444] uppercase">
               {selectedMicId ? "LIVE" : "IDLE"}
             </span>
           </div>
@@ -830,30 +830,30 @@ function AudioSourcePanel() {
         <div className="mt-5 flex flex-col gap-5">
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#464554] mb-2.5">Sample Rate</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#444444] mb-2.5">Sample Rate</p>
               <SegButton value={sampleRate} options={[{id:"48kHz" as "48kHz",label:"48 kHz"},{id:"44.1kHz" as "44.1kHz",label:"44.1 kHz"}]} onChange={setSampleRate} />
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#464554] mb-2.5">Bit Depth</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#444444] mb-2.5">Bit Depth</p>
               <SegButton value={bitDepth} options={[{id:"24bit" as "24bit",label:"24-bit"},{id:"16bit" as "16bit",label:"16-bit"}]} onChange={setBitDepth} />
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#464554] mb-2.5">Channels</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#444444] mb-2.5">Channels</p>
               <SegButton value={channels} options={[{id:"stereo" as "stereo",label:"Stereo"},{id:"mono" as "mono",label:"Mono"}]} onChange={setChannels} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-5">
-            <div className="flex items-center justify-between p-3 border border-[#1a2235] rounded-xl">
+            <div className="flex items-center justify-between p-3 border border-[#2a2a2a] rounded-xl">
               <div>
                 <p className="text-[11px] font-mono font-bold text-[#908fa0]">Noise Suppression</p>
-                <p className="text-[10px] font-mono text-[#464554]">AI-powered background removal</p>
+                <p className="text-[10px] font-mono text-[#444444]">AI-powered background removal</p>
               </div>
               <Toggle value={noiseSuppression} onChange={setNoiseSuppression} />
             </div>
-            <div className="flex items-center justify-between p-3 border border-[#1a2235] rounded-xl">
+            <div className="flex items-center justify-between p-3 border border-[#2a2a2a] rounded-xl">
               <div>
                 <p className="text-[11px] font-mono font-bold text-[#908fa0]">Echo Cancellation</p>
-                <p className="text-[10px] font-mono text-[#464554]">Remove echo and feedback</p>
+                <p className="text-[10px] font-mono text-[#444444]">Remove echo and feedback</p>
               </div>
               <Toggle value={echoCancellation} onChange={setEchoCancellation} />
             </div>
@@ -878,10 +878,10 @@ export default function SourcesPanel() {
   const { title, sub } = TAB_META[tab];
 
   return (
-    <div className="flex flex-col h-full bg-[#070e20] overflow-hidden">
+    <div className="flex flex-col h-full bg-[#0d0d0d] overflow-hidden">
 
       {/* Inner tab nav */}
-      <div className="flex items-center gap-1 px-7 pt-6 shrink-0 border-b border-[#2d3449] pb-0">
+      <div className="flex items-center gap-1 px-7 pt-6 shrink-0 border-b border-[#2e2e2e] pb-0">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -889,7 +889,7 @@ export default function SourcesPanel() {
             className={`flex items-center gap-2 px-4 py-3 text-[11px] font-mono font-bold border-b-2 transition-all ${
               tab === t.id
                 ? "border-[#c0c1ff] text-[#c0c1ff]"
-                : "border-transparent text-[#464554] hover:text-[#908fa0]"
+                : "border-transparent text-[#444444] hover:text-[#908fa0]"
             }`}
           >
             <span className="material-symbols-outlined" style={{ fontSize: 16 }}>{t.icon}</span>

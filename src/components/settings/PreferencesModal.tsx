@@ -45,10 +45,10 @@ export default function PreferencesModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 12 }}
             transition={{ type: "spring", stiffness: 400, damping: 35 }}
-            className="bg-[#0b1326] border border-[#464554]/30 rounded-2xl w-[760px] h-[520px] flex shadow-2xl overflow-hidden text-[#dae2fd]"
+            className="bg-[#1c1c1c] border border-[#444444]/30 rounded-2xl w-[760px] h-[520px] flex shadow-2xl overflow-hidden text-[#dae2fd]"
           >
             {/* ── LEFT COLUMN: Navigation ── */}
-            <div className="w-[200px] shrink-0 bg-[#131b2e] border-r border-[#464554]/20 flex flex-col p-4">
+            <div className="w-[200px] shrink-0 bg-[#121212] border-r border-[#444444]/20 flex flex-col p-4">
               <div className="flex items-center gap-2 mb-6 px-1">
                 <span className="material-symbols-outlined text-[#c0c1ff]" style={{ fontSize: 20 }}>settings</span>
                 <span className="text-xs font-mono font-semibold tracking-wider text-[#dae2fd]">PREFERENCES</span>
@@ -62,7 +62,7 @@ export default function PreferencesModal({
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all ${
                       activeTab === tab.id
                         ? "bg-[#c0c1ff]/10 text-[#c0c1ff] border-r-2 border-[#c0c1ff] font-medium"
-                        : "text-[#908fa0] hover:bg-[#2d3449]/40 hover:text-[#dae2fd]"
+                        : "text-[#908fa0] hover:bg-[#2e2e2e]/40 hover:text-[#dae2fd]"
                     }`}
                   >
                     <span className="material-symbols-outlined" style={{ fontSize: 18 }}>{tab.icon}</span>
@@ -73,15 +73,15 @@ export default function PreferencesModal({
 
               <button
                 onClick={onClose}
-                className="mt-auto flex items-center justify-center gap-2 py-2 rounded-lg border border-[#464554]/30 text-xs font-mono text-[#908fa0] hover:text-[#dae2fd] hover:border-[#908fa0]/50 transition-colors w-full"
+                className="mt-auto flex items-center justify-center gap-2 py-2 rounded-lg border border-[#444444]/30 text-xs font-mono text-[#908fa0] hover:text-[#dae2fd] hover:border-[#908fa0]/50 transition-colors w-full"
               >
                 Close Settings
               </button>
             </div>
 
             {/* ── RIGHT COLUMN: Content Panel ── */}
-            <div className="flex-1 flex flex-col overflow-hidden bg-[#070e20]">
-              <div className="px-6 py-4 border-b border-[#464554]/20 flex items-center justify-between shrink-0">
+            <div className="flex-1 flex flex-col overflow-hidden bg-[#0d0d0d]">
+              <div className="px-6 py-4 border-b border-[#444444]/20 flex items-center justify-between shrink-0">
                 <h3 className="text-sm font-semibold tracking-wide uppercase font-mono text-[#dae2fd]">
                   {TABS.find((t) => t.id === activeTab)?.label} Settings
                 </h3>
@@ -108,7 +108,7 @@ export default function PreferencesModal({
 
                 {activeTab === "about" && (
                   <div className="flex flex-col gap-5 max-w-[480px]">
-                    <div className="bg-[#131b2e] border border-[#464554]/30 rounded-xl p-4 flex flex-col gap-3">
+                    <div className="bg-[#121212] border border-[#444444]/30 rounded-xl p-4 flex flex-col gap-3">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-lg bg-[#c0c1ff]/10 flex items-center justify-center border border-[#c0c1ff]/30">
                           <span className="material-symbols-outlined text-[#c0c1ff]" style={{ fontSize: 24 }}>movie</span>
@@ -124,8 +124,8 @@ export default function PreferencesModal({
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <h5 className="text-[10px] font-bold font-mono text-[#464554] uppercase tracking-wider">System Specifications</h5>
-                      <div className="bg-[#171f33]/40 border border-[#464554]/15 rounded-lg px-3 py-2 flex flex-col gap-1.5 text-[10px] font-mono text-[#908fa0]">
+                      <h5 className="text-[10px] font-bold font-mono text-[#444444] uppercase tracking-wider">System Specifications</h5>
+                      <div className="bg-[#252525]/40 border border-[#444444]/15 rounded-lg px-3 py-2 flex flex-col gap-1.5 text-[10px] font-mono text-[#908fa0]">
                         <div className="flex justify-between"><span>Architecture</span><span className="text-[#dae2fd]">arm64 (macOS WebKit)</span></div>
                         <div className="flex justify-between"><span>Tauri Core</span><span className="text-[#dae2fd]">v2.1.2</span></div>
                         <div className="flex justify-between"><span>Updates</span><span className="text-[#10b981]">Up to Date</span></div>

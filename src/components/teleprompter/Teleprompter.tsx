@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCaptions } from "../../store/useCaptions";
 
 export default function Teleprompter() {
@@ -21,6 +21,28 @@ export default function Teleprompter() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const timerRef  = useRef<ReturnType<typeof setInterval> | null>(null);
   const lastSpeechTimeRef = useRef<number>(Date.now());
+  const [containerHeight, setContainerHeight] = useState(400);
+
+  // ResizeObserver to track container height dynamically
+  useEffect(() => {
+    if (!scrollRef.current) return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        setContainerHeight(entry.contentRect.height);
+      }
+    });
+    observer.observe(scrollRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const lineSpacingMultiplier =
+    lineSpacing === "loose"
+      ? 2.0
+      : lineSpacing === "double"
+      ? 2.8
+      : 1.5;
+
+  const lineHeightPt = fontSize * lineSpacingMultiplier;
 
   // Track speech activity based on transcript additions
   useEffect(() => {
@@ -52,16 +74,16 @@ export default function Teleprompter() {
   }, [visible, speed, autoPause, sensitivity, pauseThreshold]);
 
   return (
-    <div className="flex flex-col h-full bg-[#0b1326]">
+    <div className="flex flex-col h-full bg-[#1c1c1c]">
 
       {/* Header */}
-      <div className="h-14 border-b border-[#464554]/30 flex items-center justify-between px-4 bg-[#131b2e] shrink-0">
+      <div className="h-14 border-b border-[#444444]/30 flex items-center justify-between px-4 bg-[#121212] shrink-0">
         <div className="flex items-center gap-2">
           <span className="material-symbols-outlined text-[#c0c1ff]" style={{ fontSize: 20 }}>description</span>
           <h3 className="text-sm font-semibold text-[#dae2fd]">Teleprompter</h3>
         </div>
         <button
-          className="w-8 h-8 flex items-center justify-center rounded text-[#908fa0] hover:bg-[#2d3449]/50 hover:text-[#dae2fd] transition-colors"
+          className="w-8 h-8 flex items-center justify-center rounded text-[#908fa0] hover:bg-[#2e2e2e]/50 hover:text-[#dae2fd] transition-colors"
           aria-label="Teleprompter options"
         >
           <span className="material-symbols-outlined" style={{ fontSize: 20 }}>more_vert</span>
@@ -69,7 +91,7 @@ export default function Teleprompter() {
       </div>
 
       {/* Controls */}
-      <div className="px-4 py-3 border-b border-[#464554]/20 bg-[#060e20] flex flex-col gap-3 shrink-0">
+      <div className="px-4 py-3 border-b border-[#444444]/20 bg-[#0d0d0d] flex flex-col gap-3 shrink-0">
         {/* Speed */}
         <div className="flex items-center justify-between gap-3">
           <span className="text-[10px] font-mono text-[#908fa0] uppercase tracking-wider shrink-0">Speed</span>
@@ -99,7 +121,7 @@ export default function Teleprompter() {
             className={`flex-1 py-1.5 rounded-lg border text-[11px] font-mono flex items-center justify-center gap-1.5 transition-all ${
               mirrored
                 ? "bg-[#c0c1ff]/10 border-[#c0c1ff]/30 text-[#c0c1ff]"
-                : "bg-[#171f33] border-[#464554]/30 text-[#908fa0] hover:text-[#dae2fd] hover:border-[#908fa0]/30"
+                : "bg-[#252525] border-[#444444]/30 text-[#908fa0] hover:text-[#dae2fd] hover:border-[#908fa0]/30"
             }`}
             aria-pressed={mirrored}
           >
@@ -111,7 +133,7 @@ export default function Teleprompter() {
             className={`flex-1 py-1.5 rounded-lg border text-[11px] font-mono flex items-center justify-center gap-1.5 transition-all ${
               visible
                 ? "bg-[#c0c1ff]/20 border-[#c0c1ff]/50 text-[#c0c1ff]"
-                : "bg-[#171f33] border-[#464554]/30 text-[#908fa0] hover:text-[#dae2fd] hover:border-[#908fa0]/30"
+                : "bg-[#252525] border-[#444444]/30 text-[#908fa0] hover:text-[#dae2fd] hover:border-[#908fa0]/30"
             }`}
             aria-pressed={visible}
           >
@@ -121,24 +143,15 @@ export default function Teleprompter() {
         </div>
       </div>
 
-      {/* Script scroll area */}
-      <div
-        ref={scrollRef}
-        className={`flex-1 overflow-y-auto relative bg-[#0a0f1c] ${
-          readingMarginGuide ? "border-x-2" : ""
-        }`}
-        style={{
-          boxShadow: "inset 0 20px 20px -20px rgba(0,0,0,0.8), inset 0 -20px 20px -20px rgba(0,0,0,0.8)",
-          borderLeftColor: readingMarginGuide ? (readingCueColor ?? "#6366f1") : undefined,
-          borderRightColor: readingMarginGuide ? (readingCueColor ?? "#6366f1") : undefined,
-        }}
-        aria-label="Teleprompter script"
-      >
-        {/* Reading line focus band */}
+      {/* Script scroll area — wrapper provides the stacking context for the overlay */}
+      <div className="flex-1 relative bg-[#121212]">
+        {/* Reading line focus band — lives OUTSIDE the scrollable div so it stays fixed */}
         {centerFocusHighlight && (
           <div
-            className="absolute top-1/3 left-0 right-0 h-10 pointer-events-none z-10 border-y transition-colors duration-300"
+            className="absolute left-0 right-0 pointer-events-none z-10 border-y transition-colors duration-300"
             style={{
+              top: `${containerHeight / 3}px`,
+              height: `${lineHeightPt}pt`,
               backgroundColor: `${readingCueColor ?? "#6366f1"}12`,
               borderColor: `${readingCueColor ?? "#6366f1"}40`,
             }}
@@ -146,44 +159,57 @@ export default function Teleprompter() {
         )}
 
         <div
-          className="px-6 pb-24 pt-24"
+          ref={scrollRef}
+          className={`absolute inset-0 overflow-y-auto ${readingMarginGuide ? "border-x-2" : ""}`}
           style={{
-            transform: mirrored ? "scaleX(-1)" : undefined,
-            textAlign: alignment ?? "center",
+            boxShadow: "inset 0 20px 20px -20px rgba(0,0,0,0.8), inset 0 -20px 20px -20px rgba(0,0,0,0.8)",
+            borderLeftColor: readingMarginGuide ? (readingCueColor ?? "#6366f1") : undefined,
+            borderRightColor: readingMarginGuide ? (readingCueColor ?? "#6366f1") : undefined,
           }}
+          aria-label="Teleprompter script"
         >
-          {scriptText ? (
-            <p
-              className="text-[#c7c4d7] whitespace-pre-wrap transition-all duration-300"
-              style={{
-                fontSize: `${fontSize}pt`,
-                fontFamily:
-                  fontFamily === "serif"
-                    ? "Georgia, Cambria, 'Times New Roman', serif"
-                    : fontFamily === "mono"
-                    ? "Menlo, Monaco, Consolas, 'Courier New', monospace"
-                    : "'Geist', 'Inter', system-ui, -apple-system, sans-serif",
-                lineHeight:
-                  lineSpacing === "loose"
-                    ? "2"
-                    : lineSpacing === "double"
-                    ? "2.8"
-                    : "1.5",
-              }}
-            >
-              {scriptText}
-            </p>
-          ) : (
-            <p
-              className="text-[#464554] italic"
-              style={{
-                fontSize: Math.min(fontSize, 16) + "pt",
-                fontFamily: "'Geist', 'Inter', system-ui, -apple-system, sans-serif",
-              }}
-            >
-              Paste your script in the Teleprompter tab…
-            </p>
-          )}
+          <div
+            className="px-6"
+            style={{
+              transform: mirrored ? "scaleX(-1)" : undefined,
+              textAlign: alignment ?? "center",
+              paddingTop: `${containerHeight / 3}px`,
+              paddingBottom: `${(containerHeight * 2) / 3}px`,
+            }}
+          >
+            {scriptText ? (
+              <p
+                className="text-[#c7c4d7] whitespace-pre-wrap transition-all duration-300"
+                style={{
+                  fontSize: `${fontSize}pt`,
+                  fontFamily:
+                    fontFamily === "serif"
+                      ? "Georgia, Cambria, 'Times New Roman', serif"
+                      : fontFamily === "mono"
+                      ? "Menlo, Monaco, Consolas, 'Courier New', monospace"
+                      : "'Geist', 'Inter', system-ui, -apple-system, sans-serif",
+                  lineHeight:
+                    lineSpacing === "loose"
+                      ? "2"
+                      : lineSpacing === "double"
+                      ? "2.8"
+                      : "1.5",
+                }}
+              >
+                {scriptText}
+              </p>
+            ) : (
+              <p
+                className="text-[#444444] italic"
+                style={{
+                  fontSize: Math.min(fontSize, 16) + "pt",
+                  fontFamily: "'Geist', 'Inter', system-ui, -apple-system, sans-serif",
+                }}
+              >
+                Paste your script in the Teleprompter tab…
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>

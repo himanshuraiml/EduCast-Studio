@@ -40,7 +40,7 @@ export default function LayoutSwitcher() {
 
   return (
     <div
-      className="flex items-center gap-0.5 p-1 bg-[#171f33] rounded-lg border border-[#464554]/30"
+      className="flex items-center gap-0.5 p-1 bg-[#252525] rounded-lg border border-[#444444]/30"
       role="radiogroup"
       aria-label="Compositing layout"
     >

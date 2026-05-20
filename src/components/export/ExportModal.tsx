@@ -79,7 +79,7 @@ const SIMULATED_LOG = [
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#464554] mb-3">
+    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#444444] mb-3">
       {children}
     </p>
   );
@@ -217,16 +217,16 @@ export default function ExportModal({ open, onClose }: Props) {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 10 }}
             transition={{ type: "spring", stiffness: 400, damping: 36 }}
-            className="bg-[#0d1529] border border-[#2d3449] rounded-2xl w-[1080px] max-w-[95vw] flex flex-col shadow-[0_32px_80px_rgba(0,0,0,0.65)] overflow-hidden"
+            className="bg-[#161616] border border-[#2e2e2e] rounded-2xl w-[1080px] max-w-[95vw] flex flex-col shadow-[0_32px_80px_rgba(0,0,0,0.65)] overflow-hidden"
           >
             {/* ── Header ── */}
-            <div className="flex items-center justify-between px-7 py-5 border-b border-[#2d3449]">
+            <div className="flex items-center justify-between px-7 py-5 border-b border-[#2e2e2e]">
               <h2 className="text-[12px] font-bold uppercase tracking-[0.22em] text-[#dae2fd]">
                 Export Lecture
               </h2>
               <button
                 onClick={onClose}
-                className="w-8 h-8 flex items-center justify-center rounded-lg text-[#464554] hover:text-[#dae2fd] hover:bg-[#2d3449] transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-lg text-[#444444] hover:text-[#dae2fd] hover:bg-[#2e2e2e] transition-colors"
               >
                 <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="w-3 h-3">
                   <path d="M1.5 1.5L8.5 8.5M8.5 1.5L1.5 8.5" />
@@ -238,7 +238,7 @@ export default function ExportModal({ open, onClose }: Props) {
             <div className="flex">
 
               {/* ── LEFT: Brand + Lower-thirds ── */}
-              <div className="w-[400px] shrink-0 px-7 py-6 border-r border-[#2d3449] flex flex-col gap-6">
+              <div className="w-[400px] shrink-0 px-7 py-6 border-r border-[#2e2e2e] flex flex-col gap-6">
 
                 {/* Brand Assets */}
                 <div>
@@ -246,7 +246,7 @@ export default function ExportModal({ open, onClose }: Props) {
                   <div
                     onDrop={handleDrop}
                     onDragOver={(e) => e.preventDefault()}
-                    className="border-2 border-dashed border-[#2d3449] rounded-xl h-[128px] flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#c0c1ff]/40 hover:bg-[#c0c1ff]/[0.03] transition-all group"
+                    className="border-2 border-dashed border-[#2e2e2e] rounded-xl h-[128px] flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#c0c1ff]/40 hover:bg-[#c0c1ff]/[0.03] transition-all group"
                   >
                     {watermarkFile ? (
                       <>
@@ -256,20 +256,20 @@ export default function ExportModal({ open, onClose }: Props) {
                         <span className="text-[11px] text-[#c0c1ff] font-mono">{watermarkFile.name}</span>
                         <button
                           onClick={() => setWatermarkFile(null)}
-                          className="text-[10px] text-[#464554] hover:text-[#ff516a] transition-colors font-mono"
+                          className="text-[10px] text-[#444444] hover:text-[#ff516a] transition-colors font-mono"
                         >
                           Remove
                         </button>
                       </>
                     ) : (
                       <>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className="w-9 h-9 text-[#2d3449] group-hover:text-[#464554] transition-colors">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className="w-9 h-9 text-[#2e2e2e] group-hover:text-[#444444] transition-colors">
                           <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
                           <polyline points="14,2 14,8 20,8"/>
                           <line x1="12" y1="18" x2="12" y2="12"/>
                           <line x1="9" y1="15" x2="15" y2="15"/>
                         </svg>
-                        <span className="text-[11px] text-[#464554] group-hover:text-[#908fa0] transition-colors font-mono">
+                        <span className="text-[11px] text-[#444444] group-hover:text-[#908fa0] transition-colors font-mono">
                           Drag & drop watermark (PNG)
                         </span>
                       </>
@@ -289,7 +289,7 @@ export default function ExportModal({ open, onClose }: Props) {
                           className={`w-8 h-8 rounded border flex items-center justify-center transition-all ${
                             watermarkAnchor === pos
                               ? "border-[#c0c1ff]/60 bg-[#c0c1ff]/15"
-                              : "border-[#2d3449] bg-[#171f33] hover:border-[#464554]/70"
+                              : "border-[#2e2e2e] bg-[#252525] hover:border-[#444444]/70"
                           }`}
                         >
                           {watermarkAnchor === pos && (
@@ -311,13 +311,13 @@ export default function ExportModal({ open, onClose }: Props) {
                       value={instructorName}
                       onChange={(e) => setInstructorName(e.target.value)}
                       placeholder="Dr. Aris Thorne"
-                      className="w-full bg-[#171f33] border border-[#2d3449] rounded-lg px-4 py-2.5 text-[12px] text-[#dae2fd] placeholder-[#2d3449] focus:outline-none focus:border-[#c0c1ff]/40 transition-colors font-mono"
+                      className="w-full bg-[#252525] border border-[#2e2e2e] rounded-lg px-4 py-2.5 text-[12px] text-[#dae2fd] placeholder-[#2e2e2e] focus:outline-none focus:border-[#c0c1ff]/40 transition-colors font-mono"
                     />
                     <input
                       value={department}
                       onChange={(e) => setDepartment(e.target.value)}
                       placeholder="Dept. of Advanced Computing"
-                      className="w-full bg-[#171f33] border border-[#2d3449] rounded-lg px-4 py-2.5 text-[12px] text-[#dae2fd] placeholder-[#2d3449] focus:outline-none focus:border-[#c0c1ff]/40 transition-colors font-mono"
+                      className="w-full bg-[#252525] border border-[#2e2e2e] rounded-lg px-4 py-2.5 text-[12px] text-[#dae2fd] placeholder-[#2e2e2e] focus:outline-none focus:border-[#c0c1ff]/40 transition-colors font-mono"
                     />
                   </div>
                 </div>
@@ -336,12 +336,12 @@ export default function ExportModal({ open, onClose }: Props) {
                         onClick={() => setEncodingProfile(p.id)}
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all ${
                           encodingProfile === p.id
-                            ? "bg-[#171f33] border-[#c0c1ff]/35"
-                            : "border-[#2d3449] hover:border-[#464554]/60 hover:bg-[#171f33]/60"
+                            ? "bg-[#252525] border-[#c0c1ff]/35"
+                            : "border-[#2e2e2e] hover:border-[#444444]/60 hover:bg-[#252525]/60"
                         }`}
                       >
                         <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
-                          encodingProfile === p.id ? "border-[#c0c1ff]" : "border-[#2d3449]"
+                          encodingProfile === p.id ? "border-[#c0c1ff]" : "border-[#2e2e2e]"
                         }`}>
                           {encodingProfile === p.id && (
                             <div className="w-2 h-2 rounded-full bg-[#c0c1ff]" />
@@ -353,7 +353,7 @@ export default function ExportModal({ open, onClose }: Props) {
                           }`}>
                             {p.label}
                           </div>
-                          <div className="text-[10px] text-[#464554] mt-0.5 font-mono">{p.detail}</div>
+                          <div className="text-[10px] text-[#444444] mt-0.5 font-mono">{p.detail}</div>
                         </div>
                       </button>
                     ))}
@@ -363,13 +363,13 @@ export default function ExportModal({ open, onClose }: Props) {
                 {/* SCORM Package */}
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#464554]">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#444444]">
                       SCORM Package
                     </span>
                     <button
                       onClick={() => setScormEnabled((v) => !v)}
                       className={`w-10 h-5 rounded-full relative transition-colors ${
-                        scormEnabled ? "bg-[#c0c1ff]" : "bg-[#2d3449]"
+                        scormEnabled ? "bg-[#c0c1ff]" : "bg-[#2e2e2e]"
                       }`}
                     >
                       <motion.div
@@ -387,15 +387,15 @@ export default function ExportModal({ open, onClose }: Props) {
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="flex rounded-lg overflow-hidden border border-[#2d3449]">
+                        <div className="flex rounded-lg overflow-hidden border border-[#2e2e2e]">
                           {(["1.2", "2004"] as ScormVersion[]).map((v) => (
                             <button
                               key={v}
                               onClick={() => setScormVersion(v)}
                               className={`flex-1 py-2 text-[11px] font-bold font-mono uppercase tracking-widest transition-all ${
                                 scormVersion === v
-                                  ? "bg-[#2d3449] text-[#dae2fd]"
-                                  : "text-[#464554] hover:text-[#908fa0]"
+                                  ? "bg-[#2e2e2e] text-[#dae2fd]"
+                                  : "text-[#444444] hover:text-[#908fa0]"
                               }`}
                             >
                               SCORM {v}
@@ -418,7 +418,7 @@ export default function ExportModal({ open, onClose }: Props) {
                         onClick={() => set((v) => !v)}
                       >
                         <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-all ${
-                          value ? "bg-[#c0c1ff] border-[#c0c1ff]" : "border-[#2d3449] group-hover:border-[#464554]"
+                          value ? "bg-[#c0c1ff] border-[#c0c1ff]" : "border-[#2e2e2e] group-hover:border-[#444444]"
                         }`}>
                           {value && (
                             <svg viewBox="0 0 10 10" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-2.5 h-2.5">
@@ -445,7 +445,7 @@ export default function ExportModal({ open, onClose }: Props) {
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="overflow-hidden border-t border-[#2d3449]"
+                  className="overflow-hidden border-t border-[#2e2e2e]"
                 >
                   <div className="px-7 py-4 flex flex-col gap-3">
                     {exporting && (
@@ -454,11 +454,11 @@ export default function ExportModal({ open, onClose }: Props) {
                           <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#c0c1ff] font-mono">
                             Processing Video Stream...
                           </span>
-                          <span className="text-[10px] font-mono text-[#464554]">
+                          <span className="text-[10px] font-mono text-[#444444]">
                             ETA: {etaStr} • {Math.round(progress)}%
                           </span>
                         </div>
-                        <div className="h-[3px] bg-[#171f33] rounded-full overflow-hidden">
+                        <div className="h-[3px] bg-[#252525] rounded-full overflow-hidden">
                           <motion.div
                             className="h-full bg-[#c0c1ff] rounded-full"
                             animate={{ width: `${progress}%` }}
@@ -467,7 +467,7 @@ export default function ExportModal({ open, onClose }: Props) {
                         </div>
                         <div
                           ref={logRef}
-                          className="bg-[#060e20] border border-[#2d3449] rounded-lg p-3 h-[84px] overflow-y-auto font-mono text-[10px] leading-[18px]"
+                          className="bg-[#0d0d0d] border border-[#2e2e2e] rounded-lg p-3 h-[84px] overflow-y-auto font-mono text-[10px] leading-[18px]"
                         >
                           {logLines.map((line, i) => (
                             <div key={i} className="text-[#908fa0]">{line}</div>
@@ -486,10 +486,10 @@ export default function ExportModal({ open, onClose }: Props) {
             </AnimatePresence>
 
             {/* ── Footer ── */}
-            <div className="flex gap-3 px-7 py-4 border-t border-[#2d3449]">
+            <div className="flex gap-3 px-7 py-4 border-t border-[#2e2e2e]">
               <button
                 onClick={onClose}
-                className="flex-1 py-2.5 rounded-xl border border-[#2d3449] text-[11px] font-mono font-bold uppercase tracking-widest text-[#908fa0] hover:text-[#dae2fd] hover:border-[#464554] transition-colors"
+                className="flex-1 py-2.5 rounded-xl border border-[#2e2e2e] text-[11px] font-mono font-bold uppercase tracking-widest text-[#908fa0] hover:text-[#dae2fd] hover:border-[#444444] transition-colors"
               >
                 Cancel Export
               </button>

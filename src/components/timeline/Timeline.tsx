@@ -40,10 +40,10 @@ export default function Timeline() {
     <div className="flex flex-col h-full text-[#dae2fd]">
 
       {/* ── Track header row with time markers ── */}
-      <div className="h-7 border-b border-[#464554]/20 flex items-center px-2 bg-[#131b2e] shrink-0">
-        <span className="w-20 shrink-0 text-[9px] font-mono text-[#464554] uppercase pl-1">Tracks</span>
+      <div className="h-7 border-b border-[#444444]/20 flex items-center px-2 bg-[#121212] shrink-0">
+        <span className="w-20 shrink-0 text-[9px] font-mono text-[#444444] uppercase pl-1">Tracks</span>
         <div className="flex-1 relative h-full flex items-center">
-          <div className="absolute inset-0 flex items-center text-[9px] font-mono text-[#464554]/70 pointer-events-none">
+          <div className="absolute inset-0 flex items-center text-[9px] font-mono text-[#444444]/70 pointer-events-none">
             <span className="absolute" style={{ left: "0%" }}>0:00</span>
             <span className="absolute -translate-x-1/2" style={{ left: "25%" }}>{formatMs(Math.floor(duration * 0.25))}</span>
             <span className="absolute -translate-x-1/2" style={{ left: "50%" }}>{formatMs(Math.floor(duration * 0.5))}</span>
@@ -59,7 +59,7 @@ export default function Timeline() {
             </span>
           )}
           {isPaused && <span className="text-[9px] font-mono text-[#fbbf24]">PAUSED</span>}
-          <span className="text-[9px] font-mono text-[#464554] tabular-nums">{formatMs(elapsedMs)}</span>
+          <span className="text-[9px] font-mono text-[#444444] tabular-nums">{formatMs(elapsedMs)}</span>
         </div>
       </div>
 
@@ -67,12 +67,12 @@ export default function Timeline() {
       <div className="flex-1 flex flex-col overflow-hidden">
 
         {/* Chapters track */}
-        <div className="flex h-16 relative border-b border-[#464554]/15 shrink-0">
-          <div className="w-20 shrink-0 flex items-center gap-1 px-2 bg-[#131b2e] border-r border-[#464554]/20">
+        <div className="flex h-16 relative border-b border-[#444444]/15 shrink-0">
+          <div className="w-20 shrink-0 flex items-center gap-1 px-2 bg-[#121212] border-r border-[#444444]/20">
             <span className="material-symbols-outlined text-[#908fa0]" style={{ fontSize: 14 }}>bookmark</span>
             <span className="text-[9px] font-mono text-[#908fa0]">Chapters</span>
           </div>
-          <div className="flex-1 relative bg-[#060e20]/30 overflow-hidden">
+          <div className="flex-1 relative bg-[#0d0d0d]/30 overflow-hidden">
             {/* Recording progress fill */}
             {state !== "idle" && (
               <div
@@ -99,7 +99,7 @@ export default function Timeline() {
               >
                 <div className="absolute top-0 bottom-0 w-px bg-[#fbbf24]/50" />
                 <div
-                  className="absolute top-2 bg-[#2d3449] hover:bg-[#3d4459] px-1.5 py-0.5 rounded text-[9px] font-mono text-[#fbbf24] border border-[#fbbf24]/30 -translate-x-1/2 whitespace-nowrap cursor-pointer transition-colors select-none"
+                  className="absolute top-2 bg-[#2e2e2e] hover:bg-[#3a3a3a] px-1.5 py-0.5 rounded text-[9px] font-mono text-[#fbbf24] border border-[#fbbf24]/30 -translate-x-1/2 whitespace-nowrap cursor-pointer transition-colors select-none"
                   onClick={() => startEdit(ch)}
                   title="Click to rename"
                 >
@@ -110,9 +110,9 @@ export default function Timeline() {
 
             {chapters.length === 0 && (
               <div className="absolute inset-0 flex items-center pl-4">
-                <span className="text-[10px] font-mono text-[#464554]">
+                <span className="text-[10px] font-mono text-[#444444]">
                   Press{" "}
-                  <kbd className="px-1 py-0.5 bg-[#2d3449] rounded text-[9px] font-mono text-[#908fa0]">M</kbd>
+                  <kbd className="px-1 py-0.5 bg-[#2e2e2e] rounded text-[9px] font-mono text-[#908fa0]">M</kbd>
                   {" "}while recording to mark a chapter
                 </span>
               </div>
@@ -131,10 +131,10 @@ export default function Timeline() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 8 }}
                 transition={{ duration: 0.12 }}
-                className="flex items-center gap-2 px-3 py-1.5 border-b border-[#464554]/10 hover:bg-[#2d3449]/20 group transition-colors"
+                className="flex items-center gap-2 px-3 py-1.5 border-b border-[#444444]/10 hover:bg-[#2e2e2e]/20 group transition-colors"
               >
                 <div className="w-1 h-1 rounded-full bg-[#fbbf24]/70 shrink-0" />
-                <span className="text-[10px] font-mono text-[#464554] tabular-nums w-14 shrink-0">
+                <span className="text-[10px] font-mono text-[#444444] tabular-nums w-14 shrink-0">
                   {formatMs(ch.timestamp)}
                 </span>
 
@@ -162,7 +162,7 @@ export default function Timeline() {
 
                 <button
                   onClick={() => handleDelete(ch.id)}
-                  className="opacity-0 group-hover:opacity-100 text-[#464554] hover:text-[#ff516a] transition-all focus-visible:opacity-100 p-0.5 rounded shrink-0"
+                  className="opacity-0 group-hover:opacity-100 text-[#444444] hover:text-[#ff516a] transition-all focus-visible:opacity-100 p-0.5 rounded shrink-0"
                   aria-label={`Delete chapter: ${ch.label}`}
                 >
                   <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="w-2.5 h-2.5">

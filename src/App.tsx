@@ -12,7 +12,9 @@ import AboutPage from "./components/about/AboutPage";
 import { useHotkeys } from "./hooks/useHotkeys";
 import SettingsPanel from "./components/settings/SettingsPanel";
 import SourcesPanel from "./components/sources/SourcesPanel";
+import CameraSwitcherBar from "./components/sources/CameraSwitcherBar";
 import { useRecording } from "./store/useRecording";
+import { useTheme } from "./store/useTheme";
 import { useCaptions } from "./store/useCaptions";
 import { useDevices } from "./store/useDevices";
 import {
@@ -123,15 +125,15 @@ function AudioLevelMeter({ stream }: { stream: MediaStream | null }) {
   const rightBands = getBandStyles(rightLevel);
 
   return (
-    <div className="flex items-center gap-2 bg-[#171f33] rounded-lg px-2.5 py-1.5 border border-[#464554]/30 shrink-0">
+    <div className="flex items-center gap-2 bg-[#252525] rounded-lg px-2.5 py-1.5 border border-[#444444]/30 shrink-0">
       <span className="material-symbols-outlined text-[#908fa0]" style={{ fontSize: 18 }}>mic</span>
       <div className="flex flex-col gap-[3px] w-24">
-        <div className="h-1 bg-[#2d3449] rounded-full overflow-hidden flex">
+        <div className="h-1 bg-[#2e2e2e] rounded-full overflow-hidden flex">
           <div className="h-full bg-gradient-to-r from-[#6366f1] to-[#06b6d4] transition-all duration-75" style={{ width: `${leftBands.normal}%` }} />
           <div className="h-full bg-[#fbbf24] transition-all duration-75" style={{ width: `${leftBands.warning}%` }} />
           <div className="h-full bg-[#ff516a] transition-all duration-75" style={{ width: `${leftBands.peak}%` }} />
         </div>
-        <div className="h-1 bg-[#2d3449] rounded-full overflow-hidden flex">
+        <div className="h-1 bg-[#2e2e2e] rounded-full overflow-hidden flex">
           <div className="h-full bg-gradient-to-r from-[#6366f1] to-[#06b6d4] transition-all duration-75" style={{ width: `${rightBands.normal}%` }} />
           <div className="h-full bg-[#fbbf24] transition-all duration-75" style={{ width: `${rightBands.warning}%` }} />
           <div className="h-full bg-[#ff516a] transition-all duration-75" style={{ width: `${rightBands.peak}%` }} />
@@ -161,6 +163,23 @@ export default function App() {
   } = useDevices();
 
   const canvasStreamRef = useRef<MediaStream | null>(null);
+
+  const { preference, setPreference } = useTheme();
+
+  // Apply data-theme attribute to <html> and follow system changes
+  useEffect(() => {
+    const apply = (dark: boolean) =>
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+
+    if (preference === "system") {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      apply(mq.matches);
+      const onChange = (e: MediaQueryListEvent) => apply(e.matches);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    }
+    apply(preference === "dark");
+  }, [preference]);
 
   const [branding, setBranding]         = useState<BrandingConfig>(DEFAULT_BRANDING);
   const [cameraShape, setCameraShape]   = useState<CameraShape>("square");
@@ -293,7 +312,7 @@ export default function App() {
   const isPaused    = state === "paused";
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden select-none bg-[#060e20] text-[#dae2fd] font-sans">
+    <div className="flex flex-col h-screen overflow-hidden select-none bg-[#0d0d0d] text-[#dae2fd] font-sans">
 
       {/* ── Update banner ── */}
       <AnimatePresence>
@@ -327,7 +346,7 @@ export default function App() {
 
 
       {/* ════════════ HEADER ════════════ */}
-      <header className="relative z-50 h-16 bg-[#0b1326]/80 backdrop-blur-md border-b border-[#464554]/30 flex items-center justify-between px-6 shrink-0">
+      <header className="relative z-50 h-16 bg-[#1c1c1c]/80 backdrop-blur-md border-b border-[#444444]/30 flex items-center justify-between px-6 shrink-0">
 
         {/* Left: logo + transport controls + audio meter */}
         <div className="flex items-center gap-5">
@@ -338,16 +357,16 @@ export default function App() {
             <span className="text-[#dae2fd]">Studio</span>
           </h1>
 
-          <div className="h-7 w-px bg-[#464554]/50" />
+          <div className="h-7 w-px bg-[#444444]/50" />
 
           {/* Transport controls pill */}
-          <div className="flex items-center gap-1.5 bg-[#222a3d] rounded-full px-4 py-1.5 border border-[#464554]/20 shadow-sm">
+          <div className="flex items-center gap-1.5 bg-[#2e2e2e] rounded-full px-4 py-1.5 border border-[#444444]/20 shadow-sm">
 
             {/* Record / resume button */}
             <button
               onClick={toggleRecording}
               title={state === "idle" ? "Start recording" : isRecording ? "Pause" : "Resume"}
-              className="relative w-9 h-9 flex items-center justify-center rounded-full bg-[#171f33] hover:bg-[#2d3449]/60 border border-[#464554]/50 transition-colors group shrink-0"
+              className="relative w-9 h-9 flex items-center justify-center rounded-full bg-[#252525] hover:bg-[#2e2e2e]/60 border border-[#444444]/50 transition-colors group shrink-0"
               aria-label={state === "idle" ? "Start recording" : isRecording ? "Pause recording" : "Resume recording"}
             >
               {isRecording && (
@@ -362,7 +381,7 @@ export default function App() {
             <button
               onClick={toggleRecording}
               disabled={state === "idle"}
-              className="w-9 h-9 flex items-center justify-center rounded-full text-[#908fa0] hover:text-[#dae2fd] hover:bg-[#2d3449]/50 transition-colors disabled:opacity-30"
+              className="w-9 h-9 flex items-center justify-center rounded-full text-[#908fa0] hover:text-[#dae2fd] hover:bg-[#2e2e2e]/50 transition-colors disabled:opacity-30"
               aria-label={isPaused ? "Resume" : "Pause"}
             >
               <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
@@ -374,7 +393,7 @@ export default function App() {
             <button
               onClick={handleStopRecording}
               disabled={state === "idle"}
-              className="w-9 h-9 flex items-center justify-center rounded-full text-[#908fa0] hover:text-[#dae2fd] hover:bg-[#2d3449]/50 transition-colors disabled:opacity-30"
+              className="w-9 h-9 flex items-center justify-center rounded-full text-[#908fa0] hover:text-[#dae2fd] hover:bg-[#2e2e2e]/50 transition-colors disabled:opacity-30"
               aria-label="Stop recording"
             >
               <span className="material-symbols-outlined" style={{ fontSize: 20 }}>stop</span>
@@ -403,12 +422,47 @@ export default function App() {
 
           <div className="flex items-center gap-1">
             <button
-              className="w-9 h-9 flex items-center justify-center rounded-full text-[#908fa0] hover:bg-[#2d3449]/50 hover:text-[#dae2fd] transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-full text-[#908fa0] hover:bg-[#2e2e2e]/50 hover:text-[#dae2fd] transition-colors"
               aria-label="Performance monitor"
               onClick={() => setLeftTab("performance")}
             >
               <span className="material-symbols-outlined" style={{ fontSize: 20 }}>monitor_heart</span>
             </button>
+          </div>
+
+          {/* Theme picker */}
+          <div className="flex items-center gap-0.5 bg-[#252525] rounded-lg p-0.5 border border-[#444444]/30">
+            {(["dark", "light", "system"] as const).map((p) => (
+              <button
+                key={p}
+                onClick={() => setPreference(p)}
+                title={p === "dark" ? "Dark theme" : p === "light" ? "Light theme" : "System preference"}
+                aria-label={p}
+                className={`w-7 h-7 flex items-center justify-center rounded-md transition-all ${
+                  preference === p
+                    ? "bg-[#c0c1ff]/20 text-[#c0c1ff]"
+                    : "text-[#444444] hover:text-[#908fa0]"
+                }`}
+              >
+                {p === "dark" && (
+                  <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5">
+                    <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 1.5A5.5 5.5 0 118 13.5V2.5z"/>
+                  </svg>
+                )}
+                {p === "light" && (
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="w-3.5 h-3.5">
+                    <circle cx="8" cy="8" r="2.5"/>
+                    <path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M12.95 3.05l-1.06 1.06M4.11 11.89l-1.06 1.06"/>
+                  </svg>
+                )}
+                {p === "system" && (
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="w-3.5 h-3.5">
+                    <rect x="1" y="2" width="14" height="9" rx="1.5"/>
+                    <path d="M5 15h6M8 11v4"/>
+                  </svg>
+                )}
+              </button>
+            ))}
           </div>
 
           <motion.button
@@ -426,7 +480,7 @@ export default function App() {
       <div className="flex flex-1 overflow-hidden">
 
         {/* ── Left sidebar nav ── */}
-        <nav className="w-[280px] shrink-0 flex flex-col bg-[#131b2e]/90 backdrop-blur-xl border-r border-[#464554]/20 h-full z-40">
+        <nav className="w-[280px] shrink-0 flex flex-col bg-[#121212]/90 backdrop-blur-xl border-r border-[#444444]/20 h-full z-40">
 
           {/* Tab navigation */}
           <div className="pt-4 px-2 flex flex-col gap-0.5 shrink-0">
@@ -437,7 +491,7 @@ export default function App() {
                 className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all text-left ${
                   leftTab === tab.id
                     ? "text-[#c0c1ff] border-r-2 border-[#c0c1ff] bg-[#c0c1ff]/10"
-                    : "text-[#908fa0] hover:bg-[#2d3449]/40 hover:text-[#c7c4d7]"
+                    : "text-[#908fa0] hover:bg-[#2e2e2e]/40 hover:text-[#c7c4d7]"
                 }`}
                 aria-current={leftTab === tab.id ? "page" : undefined}
               >
@@ -454,14 +508,14 @@ export default function App() {
             {/* ── PERFORMANCE ── */}
             {leftTab === "performance" && (
               <div className="flex flex-col gap-4 animate-fadeIn">
-                <p className="text-[10px] font-mono font-bold text-[#464554] uppercase tracking-[0.15em]">CORE DIAGNOSTICS</p>
+                <p className="text-[10px] font-mono font-bold text-[#444444] uppercase tracking-[0.15em]">CORE DIAGNOSTICS</p>
                 
-                <div className="bg-[#17223b] rounded-xl border border-[#c0c1ff]/10 p-4 shadow-md flex flex-col gap-4">
+                <div className="bg-[#1c1c1c] rounded-xl border border-[#c0c1ff]/10 p-4 shadow-md flex flex-col gap-4">
                   
                   {/* Frame Rate Indicator */}
-                  <div className="flex justify-between items-center bg-[#0b1326]/40 p-2.5 rounded-lg border border-[#464554]/15">
+                  <div className="flex justify-between items-center bg-[#1c1c1c]/40 p-2.5 rounded-lg border border-[#444444]/15">
                     <div className="flex flex-col">
-                      <span className="text-[9px] font-mono text-[#464554] uppercase tracking-wider">FRAME RENDER RATE</span>
+                      <span className="text-[9px] font-mono text-[#444444] uppercase tracking-wider">FRAME RENDER RATE</span>
                       <span className="text-[11px] font-mono font-semibold text-[#dae2fd]">Compositing Loop</span>
                     </div>
                     <span className={`text-[11px] font-mono font-bold px-2.5 py-1 rounded border shadow-sm ${
@@ -481,7 +535,7 @@ export default function App() {
                         {memPct !== null ? `${memPct}%` : "N/A"}
                       </span>
                     </div>
-                    <div className="h-1.5 bg-[#0b1326] rounded-full overflow-hidden p-[1px] border border-[#464554]/10">
+                    <div className="h-1.5 bg-[#1c1c1c] rounded-full overflow-hidden p-[1px] border border-[#444444]/10">
                       <div className="h-full bg-gradient-to-r from-[#c0c1ff] to-[#06b6d4] rounded-full shadow-[0_0_8px_rgba(6,182,212,0.4)] transition-all duration-700" style={{ width: `${memPct ?? 0}%` }} />
                     </div>
                   </div>
@@ -492,8 +546,8 @@ export default function App() {
                       <span className="text-[#908fa0] uppercase tracking-wide">RENDER PIPELINE</span>
                       <span className="text-[#dae2fd] font-semibold">{isRecording ? "ACTIVE" : "IDLE"}</span>
                     </div>
-                    <div className="h-1.5 bg-[#0b1326] rounded-full overflow-hidden p-[1px] border border-[#464554]/10">
-                      <div className={`h-full rounded-full transition-all duration-700 ${isRecording ? "bg-gradient-to-r from-[#ff516a] to-[#fbbf24] w-full" : "bg-[#2d3449] w-[8%]"}`} />
+                    <div className="h-1.5 bg-[#1c1c1c] rounded-full overflow-hidden p-[1px] border border-[#444444]/10">
+                      <div className={`h-full rounded-full transition-all duration-700 ${isRecording ? "bg-gradient-to-r from-[#ff516a] to-[#fbbf24] w-full" : "bg-[#2e2e2e] w-[8%]"}`} />
                     </div>
                   </div>
                 </div>
@@ -525,13 +579,13 @@ export default function App() {
             {/* ── CAMERA FEED STYLE (always visible under performance) ── */}
             {leftTab === "performance" && (
               <div className="flex flex-col gap-3 mt-2 animate-fadeIn">
-                <p className="text-[10px] font-mono font-bold text-[#464554] uppercase tracking-[0.15em]">Camera Feed Style</p>
+                <p className="text-[10px] font-mono font-bold text-[#444444] uppercase tracking-[0.15em]">Camera Feed Style</p>
 
-                <div className="bg-[#17223b] rounded-xl border border-[#c0c1ff]/10 p-4 shadow-md flex flex-col gap-4">
+                <div className="bg-[#1c1c1c] rounded-xl border border-[#c0c1ff]/10 p-4 shadow-md flex flex-col gap-4">
 
                   {/* Shape picker */}
                   <div className="flex flex-col gap-2">
-                    <span className="text-[9px] font-mono text-[#464554] uppercase tracking-wider font-bold">SHAPE</span>
+                    <span className="text-[9px] font-mono text-[#444444] uppercase tracking-wider font-bold">SHAPE</span>
                     <div className="flex gap-2">
                       {(["square", "circle"] as const).map((shape) => (
                         <button
@@ -540,14 +594,14 @@ export default function App() {
                           className={`flex-1 flex flex-col items-center gap-1.5 py-3 rounded-xl border transition-all ${
                             cameraShape === shape
                               ? "bg-[#c0c1ff]/15 border-[#c0c1ff]/40 text-[#c0c1ff]"
-                              : "bg-[#0b1326] border-[#464554]/25 text-[#908fa0] hover:border-[#908fa0]/40 hover:text-[#c7c4d7]"
+                              : "bg-[#1c1c1c] border-[#444444]/25 text-[#908fa0] hover:border-[#908fa0]/40 hover:text-[#c7c4d7]"
                           }`}
                           aria-pressed={cameraShape === shape}
                         >
                           {shape === "square" ? (
-                            <div className={`w-7 h-7 rounded-md border-2 ${cameraShape === shape ? "border-[#c0c1ff]" : "border-[#464554]"}`} />
+                            <div className={`w-7 h-7 rounded-md border-2 ${cameraShape === shape ? "border-[#c0c1ff]" : "border-[#444444]"}`} />
                           ) : (
-                            <div className={`w-7 h-7 rounded-full border-2 ${cameraShape === shape ? "border-[#c0c1ff]" : "border-[#464554]"}`} />
+                            <div className={`w-7 h-7 rounded-full border-2 ${cameraShape === shape ? "border-[#c0c1ff]" : "border-[#444444]"}`} />
                           )}
                           <span className="text-[9px] font-mono font-bold uppercase">{shape}</span>
                         </button>
@@ -564,7 +618,7 @@ export default function App() {
                     <button
                       onClick={() => setCameraFrame((v) => !v)}
                       className={`w-10 h-6 rounded-full p-0.5 transition-colors duration-300 focus:outline-none shrink-0 ${
-                        cameraFrame ? "bg-[#c0c1ff]" : "bg-[#2d3449]"
+                        cameraFrame ? "bg-[#c0c1ff]" : "bg-[#2e2e2e]"
                       }`}
                       aria-pressed={cameraFrame}
                     >
@@ -575,7 +629,7 @@ export default function App() {
                   </div>
 
                   {/* Background blur toggle */}
-                  <div className="flex items-center justify-between border-t border-[#464554]/15 pt-3">
+                  <div className="flex items-center justify-between border-t border-[#444444]/15 pt-3">
                     <div className="flex flex-col">
                       <span className="text-xs font-semibold text-[#dae2fd]">Background Blur</span>
                       <span className="text-[10px] text-[#908fa0] mt-0.5">Spotlight face, blur clutter</span>
@@ -583,7 +637,7 @@ export default function App() {
                     <button
                       onClick={() => setPortraitBlur((v) => !v)}
                       className={`w-10 h-6 rounded-full p-0.5 transition-colors duration-300 focus:outline-none shrink-0 ${
-                        portraitBlur ? "bg-[#c0c1ff]" : "bg-[#2d3449]"
+                        portraitBlur ? "bg-[#c0c1ff]" : "bg-[#2e2e2e]"
                       }`}
                       aria-pressed={portraitBlur}
                     >
@@ -602,13 +656,13 @@ export default function App() {
               <div className="flex flex-col gap-4 animate-fadeIn">
                 
                 <div className="flex items-center justify-between">
-                  <p className="text-[10px] font-mono font-bold text-[#464554] uppercase tracking-[0.15em]">SCRIPT COCKPIT</p>
+                  <p className="text-[10px] font-mono font-bold text-[#444444] uppercase tracking-[0.15em]">SCRIPT COCKPIT</p>
                   <button
                     onClick={() => setTeleprompter({ visible: !teleprompter.visible })}
                     className={`text-[9px] font-mono font-bold px-2.5 py-1 rounded-full uppercase tracking-wider transition-colors border ${
                       teleprompter.visible
                         ? "bg-[#c0c1ff]/15 border-[#c0c1ff]/30 text-[#c0c1ff]"
-                        : "bg-[#2d3449] border-[#464554]/20 text-[#908fa0] hover:text-[#c7c4d7]"
+                        : "bg-transparent border-[#444444]/40 text-[#908fa0] hover:text-[#c7c4d7]"
                     }`}
                   >
                     {teleprompter.visible ? "SCROLLING" : "PAUSED"}
@@ -622,16 +676,16 @@ export default function App() {
                     onChange={(e) => setScriptText(e.target.value)}
                     placeholder="Paste script copy here…"
                     rows={8}
-                    className="w-full bg-[#0b1326] border border-[#c0c1ff]/10 rounded-xl p-3.5 text-[12px] font-mono text-[#dae2fd] placeholder:text-[#464554] resize-none focus:outline-none focus:border-[#c0c1ff]/40 transition-colors shadow-inner"
+                    className="w-full bg-[#1c1c1c] border border-[#c0c1ff]/10 rounded-xl p-3.5 text-[12px] font-mono text-[#dae2fd] placeholder:text-[#444444] resize-none focus:outline-none focus:border-[#c0c1ff]/40 transition-colors shadow-inner"
                   />
-                  <div className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/60 text-[8px] font-mono text-[#464554] uppercase tracking-wider">
+                  <div className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/60 text-[8px] font-mono text-[#444444] uppercase tracking-wider">
                     {scriptText.split(/\s+/).filter(Boolean).length} WORDS
                   </div>
                 </div>
 
                 {/* Custom Prompter Tuning */}
-                <div className="bg-[#17223b] rounded-xl border border-[#c0c1ff]/10 p-3.5 shadow-md flex flex-col gap-4">
-                  <p className="text-[9px] font-mono font-bold text-[#464554] uppercase tracking-widest border-b border-[#464554]/15 pb-1">PROMPTER TUNING</p>
+                <div className="bg-[#1c1c1c] rounded-xl border border-[#c0c1ff]/10 p-3.5 shadow-md flex flex-col gap-4">
+                  <p className="text-[9px] font-mono font-bold text-[#444444] uppercase tracking-widest border-b border-[#444444]/15 pb-1">PROMPTER TUNING</p>
                   
                   {/* Speed Dial */}
                   <div className="flex flex-col gap-1.5">
@@ -669,7 +723,7 @@ export default function App() {
                     className={`w-full flex items-center justify-center gap-2 py-2 rounded-lg border text-[10px] font-mono font-bold uppercase transition-all duration-300 ${
                       teleprompter.mirrored
                         ? "bg-[#c0c1ff]/15 border-[#c0c1ff]/40 text-[#c0c1ff]"
-                        : "bg-[#0b1326] border-[#464554]/30 text-[#908fa0] hover:text-[#dae2fd]"
+                        : "bg-[#1c1c1c] border-[#444444]/30 text-[#908fa0] hover:text-[#dae2fd]"
                     }`}
                   >
                     <span className="material-symbols-outlined text-[14px]">flip</span>
@@ -701,7 +755,7 @@ export default function App() {
           <TeleprompterPage />
         ) : (
           <>
-            <main className="flex-1 flex flex-col min-w-0 bg-[#060e20] overflow-hidden">
+            <main className="flex-1 flex flex-col min-w-0 bg-[#0d0d0d] overflow-hidden">
 
               {/* Canvas area */}
               <div className="flex-1 p-5 flex items-center justify-center overflow-hidden min-h-0">
@@ -710,7 +764,7 @@ export default function App() {
                     ? "border-[#ff516a]/40 ring-1 ring-[#ff516a]/25 shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_28px_rgba(255,81,106,0.08)]"
                     : isPaused
                     ? "border-[#fbbf24]/30 ring-1 ring-[#fbbf24]/20"
-                    : "border-[#464554]/40"
+                    : "border-[#444444]/40"
                 }`}>
                   <PreviewCanvas
                     cameraShape={cameraShape}
@@ -719,20 +773,21 @@ export default function App() {
                     branding={branding}
                     onCanvasStream={(s) => { canvasStreamRef.current = s; }}
                   />
+                  <CameraSwitcherBar />
                 </div>
               </div>
 
               {/* ── Bottom area: timeline + live captions ── */}
-              <div className="h-[220px] bg-[#171f33] border-t border-[#464554]/30 flex shrink-0">
+              <div className="h-[220px] bg-[#252525] border-t border-[#444444]/30 flex shrink-0">
 
                 {/* Timeline tracks */}
-                <div className="flex-1 flex flex-col overflow-hidden border-r border-[#464554]/30 min-w-0">
+                <div className="flex-1 flex flex-col overflow-hidden border-r border-[#444444]/30 min-w-0">
                   <Timeline />
                 </div>
 
                 {/* Live captions console */}
-                <div className="w-[290px] shrink-0 flex flex-col bg-[#131b2e]">
-                  <div className="h-8 border-b border-[#464554]/20 flex items-center justify-between px-3 bg-[#171f33] shrink-0">
+                <div className="w-[290px] shrink-0 flex flex-col bg-[#121212]">
+                  <div className="h-8 border-b border-[#444444]/20 flex items-center justify-between px-3 bg-[#252525] shrink-0">
                     <div className="flex items-center gap-1.5 text-[#908fa0]">
                       <span className="material-symbols-outlined" style={{ fontSize: 14 }}>closed_caption</span>
                       <span className="text-[11px] font-mono">Live Transcription</span>
@@ -757,7 +812,7 @@ export default function App() {
                         );
                       })
                     ) : (
-                      <p className="text-[#464554] italic text-[11px]">
+                      <p className="text-[#444444] italic text-[11px]">
                         {captionsEnabled
                           ? "Listening for speech…"
                           : "Enable Live Captions in Sources tab"}
@@ -769,7 +824,7 @@ export default function App() {
             </main>
 
             {/* ════════════ RIGHT: TELEPROMPTER SIDEBAR ════════════ */}
-            <aside className="w-[290px] shrink-0 flex flex-col bg-[#0b1326]/90 backdrop-blur-xl border-l border-[#464554]/20 z-40 shadow-[-4px_0_24px_rgba(0,0,0,0.25)]">
+            <aside className="w-[290px] shrink-0 flex flex-col bg-[#1c1c1c]/90 backdrop-blur-xl border-l border-[#444444]/20 z-40 shadow-[-4px_0_24px_rgba(0,0,0,0.25)]">
               <Teleprompter />
             </aside>
           </>
