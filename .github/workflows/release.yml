@@ -96,6 +96,6 @@ jobs:
 
             > **macOS**: Right-click → Open if Gatekeeper blocks the app (unsigned build).
             > **Windows**: Click "More info → Run anyway" if SmartScreen appears.
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
