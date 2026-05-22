@@ -33,6 +33,14 @@ const LAYOUT_ICONS: Record<number, React.ReactNode> = {
       <rect x="3" y="0.5" width="16" height="15" rx="1.5" />
     </svg>
   ),
+  6: (
+    // Whiteboard: blank canvas with a small pen stroke
+    <svg viewBox="0 0 22 16" fill="none" className="w-[22px] h-4">
+      <rect x="0.5" y="0.5" width="21" height="15" rx="1.5" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+      <path d="M5 11 Q9 6 13 9 Q15 10.5 17 8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.9" />
+      <circle cx="17" cy="8" r="1" fill="currentColor" opacity="0.9" />
+    </svg>
+  ),
 };
 
 export default function LayoutSwitcher() {

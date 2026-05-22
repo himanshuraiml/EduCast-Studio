@@ -13,6 +13,9 @@ import { useHotkeys } from "./hooks/useHotkeys";
 import SettingsPanel from "./components/settings/SettingsPanel";
 import SourcesPanel from "./components/sources/SourcesPanel";
 import CameraSwitcherBar from "./components/sources/CameraSwitcherBar";
+import SlideControlPanel from "./components/slides/SlideControlPanel";
+import DrawingCanvas from "./components/drawing/DrawingCanvas";
+import { useDrawing } from "./store/useDrawing";
 import { useRecording } from "./store/useRecording";
 import { useTheme } from "./store/useTheme";
 import { useCaptions } from "./store/useCaptions";
@@ -32,7 +35,7 @@ import {
 import { startCaptionPipeline, stopCaptionPipeline } from "./captions/captionPipeline";
 import type { BrandingConfig } from "./types";
 
-type LeftTab = "sources" | "performance" | "teleprompter" | "settings";
+type LeftTab = "sources" | "performance" | "teleprompter" | "slides" | "settings";
 
 const DEFAULT_BRANDING: BrandingConfig = {
   watermarkAnchor: "bottom-right",
@@ -52,6 +55,7 @@ const LEFT_TABS: Array<{ id: LeftTab; label: string; icon: string }> = [
   { id: "sources",      label: "Sources",      icon: "video_library" },
   { id: "performance",  label: "Performance",  icon: "speed"         },
   { id: "teleprompter", label: "Teleprompter", icon: "description"   },
+  { id: "slides",       label: "Slides",       icon: "co_present"    },
   { id: "settings",     label: "Settings",     icon: "settings"      },
 ];
 
@@ -164,6 +168,7 @@ export default function App() {
 
   const canvasStreamRef = useRef<MediaStream | null>(null);
 
+  const { enabled: drawingEnabled, toggle: toggleDrawing } = useDrawing();
   const { preference, setPreference } = useTheme();
 
   // Apply data-theme attribute to <html> and follow system changes
@@ -420,6 +425,23 @@ export default function App() {
         <div className="flex items-center gap-3">
           <LayoutSwitcher />
 
+          {/* Draw / annotate toggle */}
+          <button
+            onClick={toggleDrawing}
+            title={drawingEnabled ? "Exit drawing mode" : "Draw on screen (annotate slides or whiteboard)"}
+            className={`w-9 h-9 flex items-center justify-center rounded-full transition-all ${
+              drawingEnabled
+                ? "bg-[#c0c1ff]/20 text-[#c0c1ff] ring-1 ring-[#c0c1ff]/40"
+                : "text-[#908fa0] hover:bg-[#2e2e2e]/50 hover:text-[#dae2fd]"
+            }`}
+            aria-pressed={drawingEnabled}
+            aria-label="Toggle drawing mode"
+          >
+            <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
+              {drawingEnabled ? "edit_off" : "draw"}
+            </span>
+          </button>
+
           <div className="flex items-center gap-1">
             <button
               className="w-9 h-9 flex items-center justify-center rounded-full text-[#908fa0] hover:bg-[#2e2e2e]/50 hover:text-[#dae2fd] transition-colors"
@@ -651,6 +673,9 @@ export default function App() {
               </div>
             )}
 
+            {/* ── SLIDE CONTROL ── */}
+            {leftTab === "slides" && <SlideControlPanel />}
+
             {/* ── TELEPROMPTER CONFIG ── */}
             {leftTab === "teleprompter" && (
               <div className="flex flex-col gap-4 animate-fadeIn">
@@ -774,6 +799,7 @@ export default function App() {
                     onCanvasStream={(s) => { canvasStreamRef.current = s; }}
                   />
                   <CameraSwitcherBar />
+                  <DrawingCanvas />
                 </div>
               </div>
 

@@ -54,6 +54,13 @@ export async function ipcInvoke<T>(command: string, args?: Record<string, unknow
     case "stop_caption_sidecar":
       return Promise.resolve(null as unknown as T);
 
+    case "detect_presentation_apps":
+      return Promise.resolve([] as unknown as T);
+
+    case "slide_next":
+    case "slide_prev":
+      return Promise.resolve(null as unknown as T);
+
     default:
       console.warn(`[IPC Mock] Unknown command: ${command}`);
       return Promise.resolve(null as unknown as T);

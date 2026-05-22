@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Version tag (e.g. v1.0.0)'
+        description: 'Version tag (e.g. v0.1.2)'
         required: true
 
 permissions:
@@ -56,17 +56,6 @@ jobs:
         with:
           workspaces: src-tauri
 
-      - name: Install Linux system dependencies
-        if: matrix.platform == 'ubuntu-22.04'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            libwebkit2gtk-4.1-dev \
-            libgtk-3-dev \
-            libayatana-appindicator3-dev \
-            librsvg2-dev \
-            patchelf
-
       - name: Install npm dependencies
         run: npm ci
 
@@ -74,7 +63,10 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # macOS signing (optional — set these secrets to enable notarisation)
+          # Auto-updater signing — add TAURI_SIGNING_PRIVATE_KEY to repo secrets to enable
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          # macOS code signing (optional — set these secrets to enable notarisation)
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
@@ -85,7 +77,17 @@ jobs:
           tagName: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
           releaseName: 'EduCast Studio ${{ github.event_name == ''workflow_dispatch'' && github.event.inputs.tag || github.ref_name }}'
           releaseBody: |
-            ## EduCast Studio ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
+            ## What's new in ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
+
+            ### New Features
+            - **Slide Control Panel** — control Keynote, PowerPoint and LibreOffice Impress without switching windows. Auto-detects running apps; use Ctrl+, / Ctrl+. hotkeys or the PREV/NEXT buttons.
+            - **Drawing Overlay** — annotate your screen in real time while recording. Draw, highlight, and erase on a transparent canvas over your content.
+
+            ### Improvements
+            - **Light Theme** — fixed dark gray backgrounds in the slides panel and improved export button readability
+            - **Camera Switcher** — multi-camera switching with Alt+1–9 hotkeys (avoids conflict with layout keys 1–5)
+            - **Hotkeys** — refined hotkey handling and conflict resolution across all panels
+            - **Preview Canvas** — compositor improvements for smoother multi-source rendering
 
             ### Downloads
             | Platform | File |

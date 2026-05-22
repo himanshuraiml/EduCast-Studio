@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { useLayout } from "../../store/useLayout";
 import { useDevices } from "../../store/useDevices";
 import { useRecording } from "../../store/useRecording";
+import { useDrawing } from "../../store/useDrawing";
 import type { LayoutId, BrandingConfig } from "../../types";
 
 const TARGET_FPS = 60;
@@ -97,6 +98,8 @@ export default function PreviewCanvas({
       case 3: return { screen: { x: 0.72, y: 0.02, w: 0.26, h: 0.2 }, camera: { x: 0.15, y: 0, w: 0.7, h: 1 } };
       case 4: return { screen: { x: 0, y: 0, w: 1, h: 1 },        camera: { x: 0.38, y: 0.85, w: 0.24, h: 0.13 } };
       case 5: return { screen: null,                                camera: { x: 0, y: 0, w: 1, h: 1 } };
+      // Whiteboard: blank canvas (filled above), camera PiP bottom-left
+      case 6: return { screen: null,                                camera: { x: 0.02, y: 0.70, w: 0.24, h: 0.28 } };
       default: return { screen: { x: 0, y: 0, w: 1, h: 1 },       camera: null };
     }
   }
@@ -152,7 +155,8 @@ export default function PreviewCanvas({
     const H = canvas.height;
     const { screen, camera } = getRegions(activeLayout);
 
-    ctx.fillStyle = "#0f0f0f";
+    // Layout 6 = whiteboard: light paper background; all others use dark studio black
+    ctx.fillStyle = activeLayout === 6 ? "#f8f7f4" : "#0f0f0f";
     ctx.fillRect(0, 0, W, H);
 
     // ── Screen / slides (contain — show entire content) ──
@@ -413,6 +417,15 @@ export default function PreviewCanvas({
       }
 
       ctx.shadowBlur = 0;
+      ctx.restore();
+    }
+
+    // ── Annotation / drawing overlay (pen tablet, whiteboard) ──
+    // Read imperatively so the draw callback doesn't depend on drawing state
+    const drawingCanvas = useDrawing.getState().canvasEl;
+    if (drawingCanvas) {
+      ctx.save();
+      ctx.drawImage(drawingCanvas, 0, 0, W, H);
       ctx.restore();
     }
 

@@ -43,7 +43,7 @@ export function useHotkeys() {
     function executeShortcut(id: string) {
       if (id.startsWith("layout-")) {
         const num = parseInt(id.replace("layout-", ""));
-        if (num >= 1 && num <= 5) {
+        if (num >= 1 && num <= 6) {
           setLayout(num as LayoutId);
         }
       } else if (id === "toggle-record") {
@@ -60,6 +60,10 @@ export function useHotkeys() {
         setTeleprompter({ visible: !teleprompter.visible });
       } else if (id === "mirror-prompter") {
         setTeleprompter({ mirrored: !teleprompter.mirrored });
+      } else if (id === "slide-next") {
+        window.dispatchEvent(new CustomEvent("slide-next"));
+      } else if (id === "slide-prev") {
+        window.dispatchEvent(new CustomEvent("slide-prev"));
       }
     }
 

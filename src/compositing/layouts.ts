@@ -31,6 +31,12 @@ export const LAYOUTS: Layout[] = [
     icon: "◎",
     description: "Fullscreen webcam, slides hidden",
   },
+  {
+    id: 6,
+    name: "Whiteboard",
+    icon: "✏",
+    description: "Blank whiteboard canvas with webcam PiP",
+  },
 ];
 
 export function getLayout(id: LayoutId): Layout {
