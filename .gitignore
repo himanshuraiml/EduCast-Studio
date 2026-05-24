@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# MediaPipe WASM assets (auto-copied from node_modules by scripts/setup-mediapipe.js)
+public/mediapipe/

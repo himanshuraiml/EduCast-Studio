@@ -48,6 +48,8 @@ interface Props {
   cameraFrame?: boolean;
   branding?: BrandingConfig;
   onCanvasStream?: (stream: MediaStream) => void;
+  /** Replaces the raw camera stream (e.g. virtual background processed output) */
+  cameraStreamOverride?: MediaStream | null;
 }
 
 export default function PreviewCanvas({
@@ -58,6 +60,7 @@ export default function PreviewCanvas({
   cameraFrame = true,
   branding,
   onCanvasStream,
+  cameraStreamOverride,
 }: Props) {
   const canvasRef      = useRef<HTMLCanvasElement>(null);
   const screenVideoRef = useRef<HTMLVideoElement>(null);
@@ -71,11 +74,11 @@ export default function PreviewCanvas({
   const { screenStream, cameraStream, cameraSources, activeCameraSourceId } = useDevices();
   const { state } = useRecording();
 
-  // When a multi-cam source is active, use its stream instead of the single cameraStream
-  const activeCamStream =
-    activeCameraSourceId
+  // When a multi-cam source is active, use its stream; override wins when virtual bg is on
+  const activeCamStream = cameraStreamOverride ??
+    (activeCameraSourceId
       ? (cameraSources.find((s) => s.deviceId === activeCameraSourceId)?.stream ?? cameraStream)
-      : cameraStream;
+      : cameraStream);
 
   const [fps, setFps]             = useState(0);
   const [audioLevel, setAudioLevel] = useState(0);

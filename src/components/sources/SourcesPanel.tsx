@@ -4,6 +4,7 @@ import { useRecording } from "../../store/useRecording";
 import { stopStream } from "../../services/capture";
 import { addCameraSource as addCamSvc, removeCameraSource as removeCamSvc } from "../../services/multiCamera";
 import type { CameraSource } from "../../types";
+import VirtualBackgroundPicker from "./VirtualBackgroundPicker";
 
 type SourceTab = "display" | "video" | "audio";
 type Resolution = "4k" | "1080p" | "720p";
@@ -496,6 +497,7 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
                 </div>
               </div>
               {configBlock}
+              <VirtualBackgroundPicker />
             </>
           ) : (
             <>
@@ -562,6 +564,7 @@ function VideoSourcePanel({ isRecording }: { isRecording: boolean }) {
               )}
 
               {configBlock}
+              <VirtualBackgroundPicker />
             </>
           )}
         </div>

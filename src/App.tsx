@@ -10,6 +10,8 @@ import ExportModal from "./components/export/ExportModal";
 import TelemetryBanner from "./components/telemetry/TelemetryBanner";
 import AboutPage from "./components/about/AboutPage";
 import { useHotkeys } from "./hooks/useHotkeys";
+import { useVirtualBackground } from "./hooks/useVirtualBackground";
+import { useVirtualBgStore } from "./store/useVirtualBgStore";
 import SettingsPanel from "./components/settings/SettingsPanel";
 import SourcesPanel from "./components/sources/SourcesPanel";
 import CameraSwitcherBar from "./components/sources/CameraSwitcherBar";
@@ -167,6 +169,9 @@ export default function App() {
   } = useDevices();
 
   const canvasStreamRef = useRef<MediaStream | null>(null);
+
+  const vbConfig = useVirtualBgStore();
+  const processedCameraStream = useVirtualBackground(cameraStream, vbConfig);
 
   const { enabled: drawingEnabled, toggle: toggleDrawing } = useDrawing();
   const { preference, setPreference } = useTheme();
@@ -797,6 +802,7 @@ export default function App() {
                     cameraFrame={cameraFrame}
                     branding={branding}
                     onCanvasStream={(s) => { canvasStreamRef.current = s; }}
+                    cameraStreamOverride={processedCameraStream}
                   />
                   <CameraSwitcherBar />
                   <DrawingCanvas />
