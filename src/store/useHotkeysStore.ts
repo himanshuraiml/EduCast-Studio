@@ -21,7 +21,7 @@ const DEFAULT_SHORTCUTS: Shortcut[] = [
   { id: "layout-1", name: "Layout 1", description: "Switch to Screen Focus layout", key: "1" },
   { id: "layout-2", name: "Layout 2", description: "Switch to Split Screen layout", key: "2" },
   { id: "layout-3", name: "Layout 3", description: "Switch to Picture-in-Picture layout", key: "3" },
-  { id: "layout-4", name: "Layout 4", description: "Switch to Bottom Overlay layout", key: "4" },
+  { id: "layout-4", name: "Layout 4", description: "Switch to Slides Only layout", key: "4" },
   { id: "layout-5", name: "Layout 5", description: "Switch to Camera Only layout", key: "5" },
   { id: "layout-6", name: "Layout 6", description: "Switch to Whiteboard layout", key: "6" },
   { id: "toggle-record", name: "Toggle Recording", description: "Start, Pause, or Resume Recording", key: " ", code: "Space" },

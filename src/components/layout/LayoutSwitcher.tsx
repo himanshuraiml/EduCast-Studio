@@ -3,7 +3,7 @@ import { LAYOUTS } from "../../compositing/layouts";
 import { useLayout } from "../../store/useLayout";
 import type { LayoutId } from "../../types";
 
-const LAYOUT_ICONS: Record<number, React.ReactNode> = {
+export const LAYOUT_ICONS: Record<number, React.ReactNode> = {
   1: (
     <svg viewBox="0 0 22 16" fill="currentColor" className="w-[22px] h-4">
       <rect x="0.5" y="0.5" width="21" height="15" rx="1.5" opacity="0.25" />
@@ -24,8 +24,7 @@ const LAYOUT_ICONS: Record<number, React.ReactNode> = {
   ),
   4: (
     <svg viewBox="0 0 22 16" fill="currentColor" className="w-[22px] h-4">
-      <rect x="0.5" y="0.5" width="21" height="10.5" rx="1.5" opacity="0.25" />
-      <rect x="7.5" y="12.5" width="7" height="3" rx="1" />
+      <rect x="0.5" y="0.5" width="21" height="15" rx="1.5" />
     </svg>
   ),
   5: (

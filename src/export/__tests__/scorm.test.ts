@@ -63,6 +63,30 @@ describe("buildSCORMPackage", () => {
       const html = buildSCORMPackage(baseOpts).get("index.html")!;
       expect(html).toContain("api.Initialize");
     });
+
+    it("embeds quiz checkpoints JSON into the player script", () => {
+      const html = buildSCORMPackage({
+        ...baseOpts,
+        quizCheckpoints: [
+          {
+            id: "q1",
+            timestampMs: 5000,
+            title: "Question 1",
+            question: "What is 2+2?",
+            type: "multiple-choice",
+            options: [
+              { id: "o1", text: "4", isCorrect: true },
+              { id: "o2", text: "5", isCorrect: false },
+            ],
+            requireCorrect: true,
+            allowRetry: true,
+          },
+        ],
+      }).get("index.html")!;
+      expect(html).toContain("What is 2+2?");
+      expect(html).toContain("Question 1");
+      expect(html).toContain("quizOverlay");
+    });
   });
 
   describe("SCORM API stub", () => {

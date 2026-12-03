@@ -18,7 +18,11 @@
       }
     ],
     "security": {
-      "csp": null
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$APPDATA/recordings/**"]
+      }
     }
   },
   "bundle": {
@@ -34,7 +38,10 @@
     "macOS": {
       "infoPlist": "Info.plist",
       "entitlements": "entitlements.plist"
-    }
+    },
+    "externalBin": [
+      "ffmpeg"
+    ]
   },
   "plugins": {
     "shell": {

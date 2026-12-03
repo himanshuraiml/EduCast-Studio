@@ -26,18 +26,15 @@ Pre-built installers are published on the [Releases](https://github.com/himanshu
 
 | Platform | Installer | Notes |
 |---|---|---|
-| **macOS** (Apple Silicon) | `EduCast.Studio_*_aarch64.dmg` | M1 / M2 / M3 / M4 |
-| **macOS** (Intel) | `EduCast.Studio_*_x64.dmg` | 2019 and earlier Macs |
-| **Windows** (64-bit) | `EduCast.Studio_*_x64-setup.exe` | Windows 10 / 11 |
+| **macOS** (Apple Silicon) | `EduCast.Studio_*_aarch64.dmg` | M1 / M2 / M3 / M4 (Primary active target) |
+| **macOS** (Intel) | `EduCast.Studio_*_x64.dmg` | 2019 and earlier Intel Macs |
+| **Windows** (64-bit) | *Planned in Phase 2* | Windows native capture pipeline is in active development |
 
 ### First-run on macOS (unsigned build)
 Because the app is not notarised yet, Gatekeeper will block it on first launch:
 1. Right-click the `.app` → **Open**
 2. Click **Open** again in the dialog
 
-### First-run on Windows (SmartScreen)
-1. Click **More info** in the SmartScreen dialog
-2. Click **Run anyway**
 
 ---
 

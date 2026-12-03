@@ -3,6 +3,7 @@ import { useLayout } from "../store/useLayout";
 import { useRecording } from "../store/useRecording";
 import { useCaptions } from "../store/useCaptions";
 import { useHotkeysStore } from "../store/useHotkeysStore";
+import { usePrompterWindow } from "../store/usePrompterWindow";
 import type { LayoutId } from "../types";
 
 /**
@@ -57,7 +58,7 @@ export function useHotkeys() {
           });
         }
       } else if (id === "toggle-prompter") {
-        setTeleprompter({ visible: !teleprompter.visible });
+        void usePrompterWindow.getState().toggle();
       } else if (id === "mirror-prompter") {
         setTeleprompter({ mirrored: !teleprompter.mirrored });
       } else if (id === "slide-next") {

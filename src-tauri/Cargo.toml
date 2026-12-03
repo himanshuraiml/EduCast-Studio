@@ -1,8 +1,9 @@
 [package]
 name = "educast-studio"
 version = "0.1.1"
-description = "A Tauri App"
-authors = ["you"]
+description = "EduCast Studio — libobs-based lecture recording and editing"
+authors = ["EduCast Studio Contributors"]
+license = "GPL-2.0"
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
@@ -18,7 +19,7 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2", features = ["protocol-asset"] }
 tauri-plugin-fs = "2"
 tauri-plugin-shell = "2"
 tauri-plugin-store = "2"
@@ -30,4 +31,16 @@ serde_json = "1"
 tokio = { version = "1", features = ["full"] }
 reqwest = { version = "0.12", features = ["stream"] }
 futures-util = "0.3"
+png = "0.17"
+libc = "0.2"
+base64 = "0.22"
+
+[lints.rust]
+unexpected_cfgs = "allow"
+
+# libobs capture pipeline (Phase 1) — native surface embedding is macOS-only for now,
+# see doc/studio_architecture_plan.md Phase 0/1. Windows support is future work.
+[target.'cfg(target_os = "macos")'.dependencies]
+cocoa = "0.26"
+objc = "0.2"
 

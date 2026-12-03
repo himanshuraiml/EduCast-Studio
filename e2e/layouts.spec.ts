@@ -13,11 +13,12 @@ describe("Layout switching", () => {
     { id: 3, name: "Spotlight" },
     { id: 4, name: "Slides Focus" },
     { id: 5, name: "Webcam Only" },
+    { id: 6, name: "Whiteboard" },
   ];
 
-  it("renders all 5 layout buttons in the switcher", async () => {
+  it("renders all 6 layout buttons in the switcher", async () => {
     const buttons = await $$('[role="radiogroup"] [role="radio"]');
-    expect(buttons).toHaveLength(5);
+    expect(buttons).toHaveLength(6);
   });
 
   it("layout 1 is active by default", async () => {

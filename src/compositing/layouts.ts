@@ -21,9 +21,9 @@ export const LAYOUTS: Layout[] = [
   },
   {
     id: 4,
-    name: "Slides Focus",
+    name: "Slides Only",
     icon: "▣",
-    description: "Fullscreen slides, webcam thumbnail",
+    description: "Fullscreen slides, speaker hidden",
   },
   {
     id: 5,

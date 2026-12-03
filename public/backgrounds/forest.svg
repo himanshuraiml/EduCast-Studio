@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#87ceeb"/>
+      <stop offset="1" stop-color="#b0e0e6"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a7c3f"/>
+      <stop offset="1" stop-color="#2d5a27"/>
+    </linearGradient>
+    <linearGradient id="treebg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e7d32"/>
+      <stop offset="1" stop-color="#1b5e20"/>
+    </linearGradient>
+    <linearGradient id="treemid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#388e3c"/>
+      <stop offset="1" stop-color="#2e7d32"/>
+    </linearGradient>
+    <linearGradient id="treefg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43a047"/>
+      <stop offset="1" stop-color="#2e7d32"/>
+    </linearGradient>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <!-- Sky -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Clouds -->
+  <ellipse cx="300" cy="90" rx="130" ry="44" fill="white" opacity="0.8"/>
+  <ellipse cx="370" cy="70" rx="90" ry="36" fill="white" opacity="0.85"/>
+  <ellipse cx="220" cy="100" rx="80" ry="32" fill="white" opacity="0.75"/>
+  <ellipse cx="950" cy="110" rx="120" ry="42" fill="white" opacity="0.75"/>
+  <ellipse cx="1020" cy="88" rx="80" ry="34" fill="white" opacity="0.8"/>
+  <!-- Far background trees (blurred) -->
+  <ellipse cx="100" cy="340" rx="110" ry="180" fill="#1b5e20" filter="url(#blur3)" opacity="0.7"/>
+  <ellipse cx="300" cy="320" rx="130" ry="200" fill="#2e7d32" filter="url(#blur3)" opacity="0.65"/>
+  <ellipse cx="500" cy="340" rx="120" ry="190" fill="#1b5e20" filter="url(#blur3)" opacity="0.7"/>
+  <ellipse cx="780" cy="330" rx="130" ry="200" fill="#2e7d32" filter="url(#blur3)" opacity="0.65"/>
+  <ellipse cx="980" cy="340" rx="120" ry="185" fill="#1b5e20" filter="url(#blur3)" opacity="0.7"/>
+  <ellipse cx="1180" cy="330" rx="130" ry="200" fill="#2e7d32" filter="url(#blur3)" opacity="0.65"/>
+  <!-- Mid ground -->
+  <rect x="0" y="440" width="1280" height="280" fill="url(#ground)"/>
+  <!-- Mid-ground tree silhouettes left -->
+  <rect x="30" y="220" width="36" height="340" rx="6" fill="#3e2723"/>
+  <ellipse cx="48" cy="220" rx="90" ry="130" fill="url(#treemid)"/>
+  <ellipse cx="48" cy="180" rx="70" ry="110" fill="#43a047"/>
+  <rect x="160" y="260" width="30" height="300" rx="5" fill="#3e2723"/>
+  <ellipse cx="175" cy="260" rx="78" ry="115" fill="url(#treemid)"/>
+  <ellipse cx="175" cy="220" rx="58" ry="95" fill="#43a047"/>
+  <!-- Mid-ground tree silhouettes right -->
+  <rect x="1214" y="230" width="36" height="330" rx="6" fill="#3e2723"/>
+  <ellipse cx="1232" cy="230" rx="90" ry="130" fill="url(#treemid)"/>
+  <ellipse cx="1232" cy="190" rx="70" ry="110" fill="#43a047"/>
+  <rect x="1080" y="250" width="30" height="310" rx="5" fill="#3e2723"/>
+  <ellipse cx="1095" cy="250" rx="82" ry="120" fill="url(#treemid)"/>
+  <ellipse cx="1095" cy="210" rx="62" ry="100" fill="#43a047"/>
+  <!-- Foreground dark trees -->
+  <rect x="-20" y="180" width="44" height="540" rx="6" fill="#1a1a1a"/>
+  <ellipse cx="2" cy="180" rx="110" ry="160" fill="#1b5e20"/>
+  <ellipse cx="2" cy="130" rx="85" ry="130" fill="#2e7d32"/>
+  <rect x="1256" y="170" width="44" height="550" rx="6" fill="#1a1a1a"/>
+  <ellipse cx="1278" cy="170" rx="110" ry="160" fill="#1b5e20"/>
+  <ellipse cx="1278" cy="120" rx="85" ry="130" fill="#2e7d32"/>
+  <!-- Path through forest -->
+  <path d="M520,720 Q580,580 600,440 Q620,380 640,360 Q660,380 680,440 Q700,580 760,720" fill="#5d8a50" opacity="0.6"/>
+  <!-- Sunlight dapples -->
+  <ellipse cx="640" cy="400" rx="60" ry="30" fill="#c8e6c9" opacity="0.3"/>
+  <ellipse cx="400" cy="500" rx="40" ry="20" fill="#c8e6c9" opacity="0.2"/>
+  <ellipse cx="880" cy="480" rx="50" ry="25" fill="#c8e6c9" opacity="0.2"/>
+  <!-- Grass tufts -->
+  <ellipse cx="200" cy="580" rx="60" ry="18" fill="#33691e" opacity="0.7"/>
+  <ellipse cx="500" cy="620" rx="80" ry="20" fill="#33691e" opacity="0.6"/>
+  <ellipse cx="900" cy="600" rx="70" ry="18" fill="#33691e" opacity="0.65"/>
+  <ellipse cx="1100" cy="580" rx="55" ry="16" fill="#33691e" opacity="0.7"/>
+</svg>

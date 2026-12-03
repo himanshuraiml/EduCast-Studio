@@ -6,5 +6,7 @@
   <string>EduCast Studio needs camera access to record your webcam for presentations.</string>
   <key>NSMicrophoneUsageDescription</key>
   <string>EduCast Studio needs microphone access to record audio for your presentations.</string>
+  <key>NSScreenCaptureUsageDescription</key>
+  <string>EduCast Studio needs screen recording permission to capture your display, presentation slides, and application windows.</string>
 </dict>
 </plist>

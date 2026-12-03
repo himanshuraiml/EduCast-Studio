@@ -8,6 +8,7 @@ vi.mock("@tauri-apps/api/core", () => ({
 vi.mock("@tauri-apps/api/event", () => ({
   listen: vi.fn().mockResolvedValue(() => {}),
   emit: vi.fn().mockResolvedValue(null),
+  emitTo: vi.fn().mockResolvedValue(null),
 }));
 
 // Zustand persist middleware uses localStorage — provide a working in-memory mock
@@ -21,6 +22,14 @@ const localStorageMock: Storage = {
   get length() { return Object.keys(localStorageStore).length; },
 };
 Object.defineProperty(window, "localStorage", { value: localStorageMock, writable: true });
+
+// jsdom has no ResizeObserver — stub one for components that track their own size (e.g. Stage)
+class ResizeObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+Object.defineProperty(window, "ResizeObserver", { value: ResizeObserverStub, writable: true });
 
 // Stub window.matchMedia
 Object.defineProperty(window, "matchMedia", {

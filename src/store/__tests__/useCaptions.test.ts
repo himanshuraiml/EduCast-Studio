@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { useCaptions } from "../useCaptions";
+import { useCaptions, parseScriptSlideSections } from "../useCaptions";
 
 describe("useCaptions store", () => {
   beforeEach(() => {
@@ -65,4 +65,58 @@ describe("useCaptions store", () => {
     useCaptions.getState().setCaptionsEnabled(false);
     expect(useCaptions.getState().captionsEnabled).toBe(false);
   });
+
+  it("jumpToSlide updates targetSlideIndex and increments jumpSignal", () => {
+    expect(useCaptions.getState().targetSlideIndex).toBe(null);
+    expect(useCaptions.getState().jumpSignal).toBe(0);
+
+    useCaptions.getState().jumpToSlide(3);
+    expect(useCaptions.getState().targetSlideIndex).toBe(3);
+    expect(useCaptions.getState().jumpSignal).toBe(1);
+
+    useCaptions.getState().jumpToSlide(3);
+    expect(useCaptions.getState().jumpSignal).toBe(2);
+  });
 });
+
+describe("parseScriptSlideSections", () => {
+  it("returns empty array for empty script", () => {
+    expect(parseScriptSlideSections("")).toEqual([]);
+  });
+
+  it("returns single fallback section if no slide tags are present", () => {
+    const script = "Welcome everyone to our presentation today.";
+    const sections = parseScriptSlideSections(script);
+    expect(sections).toHaveLength(1);
+    expect(sections[0].slideIndex).toBe(1);
+    expect(sections[0].content).toBe(script);
+  });
+
+  it("parses multiple slide tags with titles and plain tags", () => {
+    const script = `[Slide 1: Introduction]
+Welcome everyone to the session.
+
+[Slide 2]
+Here are our core system requirements.
+
+[Slide 3: Deep Dive]
+Let us examine the architecture in detail.`;
+
+    const sections = parseScriptSlideSections(script);
+    expect(sections).toHaveLength(3);
+
+    expect(sections[0].slideIndex).toBe(1);
+    expect(sections[0].title).toBe("Introduction");
+    expect(sections[0].content).toContain("Welcome everyone to the session.");
+
+    expect(sections[1].slideIndex).toBe(2);
+    expect(sections[1].title).toBeUndefined();
+    expect(sections[1].content).toContain("Here are our core system requirements.");
+
+    expect(sections[2].slideIndex).toBe(3);
+    expect(sections[2].title).toBe("Deep Dive");
+    expect(sections[2].content).toContain("Let us examine the architecture in detail.");
+  });
+});
+
+

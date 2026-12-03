@@ -715,3 +715,21 @@ educast-studio/
 
 *Document Version: 2.0 | Last Updated: June 2025 | Tech Stack: Tauri v2 + Rust + React | Status: Draft — Pending Review*
 *© 2025 EduCast Studio. Internal use only.*
+
+
+This prints a public key and saves the private key to ~/.tauri/educast.key.
+
+Step 2 — Add to GitHub repo secrets (Settings → Secrets → Actions):
+
+Secret name	Value
+TAURI_SIGNING_PRIVATE_KEY	contents of ~/.tauri/educast.key
+TAURI_SIGNING_PRIVATE_KEY_PASSWORD	password you chose (or blank)
+Step 3 — Paste the public key into src-tauri/tauri.conf.json:
+
+
+"updater": {
+  "pubkey": "YOUR_PUBLIC_KEY_HERE",   ← paste here
+  ...
+}
+Commit and push with the next version tag (v0.1.3). From that release onwards, users already running the app will get a pop-up prompt to install the update automatically.
+

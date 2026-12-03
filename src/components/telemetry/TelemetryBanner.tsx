@@ -35,14 +35,14 @@ export default function TelemetryBanner() {
           role="dialog"
           aria-label="Telemetry consent"
           aria-modal="false"
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-start gap-4 px-5 py-4 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl shadow-2xl max-w-lg w-[calc(100%-2rem)]"
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-start gap-4 px-5 py-4 bg-[var(--g1)] border border-[var(--ln)] rounded-xl shadow-2xl max-w-lg w-[calc(100%-2rem)]"
         >
           <div className="text-2xl shrink-0" aria-hidden="true">📊</div>
           <div className="flex flex-col gap-2 min-w-0">
-            <p className="text-sm font-medium text-[var(--color-text)]">
+            <p className="text-sm font-semibold text-[var(--t0)]">
               Help improve EduCast Studio
             </p>
-            <p className="text-xs text-[var(--color-text)]/60 leading-relaxed">
+            <p className="text-xs text-[var(--t2)] leading-relaxed">
               We'd like to collect anonymous crash reports and usage data to fix bugs and
               improve the app. No personally identifiable information is ever collected.
               You can change this in Settings at any time.
@@ -50,13 +50,13 @@ export default function TelemetryBanner() {
             <div className="flex items-center gap-2 mt-1">
               <button
                 onClick={handleAccept}
-                className="px-4 py-1.5 bg-[var(--color-accent)] text-white text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="px-4 py-1.5 bg-[var(--sel)] text-[var(--on-sel)] text-xs font-semibold rounded hover:brightness-105 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sel)]"
               >
                 Allow
               </button>
               <button
                 onClick={handleDecline}
-                className="px-4 py-1.5 border border-[var(--color-border)] text-[var(--color-text)]/60 text-xs rounded-lg hover:text-[var(--color-text)] hover:border-[var(--color-text)]/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border)]"
+                className="px-4 py-1.5 bg-[var(--g3)] border border-[var(--ln2)] text-[var(--t2)] text-xs rounded hover:text-[var(--t0)] hover:border-[var(--sel-l)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sel)]"
               >
                 No thanks
               </button>

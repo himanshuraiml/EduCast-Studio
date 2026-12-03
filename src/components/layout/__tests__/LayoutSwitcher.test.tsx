@@ -9,10 +9,10 @@ beforeEach(() => {
 });
 
 describe("LayoutSwitcher", () => {
-  it("renders 5 layout buttons", () => {
+  it("renders 6 layout buttons", () => {
     render(<LayoutSwitcher />);
     const buttons = screen.getAllByRole("radio");
-    expect(buttons).toHaveLength(5);
+    expect(buttons).toHaveLength(6);
   });
 
   it("marks layout 1 as checked by default", () => {

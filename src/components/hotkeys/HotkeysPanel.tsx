@@ -58,10 +58,10 @@ export default function HotkeysPanel() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <p className="text-[10px] font-mono font-medium text-[#444444] uppercase tracking-wider">Keyboard Shortcuts</p>
+        <p className="text-[10px] font-mono font-medium text-[var(--t3)] uppercase tracking-wider">Keyboard Shortcuts</p>
         <button
           onClick={resetShortcuts}
-          className="text-[10px] font-mono text-[#c0c1ff] hover:text-[#8083ff] transition-colors"
+          className="text-[10px] font-mono text-[var(--sel)] hover:underline transition-colors"
           title="Reset to factory defaults"
         >
           Reset All
@@ -74,11 +74,11 @@ export default function HotkeysPanel() {
           return (
             <div
               key={sh.id}
-              className="bg-[#252525] rounded-lg border border-[#444444]/30 p-2.5 flex items-center justify-between gap-3 group hover:border-[#444444]/50 transition-all"
+              className="bg-[var(--g2)] rounded-lg border border-[var(--ln)] p-2.5 flex items-center justify-between gap-3 group hover:border-[var(--ln2)] transition-all"
             >
               <div className="flex-1 min-w-0">
-                <p className="text-[12px] font-semibold text-[#dae2fd]">{sh.name}</p>
-                <p className="text-[10px] font-mono text-[#908fa0] truncate">{sh.description}</p>
+                <p className="text-[12px] font-semibold text-[var(--t0)]">{sh.name}</p>
+                <p className="text-[10px] font-mono text-[var(--t2)] truncate">{sh.description}</p>
               </div>
 
               <div className="shrink-0 flex items-center gap-1.5">
@@ -86,8 +86,8 @@ export default function HotkeysPanel() {
                   onClick={() => setRemappingId(isRemapping ? null : sh.id)}
                   className={`px-2.5 py-1.5 rounded text-[10px] font-mono font-medium border min-w-[70px] text-center transition-all ${
                     isRemapping
-                      ? "bg-[#ff516a]/15 border-[#ff516a]/40 text-[#ff516a] animate-pulse"
-                      : "bg-[#1c1c1c] border-[#444444]/30 text-[#c0c1ff] hover:border-[#c0c1ff]/50"
+                      ? "bg-[var(--tally-wash)] border-[var(--tally)] text-[var(--tally)] animate-pulse"
+                      : "bg-[var(--g1)] border-[var(--ln)] text-[var(--sel)] hover:border-[var(--sel)]"
                   }`}
                   aria-live="polite"
                 >
@@ -101,31 +101,31 @@ export default function HotkeysPanel() {
 
       {/* Multi-Camera fixed shortcuts */}
       <div>
-        <p className="text-[10px] font-mono font-medium text-[#444444] uppercase tracking-wider mb-2">Multi-Camera Switching</p>
+        <p className="text-[10px] font-mono font-medium text-[var(--t3)] uppercase tracking-wider mb-2">Multi-Camera Switching</p>
         <div className="flex flex-col gap-2">
           {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
             <div
               key={n}
-              className="bg-[#252525] rounded-lg border border-[#444444]/30 p-2.5 flex items-center justify-between gap-3"
+              className="bg-[var(--g2)] rounded-lg border border-[var(--ln)] p-2.5 flex items-center justify-between gap-3"
             >
               <div className="flex-1 min-w-0">
-                <p className="text-[12px] font-semibold text-[#dae2fd]">Cut to Camera {n}</p>
-                <p className="text-[10px] font-mono text-[#908fa0]">Switch live camera to slot {n}</p>
+                <p className="text-[12px] font-semibold text-[var(--t0)]">{n}</p>
+                <p className="text-[10px] font-mono text-[var(--t2)]">Switch live camera to slot {n}</p>
               </div>
               <div className="shrink-0">
-                <span className="px-2.5 py-1.5 rounded text-[10px] font-mono font-medium border bg-[#1c1c1c] border-[#444444]/30 text-[#908fa0] select-none">
+                <span className="px-2.5 py-1.5 rounded text-[10px] font-mono font-medium border bg-[var(--g1)] border-[var(--ln)] text-[var(--t2)] select-none">
                   Alt + {n}
                 </span>
               </div>
             </div>
           ))}
         </div>
-        <p className="text-[10px] font-mono text-[#444444] mt-2 pl-1">These shortcuts are fixed and cannot be remapped.</p>
+        <p className="text-[10px] font-mono text-[var(--t3)] mt-2 pl-1">These shortcuts are fixed and cannot be remapped.</p>
       </div>
 
-      <div className="bg-[#121212] border border-[#444444]/20 rounded-lg p-3 text-[11px] font-mono text-[#908fa0] leading-relaxed">
+      <div className="bg-[var(--g0)] border border-[var(--ln)] rounded-lg p-3 text-[11px] font-mono text-[var(--t2)] leading-relaxed">
         <div className="flex gap-2 items-start">
-          <span className="material-symbols-outlined text-[#c0c1ff]" style={{ fontSize: 16 }}>info</span>
+          <span className="material-symbols-outlined text-[var(--sel)]" style={{ fontSize: 16 }}>info</span>
           <p>
             Shortcuts are active globally when you are not typing inside text input boxes or textareas.
           </p>

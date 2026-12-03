@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1b4a"/>
+      <stop offset="0.4" stop-color="#1a3a7c"/>
+      <stop offset="0.75" stop-color="#e8b86d"/>
+      <stop offset="1" stop-color="#f4a261"/>
+    </linearGradient>
+    <linearGradient id="mt1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4e8a"/>
+      <stop offset="1" stop-color="#2c2f6b"/>
+    </linearGradient>
+    <linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b7280"/>
+      <stop offset="1" stop-color="#374151"/>
+    </linearGradient>
+    <linearGradient id="mt3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2937"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="62%" r="18%">
+      <stop offset="0" stop-color="#fff3cd"/>
+      <stop offset="0.4" stop-color="#fbbf24" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Sunset glow -->
+  <ellipse cx="640" cy="450" rx="380" ry="180" fill="url(#sun)"/>
+  <!-- Stars -->
+  <circle cx="100" cy="50" r="1.5" fill="white" opacity="0.8"/>
+  <circle cx="250" cy="80" r="1" fill="white" opacity="0.7"/>
+  <circle cx="400" cy="40" r="1.5" fill="white" opacity="0.6"/>
+  <circle cx="600" cy="60" r="1" fill="white" opacity="0.75"/>
+  <circle cx="800" cy="35" r="1.5" fill="white" opacity="0.65"/>
+  <circle cx="1000" cy="70" r="1" fill="white" opacity="0.8"/>
+  <circle cx="1150" cy="45" r="1.5" fill="white" opacity="0.7"/>
+  <circle cx="1250" cy="90" r="1" fill="white" opacity="0.6"/>
+  <circle cx="150" cy="130" r="1" fill="white" opacity="0.5"/>
+  <circle cx="700" cy="100" r="1" fill="white" opacity="0.6"/>
+  <!-- Far mountains (purple/blue) -->
+  <polygon points="0,480 150,260 280,380 420,200 560,320 640,180 720,300 860,220 980,340 1100,200 1280,380 1280,480" fill="url(#mt1)"/>
+  <!-- Snow caps on far mountains -->
+  <polygon points="420,200 440,230 400,230" fill="white" opacity="0.7"/>
+  <polygon points="640,180 660,210 620,210" fill="white" opacity="0.8"/>
+  <polygon points="860,220 878,248 842,248" fill="white" opacity="0.65"/>
+  <polygon points="1100,200 1118,230 1082,230" fill="white" opacity="0.7"/>
+  <!-- Mid mountains (grey) -->
+  <polygon points="-50,560 100,340 200,440 340,280 480,400 580,300 640,340 700,300 820,400 960,280 1100,440 1200,340 1330,560" fill="url(#mt2)"/>
+  <!-- Foreground dark mountains -->
+  <polygon points="-80,720 0,480 160,600 300,440 440,580 560,400 640,460 720,400 840,580 980,440 1120,600 1280,480 1360,720" fill="url(#mt3)"/>
+  <!-- Pine tree silhouettes at base -->
+  <polygon points="80,720 90,640 100,720" fill="#0f1f0f"/>
+  <polygon points="140,720 152,645 164,720" fill="#0f1f0f"/>
+  <polygon points="200,720 212,650 224,720" fill="#0f1f0f"/>
+  <polygon points="1056,720 1068,650 1080,720" fill="#0f1f0f"/>
+  <polygon points="1110,720 1122,640 1134,720" fill="#0f1f0f"/>
+  <polygon points="1170,720 1182,645 1194,720" fill="#0f1f0f"/>
+  <!-- Reflection shimmer on ground level -->
+  <rect x="0" y="680" width="1280" height="40" fill="#f59e0b" opacity="0.15"/>
+</svg>

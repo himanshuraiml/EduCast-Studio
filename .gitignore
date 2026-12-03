@@ -25,3 +25,9 @@ dist-ssr
 
 # MediaPipe WASM assets (auto-copied from node_modules by scripts/setup-mediapipe.js)
 public/mediapipe/
+
+# Spike build outputs (multi-GB) and local tool artifacts
+spikes/*/target/
+spikes/*/gen/schemas/
+.playwright-mcp/
+.github/skills/*/scripts/bin/

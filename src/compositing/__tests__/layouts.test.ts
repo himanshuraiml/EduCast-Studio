@@ -2,12 +2,12 @@ import { describe, it, expect } from "vitest";
 import { LAYOUTS, getLayout } from "../layouts";
 
 describe("LAYOUTS", () => {
-  it("defines exactly 5 layouts", () => {
-    expect(LAYOUTS).toHaveLength(5);
+  it("defines exactly 6 layouts", () => {
+    expect(LAYOUTS).toHaveLength(6);
   });
 
-  it("has sequential ids 1 through 5", () => {
-    expect(LAYOUTS.map((l) => l.id)).toEqual([1, 2, 3, 4, 5]);
+  it("has sequential ids 1 through 6", () => {
+    expect(LAYOUTS.map((l) => l.id)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it("every layout has a non-empty name, icon, and description", () => {
@@ -16,6 +16,12 @@ describe("LAYOUTS", () => {
       expect(l.icon.length).toBeGreaterThan(0);
       expect(l.description.length).toBeGreaterThan(0);
     });
+  });
+
+  it("configures layout 4 as Slides Only (fullscreen slides, speaker hidden)", () => {
+    const layout4 = getLayout(4);
+    expect(layout4.name).toBe("Slides Only");
+    expect(layout4.description).toContain("speaker hidden");
   });
 });
 

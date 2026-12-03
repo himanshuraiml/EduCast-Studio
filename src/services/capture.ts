@@ -28,13 +28,6 @@ export async function getCameraStream(deviceId: string): Promise<MediaStream> {
   });
 }
 
-export async function getMicStream(deviceId: string): Promise<MediaStream> {
-  return navigator.mediaDevices.getUserMedia({
-    audio: { deviceId: { exact: deviceId }, echoCancellation: true, noiseSuppression: true },
-    video: false,
-  });
-}
-
 export async function getScreenStream(): Promise<MediaStream> {
   // macOS WKWebView rejects getDisplayMedia when audio constraints are set;
   // system audio is captured separately via mic stream if needed.

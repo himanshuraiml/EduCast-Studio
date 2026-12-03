@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a2a6e"/>
+      <stop offset="0.45" stop-color="#1a6fa0"/>
+      <stop offset="0.7" stop-color="#4fc3f7"/>
+      <stop offset="1" stop-color="#80deea"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00838f"/>
+      <stop offset="1" stop-color="#004d61"/>
+    </linearGradient>
+    <linearGradient id="sunbeam" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#fff9c4" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#fff9c4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="25%" r="12%">
+      <stop offset="0" stop-color="#fff9c4"/>
+      <stop offset="0.3" stop-color="#ffe082"/>
+      <stop offset="1" stop-color="#ffe082" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <!-- Sky gradient -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Sun glow -->
+  <ellipse cx="640" cy="180" rx="140" ry="140" fill="url(#sun)"/>
+  <!-- Sun disc -->
+  <circle cx="640" cy="180" r="52" fill="#fff9c4"/>
+  <circle cx="640" cy="180" r="44" fill="#ffe082"/>
+  <!-- Sun rays -->
+  <line x1="640" y1="110" x2="640" y2="80" stroke="#fff9c4" stroke-width="3" opacity="0.7"/>
+  <line x1="700" y1="130" x2="720" y2="108" stroke="#fff9c4" stroke-width="2.5" opacity="0.6"/>
+  <line x1="580" y1="130" x2="560" y2="108" stroke="#fff9c4" stroke-width="2.5" opacity="0.6"/>
+  <line x1="720" y1="180" x2="752" y2="180" stroke="#fff9c4" stroke-width="3" opacity="0.6"/>
+  <line x1="560" y1="180" x2="528" y2="180" stroke="#fff9c4" stroke-width="3" opacity="0.6"/>
+  <!-- Sunbeam on water -->
+  <polygon points="560,230 720,230 780,500 500,500" fill="url(#sunbeam)" opacity="0.4"/>
+  <!-- Clouds -->
+  <ellipse cx="200" cy="140" rx="120" ry="45" fill="white" opacity="0.85"/>
+  <ellipse cx="260" cy="118" rx="80" ry="40" fill="white" opacity="0.9"/>
+  <ellipse cx="140" cy="148" rx="70" ry="35" fill="white" opacity="0.8"/>
+  <ellipse cx="1050" cy="100" rx="140" ry="50" fill="white" opacity="0.8"/>
+  <ellipse cx="1100" cy="80" rx="90" ry="42" fill="white" opacity="0.85"/>
+  <ellipse cx="980" cy="110" rx="80" ry="38" fill="white" opacity="0.75"/>
+  <ellipse cx="500" cy="80" rx="80" ry="32" fill="white" opacity="0.6"/>
+  <ellipse cx="550" cy="65" rx="55" ry="28" fill="white" opacity="0.7"/>
+  <!-- Horizon line -->
+  <rect x="0" y="430" width="1280" height="4" fill="#006e8a" opacity="0.6"/>
+  <!-- Sea -->
+  <rect x="0" y="430" width="1280" height="290" fill="url(#sea)"/>
+  <!-- Wave layers -->
+  <path d="M0,460 Q80,445 160,460 Q240,475 320,460 Q400,445 480,460 Q560,475 640,460 Q720,445 800,460 Q880,475 960,460 Q1040,445 1120,460 Q1200,475 1280,460 L1280,480 L0,480 Z" fill="#00acc1" opacity="0.5"/>
+  <path d="M0,490 Q100,475 200,490 Q300,505 400,490 Q500,475 600,490 Q700,505 800,490 Q900,475 1000,490 Q1100,505 1200,490 Q1250,482 1280,490 L1280,510 L0,510 Z" fill="#0097a7" opacity="0.45"/>
+  <path d="M0,520 Q90,505 180,520 Q270,535 360,520 Q450,505 540,520 Q630,535 720,520 Q810,505 900,520 Q990,535 1080,520 Q1170,505 1280,520 L1280,540 L0,540 Z" fill="#00838f" opacity="0.4"/>
+  <path d="M0,560 Q120,545 240,560 Q360,575 480,560 Q600,545 720,560 Q840,575 960,560 Q1080,545 1280,560 L1280,580 L0,580 Z" fill="#006064" opacity="0.5"/>
+  <!-- Wave sparkles -->
+  <circle cx="300" cy="462" r="2" fill="white" opacity="0.7"/>
+  <circle cx="640" cy="462" r="2" fill="white" opacity="0.8"/>
+  <circle cx="900" cy="465" r="1.5" fill="white" opacity="0.6"/>
+  <circle cx="450" cy="492" r="1.5" fill="white" opacity="0.7"/>
+  <circle cx="750" cy="495" r="2" fill="white" opacity="0.65"/>
+  <!-- Distant sailboat -->
+  <polygon points="700,385 706,420 694,420" fill="white" opacity="0.9"/>
+  <line x1="700" y1="380" x2="700" y2="420" stroke="#5c3d11" stroke-width="1.5"/>
+  <rect x="690" y="420" width="20" height="5" rx="2" fill="#5c3d11" opacity="0.8"/>
+  <!-- Sky-sea blend -->
+  <rect x="0" y="400" width="1280" height="50" fill="url(#sky)" opacity="0.3"/>
+</svg>

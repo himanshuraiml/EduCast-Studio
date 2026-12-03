@@ -1,131 +1,126 @@
-use std::fs;
-use std::io::Write;
+use crate::obs::{self, recording as obs_recording, StageRegion};
 use std::path::PathBuf;
 use tauri::{AppHandle, Manager};
-use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Serialize, Deserialize)]
-pub struct ChunkPayload {
-    session_id: String,
-    chunk: Vec<u8>,
+/// libobs graphics/window calls must run on the application's main thread.
+/// Tauri commands run on the async runtime's worker pool, so every call into
+/// `obs::*` is marshalled through `run_on_main_thread` and awaited via a
+/// channel, off the async executor thread (`spawn_blocking`) so it doesn't
+/// block other commands while it waits.
+pub(crate) async fn on_main<T: Send + 'static>(app: &AppHandle, f: impl FnOnce() -> T + Send + 'static) -> Result<T, String> {
+    let (tx, rx) = std::sync::mpsc::channel();
+    app.run_on_main_thread(move || {
+        let _ = tx.send(f());
+    })
+    .map_err(|e| e.to_string())?;
+    tokio::task::spawn_blocking(move || rx.recv().map_err(|_| "main-thread task dropped its result".to_string()))
+        .await
+        .map_err(|e| e.to_string())?
 }
 
-fn session_dir(app: &AppHandle, session_id: &str) -> tauri::Result<PathBuf> {
-    let base = app.path().temp_dir()?;
-    let dir = base.join("educast-studio").join(session_id);
-    fs::create_dir_all(&dir)?;
+#[cfg(target_os = "macos")]
+fn ns_window_ptr(app: &AppHandle) -> Result<*mut std::ffi::c_void, String> {
+    let window = app.get_webview_window("main").ok_or("main window not found")?;
+    window.ns_window().map_err(|e| e.to_string())
+}
+
+/// Raw pointers aren't `Send`, but this one only ever crosses from the
+/// command's calling thread to the main thread via `run_on_main_thread`,
+/// which is exactly the hand-off `unsafe impl Send` here vouches for.
+#[cfg(target_os = "macos")]
+struct SendPtr(*mut std::ffi::c_void);
+#[cfg(target_os = "macos")]
+unsafe impl Send for SendPtr {}
+#[cfg(target_os = "macos")]
+impl SendPtr {
+    // A real method call (rather than a bare field access) forces the
+    // closure below to capture the whole `SendPtr` by move — Rust 2021's
+    // disjoint closure captures would otherwise capture only the `.0` field,
+    // whose raw-pointer type isn't `Send`, defeating this wrapper entirely.
+    fn take(self) -> *mut std::ffi::c_void {
+        self.0
+    }
+}
+
+#[tauri::command]
+pub async fn init_recording_engine(app: AppHandle, stage_region: StageRegion) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    {
+        let ns_view = SendPtr(ns_window_ptr(&app)?);
+        on_main(&app, move || unsafe { obs::init_and_attach(ns_view.take(), stage_region) }).await?
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = (app, stage_region);
+        Err("libobs capture is only implemented on macOS".into())
+    }
+}
+
+#[tauri::command]
+pub async fn resize_stage(app: AppHandle, stage_region: StageRegion) -> Result<(), String> {
+    on_main(&app, move || unsafe { obs::resize(stage_region) }).await?
+}
+
+fn session_output_dir(app: &AppHandle, output_dir: &str) -> tauri::Result<PathBuf> {
+    let dir = if output_dir.is_empty() {
+        app.path().app_data_dir()?.join("recordings")
+    } else {
+        PathBuf::from(output_dir)
+    };
+    std::fs::create_dir_all(&dir)?;
     Ok(dir)
 }
 
 #[tauri::command]
-pub async fn start_recording(app: AppHandle, session_id: String) -> tauri::Result<()> {
-    let dir = session_dir(&app, &session_id)?;
-    let meta_path = dir.join("session.json");
-    let meta = serde_json::json!({
-        "session_id": session_id,
-        "started_at": chrono_now(),
-        "chunks": []
-    });
-    fs::write(meta_path, serde_json::to_string_pretty(&meta).unwrap())?;
-    Ok(())
-}
-
-#[tauri::command]
-pub async fn pause_recording(_app: AppHandle) -> tauri::Result<()> {
-    Ok(())
-}
-
-#[tauri::command]
-pub async fn resume_recording(_app: AppHandle) -> tauri::Result<()> {
-    Ok(())
-}
-
-#[tauri::command]
-pub async fn stop_recording(app: AppHandle, session_id: String) -> tauri::Result<()> {
-    let dir = session_dir(&app, &session_id)?;
-    let meta_path = dir.join("session.json");
-    if let Ok(content) = fs::read_to_string(&meta_path) {
-        if let Ok(mut meta) = serde_json::from_str::<serde_json::Value>(&content) {
-            meta["stopped_at"] = serde_json::json!(chrono_now());
-            let _ = fs::write(meta_path, serde_json::to_string_pretty(&meta).unwrap());
-        }
-    }
-    Ok(())
-}
-
-#[tauri::command]
-pub async fn save_recording_chunk(
+pub async fn start_recording(
     app: AppHandle,
     session_id: String,
-    chunk: Vec<u8>,
-) -> tauri::Result<String> {
-    let dir = session_dir(&app, &session_id)?;
-    let filename = format!("chunk_{}.webm", chrono_now());
-    let path = dir.join(&filename);
-    let mut file = fs::File::create(&path)?;
-    file.write_all(&chunk)?;
-    Ok(path.to_string_lossy().to_string())
+    output_dir: String,
+    capture_raw: Option<bool>,
+    echo_cancellation: Option<bool>,
+    noise_suppression: Option<bool>,
+) -> Result<(), String> {
+    let base_dir = session_output_dir(&app, &output_dir).map_err(|e| e.to_string())?;
+    let session_dir = base_dir.join(&session_id);
+    let capture_raw_val = capture_raw.unwrap_or(true);
+    let echo_val = echo_cancellation.unwrap_or(false);
+    let noise_val = noise_suppression.unwrap_or(true);
+    let sid = session_id.clone();
+    on_main(&app, move || -> Result<(), String> {
+        // Apply mic DSP before the encoder starts consuming from it, so the
+        // filter is in the chain from frame zero (audit item 6).
+        unsafe { obs::set_mic_dsp(noise_val, echo_val)? };
+        let res = unsafe { obs_recording::start(&session_dir, &sid, capture_raw_val) };
+        if let Err(ref e) = res {
+            eprintln!("[start_recording command] Error: {e}");
+        }
+        res
+    })
+    .await?
 }
 
-fn chrono_now() -> u64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .unwrap_or_default()
-        .as_millis() as u64
+#[tauri::command]
+pub async fn get_storage_stats(app: AppHandle, output_dir: String) -> Result<obs_recording::StorageStats, String> {
+    let dir = session_output_dir(&app, &output_dir).map_err(|e| e.to_string())?;
+    obs_recording::get_storage_stats(&dir)
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+#[tauri::command]
+pub async fn stop_recording(app: AppHandle) -> Result<obs_recording::RecordingResult, String> {
+    // Only the stop signal needs the main thread; the flush wait, release and
+    // ffprobe passes run on a blocking worker so the UI thread isn't frozen.
+    let (rec, wall_clock_secs) = on_main(&app, move || unsafe { obs_recording::begin_stop() }).await??;
+    tauri::async_runtime::spawn_blocking(move || unsafe { obs_recording::finalize(rec, wall_clock_secs) })
+        .await
+        .map_err(|e| e.to_string())?
+}
 
-    #[test]
-    fn chrono_now_is_non_zero() {
-        let ts = chrono_now();
-        assert!(ts > 0, "timestamp should be greater than zero");
-    }
+#[tauri::command]
+pub async fn pause_recording(app: AppHandle) -> Result<(), String> {
+    on_main(&app, move || unsafe { obs_recording::set_paused(true) }).await?
+}
 
-    #[test]
-    fn chrono_now_is_recent() {
-        let ts = chrono_now();
-        // 2020-01-01 in ms — any real timestamp will be newer
-        assert!(ts > 1_577_836_800_000, "timestamp should be after 2020-01-01");
-    }
-
-    #[test]
-    fn chrono_now_increases_monotonically() {
-        let t1 = chrono_now();
-        std::thread::sleep(std::time::Duration::from_millis(2));
-        let t2 = chrono_now();
-        assert!(t2 >= t1, "second timestamp must be >= first");
-    }
-
-    #[test]
-    fn chunk_payload_deserializes_correctly() {
-        let json = r#"{"session_id":"abc-123","chunk":[1,2,3]}"#;
-        let payload: ChunkPayload = serde_json::from_str(json).unwrap();
-        assert_eq!(payload.session_id, "abc-123");
-        assert_eq!(payload.chunk, vec![1u8, 2, 3]);
-    }
-
-    #[test]
-    fn chunk_payload_serializes_round_trip() {
-        let original = ChunkPayload {
-            session_id: "session-xyz".to_string(),
-            chunk: vec![10, 20, 30, 40],
-        };
-        let json = serde_json::to_string(&original).unwrap();
-        let restored: ChunkPayload = serde_json::from_str(&json).unwrap();
-        assert_eq!(restored.session_id, original.session_id);
-        assert_eq!(restored.chunk, original.chunk);
-    }
-
-    #[test]
-    fn session_dir_creates_nested_path() {
-        use std::env;
-        let tmp = env::temp_dir();
-        let expected = tmp.join("educast-studio").join("test-session");
-        std::fs::create_dir_all(&expected).unwrap();
-        assert!(expected.exists());
-        let _ = std::fs::remove_dir_all(tmp.join("educast-studio").join("test-session"));
-    }
+#[tauri::command]
+pub async fn resume_recording(app: AppHandle) -> Result<(), String> {
+    on_main(&app, move || unsafe { obs_recording::set_paused(false) }).await?
 }

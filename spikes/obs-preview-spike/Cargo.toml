@@ -1,0 +1,19 @@
+[package]
+name = "obs-preview-spike"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "THROWAWAY Phase 0 spike — see doc/studio_architecture_plan.md. Proves a libobs preview can be embedded as a native child NSView inside a Tauri window, coexisting with the webview. Not part of the app build."
+
+[[bin]]
+name = "obs-preview-spike"
+path = "src/main.rs"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+cocoa = "0.26"
+objc = "0.2"
+raw-window-handle = "0.6"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }

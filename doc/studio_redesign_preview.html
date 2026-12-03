@@ -1,0 +1,1220 @@
+<title>EduCast Studio Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500;6..72,600&family=Saira+Condensed:wght@500;600;700;800&family=Saira:wght@400;500;600;700&display=swap">
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   EduCast Studio — redesign preview
+
+   Concept: a redlined engineering print documenting dark
+   control-room monitors.
+
+   PAPER (the document)  — cool drafting stock, near-black ink,
+                           a red markup layer for anything not
+                           yet approved.
+   INSTRUMENT (the app)  — deliberately neutral greys. A tinted
+                           interface next to a video monitor
+                           biases how you judge the picture, so
+                           the only saturated colour in the app
+                           is tally: red on air, amber armed,
+                           green confirmed, cyan selected.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* paper — light is primary */
+  --paper:      #E4E7EA;
+  --paper-2:    #D7DBDF;
+  --sheet:      #FBFCFD;
+  --sheet-2:    #F1F3F5;
+  --rule:       #C3C9CF;
+  --rule-hair:  #D6DBE0;
+  --ink:        #101418;
+  --ink-2:      #3C444C;
+  --ink-3:      #6B747D;
+  --ink-4:      #98A1A9;
+
+  /* the markup layer */
+  --red:        #C62518;
+  --red-2:      #96190F;
+  --red-wash:   rgba(198,37,24,0.07);
+  --red-line:   rgba(198,37,24,0.30);
+
+  --measure:    64ch;
+  --shadow-sheet: 0 1px 2px rgba(16,20,24,0.06), 0 12px 34px rgba(16,20,24,0.09);
+  --shadow-mon:   0 2px 6px rgba(16,20,24,0.16), 0 26px 60px rgba(16,20,24,0.26);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:     #0B0D0F;
+    --paper-2:   #121518;
+    --sheet:     #15181B;
+    --sheet-2:   #1B1F23;
+    --rule:      #2B3136;
+    --rule-hair: #232A2F;
+    --ink:       #E7EBEE;
+    --ink-2:     #B0B8BF;
+    --ink-3:     #7E878F;
+    --ink-4:     #5A636B;
+    --red:       #FF5648;
+    --red-2:     #FF8378;
+    --red-wash:  rgba(255,86,72,0.10);
+    --red-line:  rgba(255,86,72,0.32);
+    --shadow-sheet: 0 1px 2px rgba(0,0,0,0.5), 0 12px 34px rgba(0,0,0,0.45);
+    --shadow-mon:   0 2px 6px rgba(0,0,0,0.5), 0 26px 60px rgba(0,0,0,0.6);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:     #0B0D0F;
+  --paper-2:   #121518;
+  --sheet:     #15181B;
+  --sheet-2:   #1B1F23;
+  --rule:      #2B3136;
+  --rule-hair: #232A2F;
+  --ink:       #E7EBEE;
+  --ink-2:     #B0B8BF;
+  --ink-3:     #7E878F;
+  --ink-4:     #5A636B;
+  --red:       #FF5648;
+  --red-2:     #FF8378;
+  --red-wash:  rgba(255,86,72,0.10);
+  --red-line:  rgba(255,86,72,0.32);
+  --shadow-sheet: 0 1px 2px rgba(0,0,0,0.5), 0 12px 34px rgba(0,0,0,0.45);
+  --shadow-mon:   0 2px 6px rgba(0,0,0,0.5), 0 26px 60px rgba(0,0,0,0.6);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Newsreader, ui-serif, Georgia, serif;
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: var(--sheet);
+  border-left: 1px solid var(--rule-hair);
+  border-right: 1px solid var(--rule-hair);
+  box-shadow: var(--shadow-sheet);
+  padding-inline: clamp(20px, 4.4vw, 62px);
+  padding-block: 0 0;
+}
+
+/* the drafting rail: section marks run down the left edge */
+.rail-mark {
+  position: absolute;
+  left: -1px; top: 0;
+  width: 3px; height: 46px;
+  background: var(--red);
+}
+
+h1, h2, h3, h4, .panel-lab, .stamp, .kicker {
+  font-family: "Saira Condensed", "Saira", ui-sans-serif, system-ui, sans-serif;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.kicker {
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--red);
+}
+
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+a { color: var(--red); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* ── masthead ────────────────────────────────────────────── */
+.mast {
+  position: relative;
+  padding-block: clamp(44px, 7vw, 84px) 34px;
+  border-bottom: 2px solid var(--ink);
+}
+.mast-grid { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: end; }
+.mast h1 {
+  font-size: clamp(46px, 9vw, 104px);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+.mast h1 em { font-style: normal; color: var(--red); }
+
+.stamp {
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-size: 13px; font-weight: 800;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 7px 14px;
+  transform: rotate(-2.6deg);
+  white-space: nowrap;
+  align-self: center;
+}
+
+.specline {
+  display: flex; flex-wrap: wrap; gap: 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 34px;
+}
+.spec {
+  flex: 1 1 170px;
+  padding: 11px 16px 11px 0;
+  border-right: 1px solid var(--rule-hair);
+}
+.spec:last-child { border-right: 0; }
+.spec dt {
+  font-family: "Saira Condensed", sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 2px;
+}
+.spec dd { margin: 0; font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink-2); }
+
+.lede {
+  font-size: clamp(19px, 2.4vw, 23px);
+  line-height: 1.45;
+  font-weight: 300;
+  color: var(--ink-2);
+  max-width: 46ch;
+  margin: 22px 0 0;
+}
+
+.gate {
+  margin-block: 34px 0;
+  border-top: 1px solid var(--red-line);
+  border-bottom: 1px solid var(--red-line);
+  background: var(--red-wash);
+  padding: 18px 20px;
+  display: grid; grid-template-columns: auto 1fr; gap: 16px;
+  align-items: start;
+}
+.gate .gm {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; font-weight: 700; color: var(--red);
+  border: 1px solid var(--red-line); border-radius: 2px;
+  padding: 2px 6px; white-space: nowrap;
+}
+.gate p { margin: 0; font-size: 16px; color: var(--ink-2); max-width: var(--measure); }
+.gate strong { color: var(--ink); font-weight: 600; }
+
+/* ── prose blocks ────────────────────────────────────────── */
+.prose p { max-width: var(--measure); color: var(--ink-2); margin: 0 0 15px; }
+.prose p:last-child { margin-bottom: 0; }
+
+.section {
+  position: relative;
+  padding-block: clamp(46px, 6vw, 74px) 0;
+  border-top: 1px solid var(--rule-hair);
+}
+.section:first-of-type { border-top: 0; }
+
+.sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+.sec-no {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px; font-weight: 700; color: var(--red);
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 1px;
+}
+.sec-head h2 {
+  font-size: clamp(26px, 3.6vw, 38px);
+  font-weight: 700; letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.sec-sub { color: var(--ink-2); max-width: var(--measure); margin: 0 0 30px; font-size: 17px; font-weight: 300; }
+
+/* ── the constraint spread ───────────────────────────────── */
+.spread { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 4vw, 54px); align-items: start; margin-top: 24px; }
+
+.moves { border-top: 2px solid var(--ink); }
+.moves-cap {
+  font-family: "Saira Condensed", sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--ink-4);
+  padding-block: 9px;
+  border-bottom: 1px solid var(--rule-hair);
+}
+.move {
+  display: grid; grid-template-columns: 1fr 16px 1fr;
+  gap: 10px; align-items: baseline;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--rule-hair);
+  font-size: 14px;
+}
+.move .a { color: var(--ink-4); text-decoration: line-through; text-decoration-thickness: 1px; }
+.move .x { color: var(--red); font-family: "JetBrains Mono", monospace; font-size: 11px; }
+.move .b { color: var(--ink); font-weight: 500; font-family: Saira, sans-serif; font-size: 13.5px; }
+
+/* ══════════════════════════════════════════════════════════
+   THE INSTRUMENT — control-room monitor
+   Neutral by intent. Tally is the only colour.
+   ══════════════════════════════════════════════════════════ */
+.mon-scroll { overflow-x: auto; padding-block: 4px 2px; }
+.mon {
+  position: relative;
+  min-width: 880px;
+  border-radius: 3px;
+  box-shadow: var(--shadow-mon);
+  overflow: hidden;
+
+  --g0:   #0D0F11;   /* ground */
+  --g1:   #14171A;   /* deck */
+  --g2:   #1C2024;   /* raised */
+  --g3:   #252A2F;   /* control */
+  --ln:   #2B3136;
+  --ln2:  #3A4148;
+  --t0:   #E9ECEF;
+  --t1:   #AEB6BD;
+  --t2:   #7C858D;
+  --t3:   #565E66;
+
+  --tally:  #FF3B30;   /* on air */
+  --armed:  #FFB020;   /* preview / armed */
+  --good:   #2FD35F;   /* confirmed */
+  --sel:    #3FD0E6;   /* selected — scope trace cyan */
+  --sel-w:  rgba(63,208,230,0.13);
+  --sel-l:  rgba(63,208,230,0.42);
+
+  background: var(--g0);
+  color: var(--t0);
+  font-family: Saira, ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 1.38;
+}
+
+/* callout pins — the markup layer sits on the print, in red */
+.pin {
+  position: absolute; z-index: 8;
+  min-width: 19px; height: 19px;
+  border-radius: 2px;
+  background: #C62518;
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px; font-weight: 700;
+  display: grid; place-items: center;
+  box-shadow: 0 0 0 2px rgba(13,15,17,0.95);
+}
+
+.lab {
+  font-family: "Saira Condensed", sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--t3);
+}
+
+/* top deck */
+.deck {
+  height: 44px;
+  background: linear-gradient(180deg, #1A1E22, #14171A);
+  border-bottom: 1px solid var(--ln);
+  display: flex; align-items: center; gap: 13px;
+  padding: 0 13px;
+}
+.slug {
+  font-family: "Saira Condensed", sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.grow { flex: 1; }
+
+/* tally — a real lamp, not a badge */
+.tally {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,59,48,0.11);
+  border: 1px solid rgba(255,59,48,0.42);
+  border-radius: 2px;
+  padding: 4px 10px 4px 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; font-weight: 500;
+  color: #FF8A82;
+  font-variant-numeric: tabular-nums;
+}
+.lamp {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--tally);
+  box-shadow: 0 0 7px rgba(255,59,48,0.9);
+  flex: none;
+}
+
+.k {
+  font-family: Saira, sans-serif;
+  font-size: 11px; font-weight: 600;
+  border: 1px solid var(--ln2);
+  background: var(--g2);
+  color: var(--t1);
+  border-radius: 2px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+.k.pri { background: var(--sel); border-color: var(--sel); color: #06181C; }
+.k.stop { background: var(--tally); border-color: var(--tally); color: #fff; }
+.k.bare { background: transparent; border-color: transparent; color: var(--t2); }
+
+.seg-ctl { display: flex; }
+.seg-ctl .k { border-radius: 0; border-right-width: 0; }
+.seg-ctl .k:first-child { border-radius: 2px 0 0 2px; }
+.seg-ctl .k:last-child { border-radius: 0 2px 2px 0; border-right-width: 1px; }
+.seg-ctl .k.on { background: var(--sel-w); border-color: var(--sel-l); color: var(--sel); }
+
+.tag {
+  font-family: "Saira Condensed", sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--ln2); background: var(--g2);
+  color: var(--t2);
+  border-radius: 2px; padding: 4px 8px; white-space: nowrap;
+}
+.tag.on { background: var(--sel-w); border-color: var(--sel-l); color: var(--sel); }
+
+/* body */
+.rig { display: grid; }
+.gutter {
+  background: var(--g1);
+  border-right: 1px solid var(--ln);
+  padding: 9px 0;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.gi {
+  width: 30px; height: 30px; border-radius: 2px;
+  display: grid; place-items: center;
+  color: var(--t3); font-size: 13px;
+  border: 1px solid transparent;
+}
+.gi.on { background: var(--sel-w); border-color: var(--sel-l); color: var(--sel); }
+.gsp { height: 12px; }
+
+.side {
+  background: var(--g1);
+  border-left: 1px solid var(--ln);
+  padding: 12px;
+  display: flex; flex-direction: column; gap: 11px;
+  min-width: 0;
+}
+
+.stage { background: var(--g0); padding: 13px; display: flex; flex-direction: column; min-width: 0; }
+
+/* the untouchable surface */
+.surface {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(160deg, #20272E 0%, #161B21 52%, #0F1318 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.055);
+}
+.surface > .sig {
+  position: absolute; left: 9px; top: 8px; z-index: 4;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px; letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.34);
+  border: 1px dashed rgba(255,255,255,0.24);
+  padding: 2px 6px;
+}
+.slidearea { position: absolute; inset: 0; display: grid; place-items: center; padding: 6%; }
+.slidebox { width: 100%; max-width: 74%; }
+.slidebox h4 {
+  font-family: Saira, sans-serif;
+  font-size: clamp(11px, 1.95vw, 19px); font-weight: 600;
+  color: rgba(255,255,255,0.93);
+  margin: 0 0 11px; letter-spacing: -0.005em;
+}
+.ln { height: 5px; background: rgba(255,255,255,0.15); margin-bottom: 7px; }
+.ln.a { width: 82%; } .ln.b { width: 66%; } .ln.c { width: 44%; }
+.eqn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(9px, 1.5vw, 13px);
+  color: #8AD8E8;
+  border-left: 2px solid rgba(63,208,230,0.55);
+  background: rgba(63,208,230,0.07);
+  padding: 6px 10px;
+  display: inline-block; margin-top: 8px;
+}
+.cam {
+  position: absolute; right: 3.5%; bottom: 5%;
+  width: 21%; aspect-ratio: 1;
+  background: linear-gradient(165deg, #46505C, #262D36);
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,0.2), 0 7px 20px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+.cam::before {
+  content: ""; position: absolute; left: 50%; top: 28%;
+  width: 33%; aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%; background: rgba(255,255,255,0.27);
+}
+.cam::after {
+  content: ""; position: absolute; left: 50%; top: 60%;
+  width: 64%; height: 48%; transform: translateX(-50%);
+  border-radius: 45% 45% 0 0; background: rgba(255,255,255,0.21);
+}
+.ink-mark {
+  position: absolute; left: 11%; top: 43%;
+  width: 29%; height: 18%;
+  border: 2.5px solid rgba(255,176,32,0.92);
+  border-left-color: transparent;
+  border-radius: 42% 58% 52% 48%;
+}
+
+/* frame rail — where the floating controls landed */
+.rail {
+  border: 1px solid var(--ln);
+  border-top: 0;
+  background: linear-gradient(180deg, #1B1F23, #16191D);
+  padding: 7px 10px;
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+}
+.grp { display: flex; align-items: center; gap: 4px; }
+.sep { width: 1px; height: 17px; background: var(--ln2); }
+.key {
+  width: 24px; height: 22px;
+  border: 1px solid var(--ln2); background: var(--g3);
+  color: var(--t2); display: grid; place-items: center;
+  font-size: 11px; border-radius: 2px;
+}
+.key.on { background: var(--sel-w); border-color: var(--sel-l); color: var(--sel); }
+.key.armed { background: rgba(255,176,32,0.14); border-color: rgba(255,176,32,0.45); color: var(--armed); }
+
+/* meters — instrument style, with a scale */
+.mtr { display: flex; align-items: center; gap: 8px; }
+.mtr-n { font-family: "Saira Condensed", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--t2); width: 50px; flex: none; }
+.mtr-b {
+  flex: 1; height: 7px; min-width: 40px;
+  background: var(--g3);
+  position: relative; overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.4);
+}
+.mtr-f { position: absolute; inset: 0 auto 0 0; }
+.mtr-b::after { /* -6 dBFS tick */
+  content: ""; position: absolute; right: 22%; top: 0; bottom: 0;
+  width: 1px; background: rgba(255,255,255,0.28);
+}
+.mtr-v { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--t2); width: 44px; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+
+.card {
+  border: 1px solid var(--ln);
+  background: var(--g1);
+  padding: 10px 12px;
+}
+.card.sel { border-color: var(--sel-l); background: var(--sel-w); }
+.card.good { border-color: rgba(47,211,95,0.34); background: rgba(47,211,95,0.07); }
+.card.armed { border-color: rgba(255,176,32,0.34); background: rgba(255,176,32,0.07); }
+.r { display: flex; align-items: center; gap: 9px; }
+.r.sb { justify-content: space-between; }
+.dim { color: var(--t2); } .dim2 { color: var(--t3); }
+.good-t { color: var(--good); } .armed-t { color: var(--armed); } .sel-t { color: var(--sel); }
+
+.sw { width: 26px; height: 15px; background: var(--g3); position: relative; flex: none; border: 1px solid var(--ln2); border-radius: 999px; }
+.sw::after { content: ""; position: absolute; top: 1.5px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--t3); }
+.sw.on { background: var(--good); border-color: var(--good); }
+.sw.on::after { left: auto; right: 2px; background: #06180D; }
+
+/* wizard steps */
+.steps-bar { display: flex; background: var(--g1); border-bottom: 1px solid var(--ln); }
+.st { flex: 1; padding: 10px 12px; border-right: 1px solid var(--ln); display: flex; align-items: center; gap: 8px; }
+.st:last-child { border-right: 0; }
+.st-n {
+  width: 18px; height: 18px; flex: none;
+  display: grid; place-items: center;
+  font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700;
+  border: 1px solid var(--ln2); color: var(--t3);
+}
+.st.done .st-n { background: rgba(47,211,95,0.15); border-color: rgba(47,211,95,0.5); color: var(--good); }
+.st.now .st-n  { background: var(--sel); border-color: var(--sel); color: #06181C; }
+.st-l { font-family: "Saira Condensed", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--t3); }
+.st.now .st-l { color: var(--t0); }
+.st.done .st-l { color: var(--t1); }
+
+/* timeline */
+.tl { border: 1px solid var(--ln); background: var(--g1); }
+.tl-bar { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-bottom: 1px solid var(--ln); background: var(--g2); }
+.tl-rule {
+  display: flex; justify-content: space-between;
+  padding: 4px 10px 4px 90px;
+  font-family: "JetBrains Mono", monospace; font-size: 9px; color: var(--t3);
+  border-bottom: 1px solid var(--ln);
+  font-variant-numeric: tabular-nums;
+}
+.trk { display: grid; grid-template-columns: 90px 1fr; border-bottom: 1px solid var(--ln); min-height: 29px; }
+.trk:last-child { border-bottom: 0; }
+.trk-n {
+  padding: 7px 10px; border-right: 1px solid var(--ln);
+  background: var(--g2);
+  font-family: "Saira Condensed", sans-serif; font-size: 9px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--t2);
+  display: flex; align-items: center;
+}
+.lane { position: relative; padding: 5px 6px; display: flex; gap: 3px; align-items: center; }
+
+.blk {
+  height: 19px; display: flex; align-items: center; padding: 0 7px;
+  font-family: "JetBrains Mono", monospace; font-size: 9px;
+  white-space: nowrap; overflow: hidden; border-radius: 1px;
+}
+.blk.keep { background: #2E3A42; color: #C9D6DE; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); }
+.blk.drop {
+  background: repeating-linear-gradient(45deg, #2A1A19 0 4px, #1E1312 4px 8px);
+  color: #C4726A; box-shadow: inset 0 0 0 1px rgba(255,59,48,0.32);
+}
+.blk.lay  { background: rgba(63,208,230,0.17); color: #8FE3F1; box-shadow: inset 0 0 0 1px rgba(63,208,230,0.35); }
+.blk.zm   { background: rgba(255,176,32,0.2);  color: #FFD07A; box-shadow: inset 0 0 0 1px rgba(255,176,32,0.45); }
+.blk.mk   { background: var(--g3); color: var(--t1); box-shadow: inset 0 0 0 1px var(--ln2); }
+
+.wave {
+  height: 21px; flex: 1;
+  background: repeating-linear-gradient(90deg, rgba(47,211,95,0.6) 0 2px, transparent 2px 4px);
+  --m: linear-gradient(90deg, rgba(0,0,0,.32) 0%, #000 6%, rgba(0,0,0,.5) 15%, #000 27%, rgba(0,0,0,.26) 35%, #000 47%, rgba(0,0,0,.58) 59%, #000 71%, rgba(0,0,0,.2) 81%, #000 91%, rgba(0,0,0,.38) 100%);
+  mask-image: var(--m); -webkit-mask-image: var(--m);
+}
+.wave.sys { background: repeating-linear-gradient(90deg, rgba(63,208,230,0.55) 0 2px, transparent 2px 4px); }
+
+.ph { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--tally); z-index: 3; }
+.ph::before {
+  content: ""; position: absolute; top: -3px; left: 50%; transform: translateX(-50%);
+  border-left: 4px solid transparent; border-right: 4px solid transparent;
+  border-top: 5px solid var(--tally);
+}
+
+/* crop-region handles in refine */
+.crop {
+  position: absolute; left: 9%; top: 21%; width: 53%; height: 57%;
+  border: 1.5px solid var(--sel); background: rgba(63,208,230,0.08);
+}
+.crop i { position: absolute; width: 7px; height: 7px; background: var(--sel); }
+.crop i.tl { left: -4px; top: -4px; }  .crop i.tr { right: -4px; top: -4px; }
+.crop i.bl { left: -4px; bottom: -4px; } .crop i.br { right: -4px; bottom: -4px; }
+.crop b {
+  position: absolute; left: 0; bottom: -17px; font-weight: 400;
+  font-family: "JetBrains Mono", monospace; font-size: 9px; color: var(--sel);
+}
+
+/* ── callouts on the print ───────────────────────────────── */
+.calls { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 clamp(24px, 3.6vw, 48px); }
+.call { display: grid; grid-template-columns: 24px 1fr; gap: 13px; padding-block: 14px; border-top: 1px solid var(--rule-hair); align-items: start; }
+.call-n {
+  font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700;
+  color: #fff; background: var(--red);
+  width: 19px; height: 19px; display: grid; place-items: center;
+  border-radius: 2px; margin-top: 4px;
+}
+.call-n.none { background: transparent; color: var(--ink-4); border: 1px solid var(--rule); }
+.call h4 { font-family: Saira, sans-serif; font-size: 15px; font-weight: 600; margin: 0 0 3px; letter-spacing: -0.005em; }
+.call p { margin: 0; font-size: 15px; color: var(--ink-2); line-height: 1.52; }
+
+/* ── change table ────────────────────────────────────────── */
+.tbl-scroll { overflow-x: auto; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-top: 26px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { text-align: left; padding: 13px 20px 13px 0; border-bottom: 1px solid var(--rule-hair); font-size: 15px; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th {
+  font-family: "Saira Condensed", sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-4);
+  border-bottom: 1px solid var(--rule);
+}
+td:first-child { font-family: Saira, sans-serif; font-weight: 600; font-size: 14px; width: 22%; }
+td.was { color: var(--ink-4); width: 36%; }
+td.now { color: var(--ink); }
+
+/* ── sequencing ──────────────────────────────────────────── */
+.phases { margin-top: 26px; border-top: 2px solid var(--ink); }
+.ph-row {
+  display: grid; grid-template-columns: 152px 1fr;
+  gap: 22px; padding-block: 15px;
+  border-bottom: 1px solid var(--rule-hair);
+  align-items: baseline;
+}
+.ph-row:last-child { border-bottom: 0; }
+.ph-k {
+  font-family: "JetBrains Mono", monospace; font-size: 11px;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-4);
+}
+.ph-row.here { background: var(--red-wash); box-shadow: -3px 0 0 var(--red); padding-left: 16px; }
+.ph-row.here .ph-k { color: var(--red); font-weight: 700; }
+.ph-v { font-size: 15.5px; color: var(--ink-2); max-width: var(--measure); }
+.ph-v strong { color: var(--ink); font-weight: 600; }
+
+.colophon {
+  margin-top: 54px; padding-block: 22px 46px;
+  border-top: 1px solid var(--rule-hair);
+  display: flex; flex-wrap: wrap; gap: 10px 26px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-4);
+}
+
+@media (max-width: 880px) {
+  .spread { grid-template-columns: 1fr; }
+  .calls { grid-template-columns: 1fr; }
+  .mast-grid { grid-template-columns: 1fr; align-items: start; }
+  .stamp { justify-self: start; }
+  .ph-row { grid-template-columns: 1fr; gap: 4px; }
+  td:first-child, td.was { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="sheet">
+
+  <!-- ══════ MASTHEAD ══════ -->
+  <header class="mast">
+    <span class="rail-mark"></span>
+    <div class="mast-grid">
+      <div>
+        <p class="kicker">Interface direction · rev A</p>
+        <h1>EduCast<br><em>Studio</em></h1>
+      </div>
+      <span class="stamp">Not approved</span>
+    </div>
+    <p class="lede">Four screens, redrawn for the capture rewrite. The preview stops being a surface the interface can paint on, and everything reorganises around that.</p>
+  </header>
+
+  <dl class="specline">
+    <div class="spec"><dt>Scope</dt><dd>4 screens</dd></div>
+    <div class="spec"><dt>Depends on</dt><dd>Phase 0 spike</dd></div>
+    <div class="spec"><dt>Builds in</dt><dd>Phase 0b onward</dd></div>
+    <div class="spec"><dt>Status</dt><dd>Awaiting sign-off</dd></div>
+  </dl>
+
+  <div class="gate">
+    <span class="gm">HOLD</span>
+    <p><strong>Approve this before any interface is written.</strong> The design system lands in Phase 0b, immediately after the preview spike, and every phase after it builds its screens directly in this language. Nothing is styled twice and there is no interval where the rewrite and the design disagree — which is exactly why the sign-off has to come first.</p>
+  </div>
+
+  <!-- ══════ THE CONSTRAINT ══════ -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">00</span><h2>One constraint drives all of it</h2></div>
+    <div class="spread">
+      <div class="prose">
+        <p>Today the preview is an ordinary page element. The record badge, the camera switcher and the drawing surface all sit on top of it, because nothing stops them.</p>
+        <p>After the rewrite the preview belongs to the capture engine. It is a hole in the page. Nothing in the document can be layered over it at any depth, and no amount of stacking will change that.</p>
+        <p>So every control that floats on the preview has to move. The redesign treats that as the brief rather than the obstacle: the picture becomes a clean stage, and the controls gain a fixed rail beneath it where they are easier to hit and never cover what is being taught.</p>
+        <p>It also decides the palette. An interface wrapped around a video monitor has to stay colour-neutral, or it biases how you judge the picture. So the instrument is grey by intent, and the only saturated colour in it is tally: <strong>red on air</strong>, <strong>amber armed</strong>, <strong>green confirmed</strong>, <strong>cyan selected</strong>.</p>
+      </div>
+      <div class="moves">
+        <div class="moves-cap">What moves, and where to</div>
+        <div class="move"><span class="a">Record badge on picture</span><span class="x">→</span><span class="b">Deck, beside the timer</span></div>
+        <div class="move"><span class="a">Camera switcher bar</span><span class="x">→</span><span class="b">Frame rail, under stage</span></div>
+        <div class="move"><span class="a">Drawing overlay</span><span class="x">→</span><span class="b">Engine source; tools on rail</span></div>
+        <div class="move"><span class="a">Overlay drag handles</span><span class="x">→</span><span class="b">Rail, numeric entry</span></div>
+        <div class="move"><span class="a">Layout switcher</span><span class="x">→</span><span class="b">Deck, as tags</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ 01 SETUP ══════ -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">01</span><h2>Studio setup</h2></div>
+    <p class="sec-sub">A pre-flight pass that absorbs every technical decision before teaching starts. Skippable, with working defaults. Its real job is to keep routing controls out of the recording screen.</p>
+
+    <div class="mon-scroll">
+      <div class="mon">
+        <div class="pin" style="left:12px; top:52px;">1</div>
+        <div class="pin" style="left:47%; top:190px;">2</div>
+        <div class="pin" style="right:16px; bottom:78px;">3</div>
+
+        <div class="deck">
+          <span class="slug">Studio setup</span>
+          <span class="grow"></span>
+          <span class="mono dim2" style="font-size:10px;">LEC-07 · Gradient descent</span>
+          <span class="k bare">Skip</span>
+        </div>
+
+        <div class="steps-bar">
+          <div class="st done"><span class="st-n">✓</span><span class="st-l">Sources</span></div>
+          <div class="st now"><span class="st-n">2</span><span class="st-l">Audio</span></div>
+          <div class="st"><span class="st-n">3</span><span class="st-l">Look</span></div>
+          <div class="st"><span class="st-n">4</span><span class="st-l">Sound check</span></div>
+        </div>
+
+        <div class="rig" style="grid-template-columns: 1fr 292px;">
+          <div class="stage" style="gap:10px;">
+            <div class="card">
+              <div class="r sb" style="margin-bottom:10px;">
+                <span class="lab">Track 2 · Microphone</span>
+                <span class="mono good-t" style="font-size:10px;">Shure MV7 · ready</span>
+              </div>
+              <div class="mtr" style="margin-bottom:10px;">
+                <span class="mtr-n">Level</span>
+                <span class="mtr-b"><span class="mtr-f" style="width:61%; background:linear-gradient(90deg,#2FD35F,#9BE23B);"></span></span>
+                <span class="mtr-v">−14.2</span>
+              </div>
+              <div class="r sb" style="margin-bottom:8px;">
+                <span class="dim">Noise suppression <span class="dim2 mono" style="font-size:10px;">RNNoise</span></span>
+                <span class="sw on"></span>
+              </div>
+              <div class="r sb" style="margin-bottom:9px;">
+                <span class="dim">Echo cancellation</span>
+                <span class="sw"></span>
+              </div>
+              <div class="r" style="gap:8px; align-items:flex-start;">
+                <span class="armed-t" style="font-size:11px; line-height:1;">▲</span>
+                <span class="dim2" style="font-size:10px;">Off by default. You are on an external microphone, where it thins the voice and clips soft consonants.</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="r sb" style="margin-bottom:10px;">
+                <span class="lab">Track 3 · System audio</span>
+                <span class="mono dim" style="font-size:10px;">Recorded separately</span>
+              </div>
+              <div class="mtr" style="margin-bottom:9px;">
+                <span class="mtr-n">Level</span>
+                <span class="mtr-b"><span class="mtr-f" style="width:33%; background:linear-gradient(90deg,#3FD0E6,#6FE0EF);"></span></span>
+                <span class="mtr-v">−26.8</span>
+              </div>
+              <div class="r sb"><span class="dim">Duck under my voice</span><span class="sw on"></span></div>
+            </div>
+
+            <div class="r sb" style="margin-top:2px;">
+              <span class="mono dim2" style="font-size:10px;">3 tracks → 1 file</span>
+              <span class="r" style="gap:7px;">
+                <span class="k bare">Back</span>
+                <span class="k pri">Continue to Look</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="side">
+            <span class="lab">Recording plan</span>
+            <div class="card" style="padding:9px 11px;">
+              <div class="r sb" style="margin-bottom:7px;"><span class="dim">Screen</span><span class="mono" style="font-size:10px;">1920×1080 · 60</span></div>
+              <div class="r sb" style="margin-bottom:7px;"><span class="dim">Camera</span><span class="mono" style="font-size:10px;">1920×1080 · 60</span></div>
+              <div class="r sb" style="margin-bottom:7px;"><span class="dim">Program</span><span class="mono" style="font-size:10px;">1920×1080 · 60</span></div>
+              <div class="r sb"><span class="dim">Audio</span><span class="mono" style="font-size:10px;">3 × 48 kHz</span></div>
+            </div>
+
+            <span class="lab" style="margin-top:2px;">Keep raw sources</span>
+            <div class="card sel" style="padding:10px 11px;">
+              <div class="r sb" style="margin-bottom:7px;">
+                <span style="color:var(--t0); font-weight:600;">Enabled</span>
+                <span class="sw on"></span>
+              </div>
+              <p style="margin:0; font-size:10px; color:var(--t2); line-height:1.5;">Lets you change layout, move the camera or zoom in after recording, without recording again.</p>
+              <div class="r sb" style="margin-top:9px; padding-top:9px; border-top:1px solid var(--ln);">
+                <span class="dim2" style="font-size:10px;">50 min ≈</span>
+                <span class="mono" style="font-size:10px;">6.8 GB / 214 GB free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calls">
+      <div class="call"><span class="call-n">1</span><div><h4>Four steps, always skippable</h4><p>Sources, audio, look, sound check. A returning educator passes straight through on saved settings. Setup configures; it never blocks the record button.</p></div></div>
+      <div class="call"><span class="call-n">2</span><div><h4>Defaults that explain themselves</h4><p>Echo cancellation is off, and the screen says why. Today both processors are forced on in code, which quietly degrades anyone using a real microphone.</p></div></div>
+      <div class="call"><span class="call-n">3</span><div><h4>The storage cost is stated up front</h4><p>Raw sources are what make post-recording re-layout possible. The real estimate sits against real free space before anyone agrees to it.</p></div></div>
+      <div class="call"><span class="call-n none">—</span><div><h4>Everything technical ends here</h4><p>Device pickers, routing, filters and colour all live in setup. Past this point the interface is about teaching.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ══════ 02 RECORDING ══════ -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">02</span><h2>Recording</h2></div>
+    <p class="sec-sub">The stage is untouchable, so the interface frames it. Controls sit on a rail directly beneath the picture, reachable without ever covering the slide.</p>
+
+    <div class="mon-scroll">
+      <div class="mon">
+        <div class="pin" style="left:150px; top:11px;">1</div>
+        <div class="pin" style="left:48%; top:148px;">2</div>
+        <div class="pin" style="left:40%; bottom:174px;">3</div>
+        <div class="pin" style="right:168px; top:100px;">4</div>
+        <div class="pin" style="left:12px; bottom:100px;">5</div>
+
+        <div class="deck">
+          <span class="tally"><span class="lamp"></span>ON AIR 00:14:32</span>
+          <span class="seg-ctl">
+            <span class="k on">PiP</span>
+            <span class="k">Split</span>
+            <span class="k">Spotlight</span>
+            <span class="k">Slides</span>
+            <span class="k">Board</span>
+          </span>
+          <span class="grow"></span>
+          <span class="mtr" style="width:110px;">
+            <span class="mtr-b"><span class="mtr-f" style="width:57%; background:linear-gradient(90deg,#2FD35F,#9BE23B);"></span></span>
+            <span class="mtr-v">−15.1</span>
+          </span>
+          <span class="k">Pause</span>
+          <span class="k stop">Stop</span>
+        </div>
+
+        <div class="rig" style="grid-template-columns: 46px 1fr 228px;">
+          <div class="gutter">
+            <span class="gi on">▣</span>
+            <span class="gi">◎</span>
+            <span class="gi">♪</span>
+            <span class="gsp"></span>
+            <span class="gi">✎</span>
+            <span class="gi">◫</span>
+            <span class="gi">⚙</span>
+          </div>
+
+          <div class="stage">
+            <div class="surface">
+              <span class="sig">engine surface · no overlay</span>
+              <div class="slidearea">
+                <div class="slidebox">
+                  <h4>Gradient descent — the update rule</h4>
+                  <div class="ln a"></div><div class="ln b"></div><div class="ln c"></div>
+                  <span class="eqn">θ ← θ − η · ∇J(θ)</span>
+                </div>
+              </div>
+              <div class="ink-mark"></div>
+              <div class="cam"></div>
+            </div>
+
+            <div class="rail">
+              <span class="grp"><span class="lab" style="margin-right:2px;">Cam</span><span class="key on">A</span><span class="key">B</span><span class="key">◎</span></span>
+              <span class="sep"></span>
+              <span class="grp"><span class="lab" style="margin-right:2px;">Draw</span><span class="key armed">✎</span><span class="key">▭</span><span class="key">→</span><span class="key">◌</span></span>
+              <span class="sep"></span>
+              <span class="grp"><span class="lab" style="margin-right:2px;">Zoom</span><span class="key">＋</span><span class="mono dim2" style="font-size:10px;">1.0×</span></span>
+              <span class="grow"></span>
+              <span class="mono dim2" style="font-size:10px;">1920×1080 · 60 · 3 trk</span>
+              <span class="mono good-t" style="font-size:10px;">0 dropped</span>
+            </div>
+          </div>
+
+          <div class="side">
+            <div class="r sb"><span class="lab">Prompter</span><span class="mono dim2" style="font-size:10px;">0.9×</span></div>
+            <div class="card" style="line-height:1.65;">
+              <p style="margin:0 0 7px; color:var(--t3); font-size:10px;">…so the learning rate controls how far we step.</p>
+              <p style="margin:0 0 7px; color:var(--t0); font-size:11.5px;">If <span class="mono">η</span> is too large the loss oscillates and never settles. Too small and training crawls.</p>
+              <p style="margin:0; color:var(--t3); font-size:10px;">Let's see what that does on the contour plot…</p>
+            </div>
+            <span class="lab" style="margin-top:2px;">Mark as you teach</span>
+            <div class="r" style="gap:5px;">
+              <span class="k" style="flex:1; text-align:center;">＋ Chapter</span>
+              <span class="k" style="flex:1; text-align:center;">＋ Quiz</span>
+            </div>
+            <div class="card" style="padding:8px 11px;">
+              <div class="r sb" style="margin-bottom:6px;"><span class="mono dim2" style="font-size:10px;">00:04:10</span><span class="dim" style="font-size:10px;">The cost surface</span></div>
+              <div class="r sb"><span class="mono dim2" style="font-size:10px;">00:11:58</span><span class="dim" style="font-size:10px;">Choosing η</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:0 13px 13px;">
+          <div class="tl">
+            <div class="tl-rule"><span>00:00</span><span>05:00</span><span>10:00</span><span>15:00</span><span>20:00</span></div>
+            <div class="trk"><span class="trk-n">Layout</span><span class="lane">
+              <span class="blk lay" style="width:26%;">Slides</span>
+              <span class="blk lay" style="width:38%;">Picture-in-picture</span>
+              <span class="blk lay" style="width:12%;">Webcam</span>
+              <span class="ph" style="left:71%;"></span>
+            </span></div>
+            <div class="trk"><span class="trk-n">Slides</span><span class="lane">
+              <span class="blk mk" style="width:13%;">01</span>
+              <span class="blk mk" style="width:15%;">02</span>
+              <span class="blk mk" style="width:22%;">03</span>
+              <span class="blk mk" style="width:18%;">04</span>
+              <span class="ph" style="left:71%;"></span>
+            </span></div>
+            <div class="trk"><span class="trk-n">Chapters</span><span class="lane">
+              <span class="blk mk" style="width:21%;">The cost surface</span>
+              <span style="width:35%;"></span>
+              <span class="blk mk" style="width:16%;">Choosing η</span>
+              <span class="ph" style="left:71%;"></span>
+            </span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calls">
+      <div class="call"><span class="call-n">1</span><div><h4>Tally, not a badge</h4><p>On-air state and timecode live in the deck, where broadcast tooling has always put them. Layout tags move here too, so switching never means clicking across the picture.</p></div></div>
+      <div class="call"><span class="call-n">2</span><div><h4>The stage is inviolate</h4><p>Nothing overlaps it. What the educator sees is exactly what the file contains, because one engine draws both.</p></div></div>
+      <div class="call"><span class="call-n">3</span><div><h4>The frame rail</h4><p>Camera switching, drawing tools and live zoom get a fixed strip under the stage. Annotations are strokes the engine renders, so they stay sharp at any export size and stay editable later.</p></div></div>
+      <div class="call"><span class="call-n">4</span><div><h4>The right panel is for teaching only</h4><p>Script, chapters, quiz marks. No device pickers, no routing. Those were settled in setup and do not come back.</p></div></div>
+      <div class="call"><span class="call-n">5</span><div><h4>Health you can read without looking</h4><p>Resolution, rate, track count and dropped frames sit on the rail. A dropped-frame count that leaves zero is the earliest sign anything is wrong.</p></div></div>
+      <div class="call"><span class="call-n none">—</span><div><h4>This timeline records; it does not edit</h4><p>During a take it shows what has been captured: layout changes, slides, chapters. Trimming belongs after the stop button.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ══════ 03 QUICK ══════ -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">03</span><h2>Quick review</h2></div>
+    <p class="sec-sub">Where nine recordings in ten end. Cut the throat-clearing at the front, drop the fumble in the middle, export. One track, one decision, no re-encode.</p>
+
+    <div class="mon-scroll">
+      <div class="mon">
+        <div class="pin" style="left:174px; top:11px;">1</div>
+        <div class="pin" style="left:32%; bottom:114px;">2</div>
+        <div class="pin" style="right:14px; top:92px;">3</div>
+        <div class="pin" style="right:118px; bottom:12px;">4</div>
+
+        <div class="deck">
+          <span class="slug">LEC-07</span>
+          <span class="seg-ctl"><span class="k on">Quick</span><span class="k">Refine</span></span>
+          <span class="grow"></span>
+          <span class="mono dim2" style="font-size:10px;">20:41 → 18:07</span>
+          <span class="k bare">Discard</span>
+          <span class="k pri">Export</span>
+        </div>
+
+        <div class="rig" style="grid-template-columns: 1fr 242px;">
+          <div class="stage">
+            <div class="surface">
+              <span class="sig">engine surface · no overlay</span>
+              <div class="slidearea">
+                <div class="slidebox">
+                  <h4>Gradient descent — the update rule</h4>
+                  <div class="ln a"></div><div class="ln b"></div>
+                  <span class="eqn">θ ← θ − η · ∇J(θ)</span>
+                </div>
+              </div>
+              <div class="cam"></div>
+            </div>
+            <div class="rail">
+              <span class="key on">▶</span>
+              <span class="mono" style="font-size:11.5px; color:var(--t0);">00:14:32</span>
+              <span class="mono dim2" style="font-size:10px;">/ 00:18:07</span>
+              <span class="grow"></span>
+              <span class="grp"><span class="lab" style="margin-right:2px;">Cut</span><span class="key">⟦</span><span class="key">✂</span><span class="key">⟧</span></span>
+            </div>
+          </div>
+
+          <div class="side">
+            <span class="lab">Smart trim</span>
+            <div class="card">
+              <div class="r sb" style="margin-bottom:9px;">
+                <span style="color:var(--t0); font-weight:600;">14 pauses found</span>
+                <span class="mono armed-t" style="font-size:10px;">2:34</span>
+              </div>
+              <div class="r" style="gap:4px; margin-bottom:9px;">
+                <span class="tag">Light</span><span class="tag on">Balanced</span><span class="tag">Hard</span>
+              </div>
+              <p style="margin:0; font-size:10px; color:var(--t2);">Silences over 0.8 s, keeping 100 ms around speech.</p>
+              <div class="r" style="gap:5px; margin-top:10px;">
+                <span class="k pri" style="flex:1; text-align:center;">Apply all</span>
+                <span class="k">Step through</span>
+              </div>
+            </div>
+
+            <span class="lab" style="margin-top:3px;">Chapters</span>
+            <div class="card" style="padding:8px 11px;">
+              <div class="r sb" style="margin-bottom:6px;"><span class="mono dim2" style="font-size:10px;">00:03:52</span><span class="dim" style="font-size:10px;">The cost surface</span></div>
+              <div class="r sb"><span class="mono dim2" style="font-size:10px;">00:10:44</span><span class="dim" style="font-size:10px;">Choosing η</span></div>
+            </div>
+
+            <div class="card good" style="margin-top:auto;">
+              <div class="r sb" style="margin-bottom:6px;">
+                <span class="good-t" style="font-weight:600;">Stream copy</span>
+                <span class="mono good-t" style="font-size:10px;">≈ 8 s</span>
+              </div>
+              <p style="margin:0; font-size:10px; color:var(--t2);">Nothing spatial changed, so the video is copied rather than re-encoded. No generation loss.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:0 13px 13px;">
+          <div class="tl">
+            <div class="tl-bar">
+              <span class="lab">Program</span>
+              <span class="grow"></span>
+              <span class="mono dim2" style="font-size:10px;">6 segments · 2 removed</span>
+            </div>
+            <div class="tl-rule"><span>00:00</span><span>05:00</span><span>10:00</span><span>15:00</span><span>20:00</span></div>
+            <div class="trk" style="min-height:37px;"><span class="trk-n">Segments</span><span class="lane">
+              <span class="blk drop" style="width:7%;">0:34</span>
+              <span class="blk keep" style="width:29%;">Keep</span>
+              <span class="blk drop" style="width:9%;">1:12</span>
+              <span class="blk keep" style="width:21%;">Keep</span>
+              <span class="blk keep" style="width:26%;">Keep</span>
+              <span class="ph" style="left:64%;"></span>
+            </span></div>
+            <div class="trk"><span class="trk-n">Mic</span><span class="lane"><span class="wave"></span><span class="ph" style="left:64%;"></span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calls">
+      <div class="call"><span class="call-n">1</span><div><h4>Quick and Refine are one switch</h4><p>Quick opens by default on the finished picture. Refine is a deliberate step across, never somewhere you land by accident.</p></div></div>
+      <div class="call"><span class="call-n">2</span><div><h4>Removed time still reads as time</h4><p>Cut ranges stay on the track as hatched blocks carrying their duration, so nothing disappears silently and any cut goes back.</p></div></div>
+      <div class="call"><span class="call-n">3</span><div><h4>Smart trim shows its working</h4><p>The count, the time recovered and the threshold are all stated. Apply everything at once, or step through them one at a time.</p></div></div>
+      <div class="call"><span class="call-n">4</span><div><h4>The export says what it costs</h4><p>Cuts alone mean a copy in seconds with no quality loss. The panel says so before the click, and changes its mind the moment you switch to Refine.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ══════ 04 REFINE ══════ -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">04</span><h2>Refine</h2></div>
+    <p class="sec-sub">Recovery, not routine. The webcam covered the equation; the layout was wrong; the code was never zoomed into. Because the raw screen and camera were kept, none of that needs recording again.</p>
+
+    <div class="mon-scroll">
+      <div class="mon">
+        <div class="pin" style="left:232px; top:11px;">1</div>
+        <div class="pin" style="left:34%; top:128px;">2</div>
+        <div class="pin" style="right:14px; top:146px;">3</div>
+        <div class="pin" style="left:12px; bottom:120px;">4</div>
+        <div class="pin" style="right:118px; bottom:12px;">5</div>
+
+        <div class="deck">
+          <span class="slug">LEC-07</span>
+          <span class="seg-ctl"><span class="k">Quick</span><span class="k on">Refine</span></span>
+          <span class="grow"></span>
+          <span class="seg-ctl">
+            <span class="k">PiP</span><span class="k on">Spotlight</span><span class="k">Split</span>
+          </span>
+          <span class="k pri">Export</span>
+        </div>
+
+        <div class="rig" style="grid-template-columns: 1fr 242px;">
+          <div class="stage">
+            <div class="surface">
+              <span class="sig">engine surface · no overlay</span>
+              <div class="slidearea">
+                <div class="slidebox">
+                  <h4>Gradient descent — the update rule</h4>
+                  <div class="ln a"></div>
+                  <span class="eqn">θ ← θ − η · ∇J(θ)</span>
+                </div>
+              </div>
+              <div class="crop">
+                <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+                <b>screen · 1.9× · 00:12:04 → 00:13:20</b>
+              </div>
+              <div class="cam" style="right:auto; left:4%; bottom:6%; width:17%;"></div>
+            </div>
+            <div class="rail">
+              <span class="lab" style="margin-right:2px;">Source</span>
+              <span class="tag on">Screen</span><span class="tag">Camera</span>
+              <span class="sep"></span>
+              <span class="lab" style="margin-right:2px;">Ease</span>
+              <span class="mono dim2" style="font-size:10px;">300 ms</span>
+              <span class="grow"></span>
+              <span class="mono dim2" style="font-size:10px;">raw screen 1920×1080 available</span>
+            </div>
+          </div>
+
+          <div class="side">
+            <span class="lab">Block · 00:12:04</span>
+            <div class="card sel">
+              <div class="r sb" style="margin-bottom:8px;"><span class="dim">Zoom</span><span class="mono" style="font-size:10px; color:var(--t0);">1.9×</span></div>
+              <div class="r sb" style="margin-bottom:8px;"><span class="dim">Camera</span><span class="mono" style="font-size:10px; color:var(--t0);">lower-left · 17%</span></div>
+              <div class="r sb"><span class="dim">Ease in / out</span><span class="mono" style="font-size:10px; color:var(--t0);">300 ms</span></div>
+            </div>
+
+            <span class="lab" style="margin-top:3px;">Audio balance</span>
+            <div class="card">
+              <div class="mtr" style="margin-bottom:9px;">
+                <span class="mtr-n">Mic</span>
+                <span class="mtr-b"><span class="mtr-f" style="width:73%; background:linear-gradient(90deg,#2FD35F,#9BE23B);"></span></span>
+                <span class="mtr-v">+2.0</span>
+              </div>
+              <div class="mtr" style="margin-bottom:10px;">
+                <span class="mtr-n">System</span>
+                <span class="mtr-b"><span class="mtr-f" style="width:37%; background:linear-gradient(90deg,#3FD0E6,#6FE0EF);"></span></span>
+                <span class="mtr-v">−6.0</span>
+              </div>
+              <div class="r sb"><span class="dim">Normalise to −16 LUFS</span><span class="sw on"></span></div>
+            </div>
+
+            <div class="card armed" style="margin-top:auto;">
+              <div class="r sb" style="margin-bottom:6px;">
+                <span class="armed-t" style="font-weight:600;">Re-composite</span>
+                <span class="mono armed-t" style="font-size:10px;">≈ 4 min</span>
+              </div>
+              <p style="margin:0; font-size:10px; color:var(--t2);">Layout and zoom changed, so the picture is rebuilt from the raw sources and encoded again.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:0 13px 13px;">
+          <div class="tl">
+            <div class="tl-bar">
+              <span class="lab">All tracks</span>
+              <span class="grow"></span>
+              <span class="mono sel-t" style="font-size:10px;">00:12:04 · zoom 1.9× selected</span>
+            </div>
+            <div class="tl-rule"><span>00:00</span><span>05:00</span><span>10:00</span><span>15:00</span><span>20:00</span></div>
+            <div class="trk"><span class="trk-n">Segments</span><span class="lane">
+              <span class="blk drop" style="width:7%;">0:34</span>
+              <span class="blk keep" style="width:29%;">Keep</span>
+              <span class="blk drop" style="width:9%;">1:12</span>
+              <span class="blk keep" style="width:47%;">Keep</span>
+              <span class="ph" style="left:58%;"></span>
+            </span></div>
+            <div class="trk"><span class="trk-n">Layout</span><span class="lane">
+              <span class="blk lay" style="width:24%;">Slides</span>
+              <span class="blk lay" style="width:30%;">Picture-in-picture</span>
+              <span class="blk zm" style="width:14%;">Zoom 1.9×</span>
+              <span class="blk lay" style="width:20%;">Spotlight</span>
+              <span class="ph" style="left:58%;"></span>
+            </span></div>
+            <div class="trk"><span class="trk-n">Ink</span><span class="lane">
+              <span style="width:18%;"></span>
+              <span class="blk zm" style="width:9%;">7</span>
+              <span style="width:22%;"></span>
+              <span class="blk zm" style="width:13%;">12</span>
+              <span class="ph" style="left:58%;"></span>
+            </span></div>
+            <div class="trk"><span class="trk-n">Mic</span><span class="lane"><span class="wave"></span><span class="ph" style="left:58%;"></span></span></div>
+            <div class="trk"><span class="trk-n">System</span><span class="lane"><span class="wave sys"></span><span class="ph" style="left:58%;"></span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calls">
+      <div class="call"><span class="call-n">1</span><div><h4>Layout becomes editable afterwards</h4><p>The same tags as the recording deck, now applied to a block on the timeline rather than to the live picture.</p></div></div>
+      <div class="call"><span class="call-n">2</span><div><h4>Zoom is a rectangle on the raw source</h4><p>Drag a region of the full-resolution screen capture. A wide 1080p shot of a terminal is unreadable on a phone, and this is what fixes it. Layout, camera placement and zoom are one operation underneath.</p></div></div>
+      <div class="call"><span class="call-n">3</span><div><h4>Three audio tracks means balance is fixable</h4><p>A mic too quiet against a video played in a slide used to mean recording again. Now it is a fader. Loudness normalisation keeps every lecture in a course at the same perceived volume.</p></div></div>
+      <div class="call"><span class="call-n">4</span><div><h4>One timeline, more tracks</h4><p>The same component as the recording screen with additional tracks switched on. Segments, layout, ink and both audio sources share one axis, so decisions can be made against each other.</p></div></div>
+      <div class="call"><span class="call-n">5</span><div><h4>The cost changes honestly</h4><p>The moment anything spatial changes, the export panel moves from seconds to minutes and says why. The mode never hides what it is about to do.</p></div></div>
+      <div class="call"><span class="call-n none">—</span><div><h4>Ink is data, not pixels</h4><p>Strokes are stored as vectors, so a mis-drawn arrow can be erased or retimed here, and annotations stay sharp at any export resolution.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ══════ CHANGE TABLE ══════ -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">05</span><h2>What actually changes</h2></div>
+    <p class="sec-sub">Only the differences that come out of the rewrite. Everything not listed keeps its current behaviour.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Area</th><th>Today</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>Preview</td><td class="was">Page element, controls layered on top</td><td class="now">Engine surface, controls on a rail beneath</td></tr>
+          <tr><td>On-air state</td><td class="was">Badge floating over the picture</td><td class="now">Tally lamp in the deck, beside the timer</td></tr>
+          <tr><td>Setup</td><td class="was">Device and routing controls in the recording screen</td><td class="now">Pre-flight pass; recording screen holds teaching controls only</td></tr>
+          <tr><td>After recording</td><td class="was">One screen, trim only</td><td class="now">Quick for trimming, Refine for spatial and audio</td></tr>
+          <tr><td>Timeline</td><td class="was">Two components, different data, split by a view switch</td><td class="now">One component, tracks enabled per phase</td></tr>
+          <tr><td>Layout</td><td class="was">Live only, permanent once recorded</td><td class="now">Editable afterwards from the raw sources</td></tr>
+          <tr><td>Zoom</td><td class="was">Not available</td><td class="now">A region of the full-resolution capture, on any block</td></tr>
+          <tr><td>Audio</td><td class="was">Non-functional panel, simulated meters</td><td class="now">Three real tracks, real meters, balance after the fact</td></tr>
+          <tr><td>Export</td><td class="was">Always a full re-encode</td><td class="now">Copy for cuts; encode only when something spatial changed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════ SEQUENCING ══════ -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">06</span><h2>When this gets built</h2></div>
+    <p class="sec-sub">Early, then continuously. The system lands before any screen does, and each phase builds its own screens into it. Nothing is styled twice and there is no stretch where the rewrite and the design disagree.</p>
+    <div class="phases">
+      <div class="ph-row"><span class="ph-k">Phase 0</span><span class="ph-v">Preview spike. Prove an engine surface can be embedded in the app window on macOS and Windows. <strong>Every screen here assumes it passes.</strong> If it fails, screens 02 to 04 need reworking and this direction goes back for approval.</span></div>
+      <div class="ph-row here"><span class="ph-k">Phase 0b · this</span><span class="ph-v"><strong>Approve, then build the system.</strong> Tokens, type and primitives only — deck, rail, tally, meter, track, block, stage. No feature screens. Sign-off happens here, before any interface code exists.</span></div>
+      <div class="ph-row"><span class="ph-k">Phases 1–2</span><span class="ph-v">Capture, sources, filters. Engine work, little interface.</span></div>
+      <div class="ph-row"><span class="ph-k">Phase 3</span><span class="ph-v">Scene model. <strong>Builds screen 02.</strong> The overlays are leaving the canvas in this phase anyway, so relocating them to the rail is the same edit rather than a second one.</span></div>
+      <div class="ph-row"><span class="ph-k">Phases 4–5</span><span class="ph-v">Raw outputs, then the unified timeline from the track and block primitives. Both existing timelines are replaced, not restyled.</span></div>
+      <div class="ph-row"><span class="ph-k">Phase 6</span><span class="ph-v"><strong>Builds screens 03 and 04.</strong> Quick and Refine, with the export cost stated in the panel before the click.</span></div>
+      <div class="ph-row"><span class="ph-k">Phase 7</span><span class="ph-v"><strong>Builds screen 01.</strong> Studio setup.</span></div>
+      <div class="ph-row"><span class="ph-k">Phase 8</span><span class="ph-v">Migrate the surfaces the rewrite never touched — settings, teleprompter, captions, dialogs — then delete the old palette. Not a redesign; nothing already built correctly is touched again.</span></div>
+    </div>
+  </section>
+
+  <div class="colophon">
+    <span>EduCast Studio · interface direction rev A</span>
+    <span>Screens 01–04</span>
+    <span>Awaiting sign-off</span>
+  </div>
+
+</div>

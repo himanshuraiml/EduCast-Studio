@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c1a0a"/>
+      <stop offset="1" stop-color="#1a0e04"/>
+    </linearGradient>
+    <linearGradient id="shelf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a3818"/>
+      <stop offset="1" stop-color="#4a2e0e"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.5"/></filter>
+  </defs>
+  <!-- Dark wood wall -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Wood grain lines -->
+  <line x1="0" y1="90" x2="1280" y2="90" stroke="#3a2510" stroke-width="1.5"/>
+  <line x1="0" y1="190" x2="1280" y2="190" stroke="#3a2510" stroke-width="1.5"/>
+  <line x1="0" y1="310" x2="1280" y2="310" stroke="#3a2510" stroke-width="1.5"/>
+  <line x1="0" y1="430" x2="1280" y2="430" stroke="#3a2510" stroke-width="1.5"/>
+  <line x1="0" y1="540" x2="1280" y2="540" stroke="#3a2510" stroke-width="1.5"/>
+  <!-- Shelf boards -->
+  <rect x="0" y="88" width="1280" height="14" fill="url(#shelf)"/>
+  <rect x="0" y="188" width="1280" height="14" fill="url(#shelf)"/>
+  <rect x="0" y="308" width="1280" height="14" fill="url(#shelf)"/>
+  <rect x="0" y="428" width="1280" height="14" fill="url(#shelf)"/>
+  <rect x="0" y="538" width="1280" height="14" fill="url(#shelf)"/>
+  <!-- Row 1 books (y: 10 to 88) -->
+  <rect x="20" y="12" width="28" height="74" fill="#b71c1c"/><rect x="50" y="20" width="22" height="66" fill="#1565c0"/>
+  <rect x="74" y="12" width="32" height="74" fill="#2e7d32"/><rect x="108" y="16" width="20" height="70" fill="#e65100"/>
+  <rect x="130" y="12" width="26" height="74" fill="#4a148c"/><rect x="158" y="18" width="24" height="68" fill="#006064"/>
+  <rect x="184" y="12" width="28" height="74" fill="#bf360c"/><rect x="214" y="16" width="20" height="70" fill="#1b5e20"/>
+  <rect x="236" y="12" width="30" height="74" fill="#880e4f"/><rect x="268" y="20" width="18" height="66" fill="#0d47a1"/>
+  <rect x="288" y="12" width="26" height="74" fill="#33691e"/><rect x="316" y="14" width="32" height="72" fill="#4e342e"/>
+  <rect x="350" y="12" width="22" height="74" fill="#827717"/><rect x="374" y="18" width="28" height="68" fill="#006064"/>
+  <rect x="404" y="12" width="20" height="74" fill="#c62828"/><rect x="426" y="16" width="30" height="70" fill="#37474f"/>
+  <rect x="458" y="12" width="24" height="74" fill="#5d4037"/><rect x="484" y="20" width="22" height="66" fill="#1a237e"/>
+  <rect x="508" y="12" width="28" height="74" fill="#e64a19"/><rect x="538" y="16" width="20" height="70" fill="#00695c"/>
+  <rect x="560" y="12" width="26" height="74" fill="#6a1b9a"/><rect x="588" y="14" width="34" height="72" fill="#4e342e"/>
+  <rect x="624" y="12" width="22" height="74" fill="#1565c0"/><rect x="648" y="18" width="28" height="68" fill="#b71c1c"/>
+  <rect x="678" y="12" width="24" height="74" fill="#2e7d32"/><rect x="704" y="16" width="20" height="70" fill="#827717"/>
+  <rect x="726" y="12" width="30" height="74" fill="#37474f"/><rect x="758" y="14" width="26" height="72" fill="#880e4f"/>
+  <rect x="786" y="12" width="22" height="74" fill="#0d47a1"/><rect x="810" y="18" width="28" height="68" fill="#e65100"/>
+  <rect x="840" y="12" width="20" height="74" fill="#00695c"/><rect x="862" y="14" width="32" height="72" fill="#5d4037"/>
+  <rect x="896" y="12" width="26" height="74" fill="#c62828"/><rect x="924" y="18" width="24" height="68" fill="#006064"/>
+  <rect x="950" y="12" width="30" height="74" fill="#1b5e20"/><rect x="982" y="16" width="22" height="70" fill="#4a148c"/>
+  <rect x="1006" y="12" width="28" height="74" fill="#bf360c"/><rect x="1036" y="20" width="20" height="66" fill="#37474f"/>
+  <rect x="1058" y="12" width="26" height="74" fill="#827717"/><rect x="1086" y="14" width="32" height="72" fill="#b71c1c"/>
+  <rect x="1120" y="12" width="22" height="74" fill="#1565c0"/><rect x="1144" y="18" width="26" height="68" fill="#2e7d32"/>
+  <rect x="1172" y="12" width="30" height="74" fill="#e64a19"/><rect x="1204" y="16" width="24" height="70" fill="#6a1b9a"/>
+  <rect x="1230" y="12" width="28" height="74" fill="#33691e"/>
+  <!-- Row 2 books -->
+  <rect x="14" y="206" width="30" height="98" fill="#1a237e"/><rect x="46" y="212" width="24" height="92" fill="#b71c1c"/>
+  <rect x="72" y="206" width="28" height="98" fill="#1b5e20"/><rect x="102" y="210" width="20" height="94" fill="#5d4037"/>
+  <rect x="124" y="206" width="32" height="98" fill="#880e4f"/><rect x="158" y="214" width="22" height="90" fill="#0d47a1"/>
+  <rect x="182" y="206" width="26" height="98" fill="#e65100"/><rect x="210" y="208" width="30" height="96" fill="#006064"/>
+  <rect x="242" y="206" width="20" height="98" fill="#4a148c"/><rect x="264" y="212" width="28" height="92" fill="#2e7d32"/>
+  <rect x="294" y="206" width="24" height="98" fill="#827717"/><rect x="320" y="210" width="32" height="94" fill="#bf360c"/>
+  <!-- Globe on shelf 2 -->
+  <circle cx="420" cy="260" r="42" fill="#1e88e5" opacity="0.9"/>
+  <circle cx="420" cy="260" r="42" fill="none" stroke="#0d47a1" stroke-width="2"/>
+  <ellipse cx="420" cy="260" rx="20" ry="42" fill="none" stroke="#0d47a1" stroke-width="1.5"/>
+  <line x1="378" y1="260" x2="462" y2="260" stroke="#0d47a1" stroke-width="1.5"/>
+  <!-- Globe stand -->
+  <line x1="420" y1="302" x2="420" y2="322" stroke="#795548" stroke-width="4"/>
+  <rect x="404" y="320" width="32" height="8" rx="4" fill="#795548"/>
+  <!-- Candle on shelf 2 -->
+  <rect x="600" y="230" width="16" height="60" rx="4" fill="#fff9c4"/>
+  <rect x="606" y="228" width="4" height="10" fill="#ffcc80"/>
+  <ellipse cx="608" cy="226" rx="4" ry="5" fill="#ffab40" opacity="0.9"/>
+  <!-- Row 3 books -->
+  <rect x="14" y="326" width="28" height="98" fill="#00695c"/><rect x="44" y="332" width="22" height="92" fill="#bf360c"/>
+  <rect x="68" y="326" width="30" height="98" fill="#1a237e"/><rect x="100" y="330" width="20" height="94" fill="#6a1b9a"/>
+  <rect x="122" y="326" width="26" height="98" fill="#4e342e"/><rect x="150" y="334" width="24" height="90" fill="#c62828"/>
+  <rect x="176" y="326" width="28" height="98" fill="#37474f"/><rect x="206" y="328" width="32" height="96" fill="#2e7d32"/>
+  <rect x="240" y="326" width="20" height="98" fill="#e64a19"/><rect x="262" y="332" width="28" height="92" fill="#0d47a1"/>
+  <!-- Hourglass on shelf 3 -->
+  <polygon points="400,330 460,330 440,376 460,422 400,422 420,376" fill="#c8a96a" opacity="0.85"/>
+  <line x1="400" y1="330" x2="460" y2="330" stroke="#a0803a" stroke-width="3"/>
+  <line x1="400" y1="422" x2="460" y2="422" stroke="#a0803a" stroke-width="3"/>
+  <!-- Row 4+ books similar pattern -->
+  <rect x="14" y="446" width="26" height="86" fill="#880e4f"/><rect x="42" y="452" width="22" height="80" fill="#1565c0"/>
+  <rect x="66" y="446" width="30" height="86" fill="#33691e"/><rect x="98" y="450" width="20" height="82" fill="#e65100"/>
+  <rect x="120" y="446" width="28" height="86" fill="#37474f"/><rect x="150" y="454" width="24" height="78" fill="#006064"/>
+  <!-- Ambient glow/light -->
+  <rect x="0" y="0" width="1280" height="720" fill="rgba(255,200,100,0.04)"/>
+</svg>

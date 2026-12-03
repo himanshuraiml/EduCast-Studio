@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a237e"/>
+      <stop offset="0.5" stop-color="#5c6bc0"/>
+      <stop offset="1" stop-color="#9fa8da"/>
+    </linearGradient>
+    <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#66bb6a"/>
+      <stop offset="1" stop-color="#388e3c"/>
+    </linearGradient>
+    <filter id="rbblur"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <!-- Sky -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Stars -->
+  <circle cx="120" cy="60" r="1.5" fill="white" opacity="0.7"/>
+  <circle cx="300" cy="40" r="1" fill="white" opacity="0.6"/>
+  <circle cx="480" cy="80" r="1.5" fill="white" opacity="0.5"/>
+  <circle cx="700" cy="30" r="1" fill="white" opacity="0.7"/>
+  <circle cx="900" cy="55" r="1.5" fill="white" opacity="0.6"/>
+  <circle cx="1100" cy="45" r="1" fill="white" opacity="0.5"/>
+  <circle cx="1200" cy="70" r="1.5" fill="white" opacity="0.7"/>
+  <circle cx="200" cy="120" r="1" fill="white" opacity="0.4"/>
+  <circle cx="600" cy="100" r="1" fill="white" opacity="0.5"/>
+  <circle cx="1050" cy="90" r="1.5" fill="white" opacity="0.4"/>
+  <!-- Rainbow arcs (blurred for glow) - behind -->
+  <path d="M-100,600 A740,740 0 0,1 1380,600" fill="none" stroke="#ff0000" stroke-width="32" opacity="0.25" filter="url(#rbblur)"/>
+  <path d="M-60,600 A700,700 0 0,1 1340,600" fill="none" stroke="#ff7700" stroke-width="30" opacity="0.25" filter="url(#rbblur)"/>
+  <path d="M-20,600 A660,660 0 0,1 1300,600" fill="none" stroke="#ffee00" stroke-width="28" opacity="0.25" filter="url(#rbblur)"/>
+  <path d="M20,600 A620,620 0 0,1 1260,600" fill="none" stroke="#00cc44" stroke-width="26" opacity="0.25" filter="url(#rbblur)"/>
+  <path d="M60,600 A580,580 0 0,1 1220,600" fill="none" stroke="#0044ff" stroke-width="24" opacity="0.25" filter="url(#rbblur)"/>
+  <path d="M100,600 A540,540 0 0,1 1180,600" fill="none" stroke="#8800ff" stroke-width="22" opacity="0.25" filter="url(#rbblur)"/>
+  <!-- Rainbow arcs - crisp -->
+  <path d="M-100,600 A740,740 0 0,1 1380,600" fill="none" stroke="#ff1744" stroke-width="18" opacity="0.85"/>
+  <path d="M-60,600 A700,700 0 0,1 1340,600" fill="none" stroke="#ff6d00" stroke-width="17" opacity="0.85"/>
+  <path d="M-20,600 A660,660 0 0,1 1300,600" fill="none" stroke="#ffd600" stroke-width="17" opacity="0.85"/>
+  <path d="M20,600 A620,620 0 0,1 1260,600" fill="none" stroke="#00e676" stroke-width="16" opacity="0.85"/>
+  <path d="M60,600 A580,580 0 0,1 1220,600" fill="none" stroke="#2979ff" stroke-width="16" opacity="0.85"/>
+  <path d="M100,600 A540,540 0 0,1 1180,600" fill="none" stroke="#651fff" stroke-width="15" opacity="0.85"/>
+  <!-- Clouds -->
+  <ellipse cx="180" cy="160" rx="140" ry="52" fill="white" opacity="0.9"/>
+  <ellipse cx="250" cy="135" rx="100" ry="44" fill="white" opacity="0.95"/>
+  <ellipse cx="100" cy="172" rx="85" ry="36" fill="white" opacity="0.85"/>
+  <ellipse cx="1080" cy="140" rx="155" ry="55" fill="white" opacity="0.9"/>
+  <ellipse cx="1150" cy="115" rx="105" ry="46" fill="white" opacity="0.95"/>
+  <ellipse cx="1010" cy="152" rx="90" ry="38" fill="white" opacity="0.85"/>
+  <ellipse cx="580" cy="100" rx="100" ry="40" fill="white" opacity="0.7"/>
+  <ellipse cx="640" cy="80" rx="70" ry="34" fill="white" opacity="0.75"/>
+  <!-- Ground / meadow -->
+  <rect x="0" y="570" width="1280" height="150" fill="url(#gnd)"/>
+  <!-- Grass highlights -->
+  <ellipse cx="200" cy="575" rx="120" ry="20" fill="#81c784" opacity="0.5"/>
+  <ellipse cx="640" cy="572" rx="180" ry="18" fill="#81c784" opacity="0.4"/>
+  <ellipse cx="1080" cy="576" rx="140" ry="20" fill="#81c784" opacity="0.5"/>
+  <!-- Flowers -->
+  <circle cx="300" cy="578" r="5" fill="#ff4081"/><circle cx="400" cy="582" r="4" fill="#ffeb3b"/>
+  <circle cx="550" cy="576" r="5" fill="#ff4081"/><circle cx="700" cy="580" r="4" fill="#e040fb"/>
+  <circle cx="850" cy="577" r="5" fill="#ffeb3b"/><circle cx="1000" cy="582" r="4" fill="#ff4081"/>
+</svg>
